@@ -2,7 +2,8 @@
 # Opens the app on a pretend iPhone and takes a picture of a few pages. tools/pictures-iphone.sh <App.app> <folder>
 # Only pages that need nothing from the server, so that a test never counts as a player.
 set -eu
-APP=$1; OUT=$2; ID=games.corkboard.app; mkdir -p "$OUT"
+APP=$1; OUT=$2; mkdir -p "$OUT"
+ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
 exec > >(tee "$OUT/steps.txt") 2>&1; set -x
 PHONE=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys

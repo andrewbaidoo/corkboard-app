@@ -13,13 +13,13 @@ permissions:
 
 concurrency:
   group: iphone
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   iphone:
     name: iPhone
-    # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub hardly ever has one of those free
-    runs-on: macos-26
+    # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub is short of Macs with Apple's own chips. It has Intel ones
+    runs-on: macos-26-intel
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
@@ -27,11 +27,13 @@ jobs:
         with: {node-version: 24, cache: npm}
       - run: npm ci
       - run: npx cap sync ios
+      # Builds the folder that goes to a Mac, so that it's known to work
+      - run: bash tools/for-mac.sh "Corkboard for iPhone"
       - name: Build
         run: |
           set -o pipefail
           xcodebuild -version
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
+          xcodebuild -project "Corkboard for iPhone/ios/App/App.xcodeproj" -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
       - run: bash tools/pictures-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app pictures
       - if: always()

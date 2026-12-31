@@ -19,6 +19,8 @@ if [ "$1" = save ]; then
 else
   [ ! -f "$D/library.apk" ] || adb install -r "$D/library.apk"
   adb install-multiple -r "$D"/view-*.apk
-  adb shell dumpsys webviewupdate | head -12
-  adb shell dumpsys webviewupdate | grep -q "Current WebView package.*$(grep -m1 versionName "$D/about.txt" | sed 's/.*=//' | tr -d '\r')"
+  # The phone changes over a little later
+  NEW=$(grep -m1 versionName "$D/about.txt" | sed 's/.*=//' | tr -d '\r')
+  for n in $(seq 1 40); do adb shell dumpsys webviewupdate | grep -q "Current WebView package.*$NEW" && exit 0; sleep 3; done
+  adb shell dumpsys webviewupdate | head -12; exit 1
 fi
