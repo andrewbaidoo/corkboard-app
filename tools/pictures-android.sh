@@ -28,6 +28,11 @@ visit "corkboard://multiplayer#hanging-by-a-thread-solo"; shot 5-hanging 7
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; shot 6-after-going-back 7
 visit "corkboard://open#account"; shot 7-account 5
 adb shell cmd uimode night yes; visit "corkboard://open#"; shot 8-today-dark 6
+# With the keyboard open, everything you need has to be above it. The places to tap are for a screen of 1080 by 2400
+adb shell cmd uimode night no; adb shell settings put secure show_ime_with_hard_keyboard 1
+visit "corkboard://open#account"; sleep 5; adb shell input tap 540 860; shot 9-account-keyboard 5
+adb shell input keyevent KEYCODE_BACK
+visit "corkboard://multiplayer#hanging-by-a-thread-solo"; sleep 5; adb shell input tap 790 773; shot 9-hanging-keyboard 4
 adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL" | tail -200 > "$OUT/log.txt" || true
 if grep -q "FATAL EXCEPTION" "$OUT/log.txt"; then echo "It stopped by itself"; exit 1; fi
 adb shell pidof $APP > /dev/null && echo "Still running at the end"
