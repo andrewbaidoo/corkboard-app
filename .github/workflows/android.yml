@@ -34,8 +34,9 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon -Pbuild=${{ github.run_number }}
       - run: mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/corkboard-test-${{ github.run_number }}.apk
+      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -o 'system-images;android-3[6-9][^ ]*x86_64[^ ]*' | sort -u > out/pretend-phones.txt || true
       - uses: actions/upload-artifact@v7
-        with: {name: android-app, path: out/*.apk}
+        with: {name: android-app, path: out/*}
       - name: Let the pretend phone run at full speed
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
