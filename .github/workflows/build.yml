@@ -1,9 +1,11 @@
 # Builds the app for both kinds of phone, opens it on a pretend one of each and takes pictures. Nothing here signs anything or sends it
-# to a store. The pictures and the Android app are under "Artifacts" on the run's page.
+# to a store. The pictures and the Android app are under "Artifacts" on the run's page, and the latest ones are also on the branches
+# android-build and iphone-build.
 name: Build the app
 
 on:
   push:
+    branches: [main]
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
@@ -69,6 +71,50 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
       - run: bash tools/pictures-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app pictures
+      - if: always()
+        run: mkdir -p pictures && cp build.log pictures/build-log.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: iphone-pictures, path: pictures, if-no-files-found: ignore}
+
+  # The latest results, where a plain "git fetch" can get them
+  keep-android:
+    name: Keep the Android results
+    needs: android
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'android-*', path: results, merge-multiple: true}
+      - working-directory: results
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "Build ${{ github.run_number }}, from ${{ github.sha }}. Made by .github/workflows/build.yml on main." > README.md
+          git init -q -b android-build
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" android-build
+  keep-iphone:
+    name: Keep the iPhone results
+    needs: iphone
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'iphone-*', path: results, merge-multiple: true}
+      - working-directory: results
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "Build ${{ github.run_number }}, from ${{ github.sha }}. Made by .github/workflows/build.yml on main." > README.md
+          git init -q -b iphone-build
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" iphone-build
