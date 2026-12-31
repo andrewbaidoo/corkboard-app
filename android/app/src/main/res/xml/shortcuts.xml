@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menu under the app's icon: today's puzzles -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="hoodwink"
+        android:icon="@drawable/eyes"
+        android:shortcutShortLabel="@string/today_hoodwink">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="corkboard://open#hoodwink-daily"
+            android:targetPackage="games.corkboard.app"
+            android:targetClass="games.corkboard.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="knot"
+        android:icon="@drawable/eyes"
+        android:shortcutShortLabel="@string/today_knot">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="corkboard://open#knot-daily"
+            android:targetPackage="games.corkboard.app"
+            android:targetClass="games.corkboard.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="thread-the-needle"
+        android:icon="@drawable/eyes"
+        android:shortcutShortLabel="@string/today_thread_the_needle">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="corkboard://open#thread-the-needle-daily"
+            android:targetPackage="games.corkboard.app"
+            android:targetClass="games.corkboard.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="running-stitch"
+        android:icon="@drawable/eyes"
+        android:shortcutShortLabel="@string/today_running_stitch">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="corkboard://open#running-stitch-daily"
+            android:targetPackage="games.corkboard.app"
+            android:targetClass="games.corkboard.app.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy at Corkboard</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('corkboard-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/special-gothic-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/special-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="site/base.css?v=2">
+<style>
+main{flex:1;padding:clamp(8px,2.4vw,28px) var(--edge) 24px}
+h1{margin:0 0 clamp(14px,2vw,22px);font-size:clamp(66px,13vw,136px);line-height:.88}
+article{max-width:66ch;font-size:18px;font-weight:400;line-height:1.55}
+h2{margin:38px 0 10px;font-size:36px}
+p,ul{margin:0 0 14px}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+article a{color:inherit;font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px}
+.small{color:var(--soft);font-size:15px}
+</style>
+<link rel="stylesheet" href="app/app.css">
+<script src="app/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Corkboard home">Corkboard</a>
+  <nav class="menu" aria-label="Site"><a class="pill" href="./">Play</a></nav>
+</header>
+<main>
+  <h1>Privacy</h1>
+  <article>
+    <p>Corkboard is a small word puzzle website. This page explains what we keep about you and why. There are no ads, and we don’t follow you around the web. We do <a href="#visits">count visits</a>.</p>
+    <p>Corkboard is run by Corkboard Games, based in Groningen, the Netherlands. Corkboard Games is responsible for the data described here (its “controller”, in the words of the GDPR). You can reach us at <a href="mailto:hello@corkboard.games">hello@corkboard.games</a>.</p>
+
+    <h2>If you just play</h2>
+    <p>Your progress through the archive is saved in your own browser, on your device, and stays there unless you sign in. The site’s fonts and files all come from corkboard.games itself.</p>
+
+    <h2 id="visits">Counting visits</h2>
+    <p>We count visits so we know how many people come by and what they play. When you open a page, we note which page it is, which site you came from, what country you’re in, and whether you’re on a phone, a tablet or a computer. We also count how often puzzles from the archive get started, solved or lost, and how often results are copied. There are no cookies involved.</p>
+    <p>To tell one visitor from another, our server scrambles your internet address and browser type into a code. The address itself isn’t saved with it. The code only works for one day, so we can’t see whether you came back the next. Once the day is over we delete the codes and only keep the totals.</p>
+    <p>If your browser sends a Do Not Track or Global Privacy Control signal, we don’t count you.</p>
+
+    <h2>Daily puzzles</h2>
+    <p>Daily puzzles are checked on our server so nobody can read the answers from the page. The first time you open one, the site gives you a guest account, which is just a random number with no name or email attached. For each daily you play, it keeps your guesses, how many mistakes you made and when you finished. Guest results are never shown on the leaderboard.</p>
+
+    <h2 id="friends">Playing with friends</h2>
+    <p>When you start or join a game with other people, you get a guest account too if you don’t have one yet. We keep the name you type and the moves you make, so everybody sees the same game. Anyone who has the link to that game can see them. A game is deleted 30 days after the last move in it.</p>
+    <p>While you have the game open, the others can see that you’re there, which words you’re tapping and anything you shout. We don’t keep that.</p>
+    <p>In Beat My Daily, the others in your game can see how you did on each daily puzzle since the game began. Your browser notes how long you took to find each group and when you made a mistake, on every daily you play. That stays in your browser, unless you’re in one of these games. Then your friends get it too, so they can race you.</p>
+    <p>If you play somebody’s Tourist Trap, we keep how it went and which words caught you, and whoever set the trap sees that in their count. They only get your name if you send it. A trap goes when its owner takes it down, or when nobody has looked at it for 30 days.</p>
+
+    <h2 id="messages">Telling you it’s your turn</h2>
+    <p>You can ask us to tell you when a friend has moved. For notifications, we keep the address your browser gives us for that device. For emails, we keep the address you type in, and if it isn’t the one you sign in with, we ask that address first. We also note when you last looked at each of your games, so we don’t tell you what you’ve already seen.</p>
+    <p>A message says which game it’s about and what your friend is called in it. Notifications go through the company that makes your browser, such as Google, Apple, Mozilla or Microsoft, but they’re locked, so only your device can read them. A service called Resend sends our emails.</p>
+    <p>You can turn this off in any of your games, and there’s a link in every email that stops them. We then delete the address and the rest straight away. The messages themselves go after three days.</p>
+
+    <h2>If you sign in</h2>
+    <ul>
+      <li><b>Your email address</b>, to send you sign-in links. It is never shown to other players.</li>
+      <li><b>A display name</b>. You choose it, and it appears on the leaderboards next to your results.</li>
+      <li><b>Your daily results</b> and <b>a copy of your archive progress</b>, so they follow you to any device.</li>
+      <li><b>When you opened and finished each daily puzzle</b>, so results that come in quicker than anyone could play are kept off the leaderboards.</li>
+      <li>If you sign in with <b>Google</b>, Google tells us your email address, name and profile picture. We use the email address to recognise you and show none of it.</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li><b>Download</b> everything kept about you, from the <a href="./#account">Account page</a>.</li>
+      <li><b>Delete</b> your account and all of its data from the same page, at any time. It is removed straight away.</li>
+      <li><b>Clear</b> what your browser keeps by clearing this site’s data in your browser’s settings.</li>
+    </ul>
+    <p>Games with friends go after 30 days. We keep everything else until you delete it. For anything else you’d like to know, including a question about your data, write to <a href="mailto:hello@corkboard.games">hello@corkboard.games</a>. If you’re in the EU and unhappy with how your data is handled, you can also complain to your national data protection authority.</p>
+
+    <p class="small">Last updated 31 December 2026.</p>
+  </article>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <nav aria-label="Footer"><a href="./#daily">Daily</a><a href="./#leaderboard">Leaderboard</a><a href="./#account">Account</a></nav>
+    <p>Questions? Write to <a href="mailto:hello@corkboard.games" style="color:inherit">hello@corkboard.games</a>. © 2026 Corkboard Games</p>
+  </div>
+</footer>
+<script src="site/press.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Corkboard</string>
+    <string name="title_activity_main">Corkboard</string>
+    <string name="package_name">games.corkboard.app</string>
+    <string name="custom_url_scheme">games.corkboard.app</string>
+    <string name="today_hoodwink">Today’s Hoodwink</string>
+    <string name="today_knot">Today’s Knot</string>
+    <string name="today_thread_the_needle">Today’s Thread the Needle</string>
+    <string name="today_running_stitch">Today’s Running Stitch</string>
+</resources>

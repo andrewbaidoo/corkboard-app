@@ -1,0 +1,74 @@
+# Builds the app for both kinds of phone, opens it on a pretend one of each and takes pictures. Nothing here signs anything or sends it
+# to a store. The pictures and the Android app are under "Artifacts" on the run's page.
+name: Build the app
+
+on:
+  push:
+  workflow_dispatch: {}      # and by hand, from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21, cache: gradle}
+      # The same test signature every time, so that a new version installs over the last one
+      - uses: actions/cache@v4
+        with: {path: ~/.android/debug.keystore, key: test-signature-1}
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Build
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon -Pbuild=${{ github.run_number }}
+      - run: mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/corkboard-test-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: android-app, path: out/*.apk}
+      - name: Let the pretend phone run at full speed
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          script: bash tools/pictures-android.sh out/corkboard-test-${{ github.run_number }}.apk pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android-pictures, path: pictures, if-no-files-found: ignore}
+
+  iphone:
+    name: iPhone
+    runs-on: xcode-27
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
+      - run: bash tools/pictures-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: iphone-pictures, path: pictures, if-no-files-found: ignore}

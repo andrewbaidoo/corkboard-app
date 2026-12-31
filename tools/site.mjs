@@ -1,0 +1,34 @@
+/* Makes www/, the pages inside the app, from the site's own files.
+   node tools/site.mjs [the site's folder]   (or SITE=<folder>; ../corkboard unless given)
+   The site's files are copied as they are. Only the pages themselves change: app/app.css and app/app.js go in, and what's for search
+   engines and browsers comes out. */
+import {cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {execSync} from 'node:child_process';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+
+const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(HERE, 'www');
+const SITE = resolve(process.argv[2] || process.env.SITE || join(HERE, '..', 'corkboard'));
+if (!existsSync(join(SITE, 'index.html'))) { console.error(`No site in ${SITE}`); process.exit(1); }
+
+rmSync(OUT, {recursive: true, force: true});
+mkdirSync(join(OUT, 'app'), {recursive: true});
+for (const f of ['fonts', 'games', 'mp', 'site', 'favicon.svg']) cpSync(join(SITE, f), join(OUT, f), {recursive: true});
+
+for (const f of ['index.html', 'multiplayer.html', 'privacy.html', 'traffic.html']) {
+  let s = readFileSync(join(SITE, f), 'utf8');
+  const swap = (from, to) => { if (!from.test(s)) throw new Error(`${f}: couldn't find ${from}`); s = s.replace(from, to); };
+  swap(/<meta name="viewport" content="[^"]*">/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
+  s = s.replace(/^<(?:meta (?:property="og:|name="(?:twitter|robots|description))|link rel="(?:canonical|manifest|apple-touch-icon)").*\n/gm, '');
+  swap(/<\/head>/, '<link rel="stylesheet" href="app/app.css">\n<script src="app/app.js"></script>\n</head>');
+  writeFileSync(join(OUT, f), s);
+}
+for (const f of ['app.css', 'old.html']) cpSync(join(HERE, 'src', f), join(OUT, 'app', f));
+await build({entryPoints: [join(HERE, 'src', 'app.js')], outfile: join(OUT, 'app', 'app.js'), bundle: true, format: 'iife', target: ['safari17', 'chrome123'], legalComments: 'inline', logLevel: 'warning'});
+
+// Which version of the site this is, for looking back
+let from = '';
+try { from = execSync('git log -1 --format="%h %cs"', {cwd: SITE, encoding: 'utf8'}).trim(); if (execSync('git status --porcelain', {cwd: SITE, encoding: 'utf8'}).trim()) from += ', with changes'; } catch (e) {}
+writeFileSync(join(OUT, 'app', 'from.txt'), `The site at ${from || 'an unknown version'}\n`);
+console.log(`www/ made from the site at ${from || SITE}`);

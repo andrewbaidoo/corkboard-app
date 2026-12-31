@@ -1,0 +1,77 @@
+/* How the site's pages change inside the app. app.js puts these classes on <html>:
+   app         always, with ios or android
+   tab         one of the four pages at the bottom of the screen: no header, only the clock above it
+   under       a page under one of them: a way back at the top, and the tabs still there
+   deep        in a game: a way back, and the tabs make room for the board
+   data-at     home, today, multiplayer, leaderboard or account */
+.app{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --low:max(7px,calc(var(--sab) - 6px));--tabs:calc(54px + var(--low));--bar:46px;--strip:var(--bg)}
+.app.deep{--tabs:var(--sab)}
+.app body{padding:var(--sat) var(--sar) var(--tabs) var(--sal);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.app :is(input,textarea){-webkit-user-select:text;user-select:text}
+/* What scrolls goes under the clock, so the clock has a strip of its own */
+.app body::before{content:"";position:fixed;inset:0 0 auto;z-index:25;height:var(--sat);background:var(--strip)}
+
+/* The header is only the way back, and whatever a match puts beside it */
+.app.tab .bar{display:none}
+.app .bar{padding:0 var(--edge) 0 6px}
+.app .bar :is(.brand,.pm,.acct,.menu>a){display:none}
+.app-back{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:var(--r);background:none;color:inherit;cursor:pointer;transition:var(--now,var(--press))}
+.app-back:is(:active,.down){scale:.86;--now:var(--press-in)}
+.app-back svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.4}
+.app .pg{padding-top:10px}
+.app.tab:not([data-at=home]) body{padding-top:calc(var(--sat) + 6px)}
+.app .foot{display:none}
+.app[data-at=account].tab .foot{display:block;padding-top:0}
+
+/* The tabs: four words, and the one you're on is black, as everything you pick is */
+.tabs{position:fixed;inset:auto 0 0;z-index:30;display:flex;justify-content:center;gap:3px;padding:5px max(11px,var(--sar)) var(--low) max(11px,var(--sal));background:var(--bg)}
+.tabs a{flex:1 1 auto;display:grid;place-items:center;max-width:170px;height:44px;padding:0 5px;border-radius:var(--r);color:inherit;font:400 22.5px/1 var(--big);text-decoration:none;white-space:nowrap;transition:var(--now,var(--press))}
+.tabs a:is(:active,.down){scale:.94;--now:var(--press-in)}
+.tabs a[aria-current]{background:var(--solid);color:var(--solid-fg)}
+.app.deep .tabs{display:none}
+@media (max-width:374px){.tabs{gap:1px;padding-left:7px;padding-right:7px}.tabs a{font-size:21px;padding:0 4px}}
+@media (max-width:340px){.tabs a{font-size:19px;padding:0 3px}}
+/* An Android keyboard pushes the page up, and the tabs with it */
+.app.android:has(:is(input,textarea):focus) .tabs{display:none}
+
+/* Home: the four colours fill the screen from the very top, with the line under them showing that there's more below */
+.app[data-at=home] body{padding-top:0;overscroll-behavior-y:none}
+.app[data-at=home]{overscroll-behavior-y:none}
+.app .block{--in:calc((100svh - var(--tabs) - var(--sat) - 54px)/4);height:var(--in);min-height:128px}
+.app .block:first-child{height:calc(var(--in) + var(--sat));min-height:calc(128px + var(--sat));padding-top:calc(14px + var(--sat))}
+.app .block .nm{font-size:min(25.6cqw,11.6svh)}
+.app .block .nm.two{font-size:min(16.4cqw,11.6svh)}
+.app .when{flex-wrap:nowrap;justify-content:space-between;padding:15px var(--edge)}
+@media (min-width:700px){
+  .app .block,.app .block:first-child{--in:calc((100svh - var(--tabs) - var(--sat) - 54px)/2);height:var(--in);min-height:260px}
+  .app .block:nth-child(-n+2){height:calc(var(--in) + var(--sat));padding-top:calc(22px + var(--sat))}
+  .app .block .nm{font-size:min(28.4cqw,22svh)}
+  .app .block .nm.two{font-size:min(23cqw,16svh)}
+}
+
+/* In a game the tiles are as tall as the phone allows, with everything on the screen at once */
+.app.deep .gamev :is(.rh,.kn,.gk){--h:clamp(60px,calc((100svh - var(--sat) - var(--sab) - 343px)/4),104px)}
+
+/* Things the site pins to the edges of the window keep clear of the clock and the tabs */
+.app dialog{max-height:calc(100svh - var(--sat) - var(--sab) - 24px)}
+.app .mp-lost{bottom:calc(18px + var(--tabs))}
+.app .mp-heard{top:calc(var(--sat) + var(--bar) + 4px)}
+.app .mp-foot{padding-bottom:calc(14px + var(--sab));margin-bottom:calc(-1 * var(--sab))}
+.app main{padding-bottom:28px}
+.app .home,.app .gamev{padding-bottom:0}
+
+/* Settings, at the end of the Account page */
+.app-set{max-width:680px;border-top:2px solid var(--fg);padding-top:24px}
+.app-set h2{margin:0 0 14px;font-size:clamp(34px,5vw,44px)}
+.app-set .switches{display:grid;gap:8px}
+.app-set .theme{display:flex;gap:4px}
+.app-set .theme button{flex:1 1 0;min-height:48px;border-radius:var(--r);background:var(--faint);color:var(--fg);font-weight:600;transition:var(--now,var(--press))}
+.app-set .theme button:is([aria-checked=true],[aria-pressed=true]){background:var(--solid);color:var(--solid-fg);text-decoration:none}
+.app-set .theme button:is(:active,.down){scale:.95;--now:var(--press-in)}
+.app-links{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 0!important}
+.app-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+.app-v{margin:4px 0 0!important;color:var(--soft);font-size:15px}
+
+/* Going from one page of the app to another keeps the old one on the screen until the new one is there */
+@view-transition{navigation:auto}
