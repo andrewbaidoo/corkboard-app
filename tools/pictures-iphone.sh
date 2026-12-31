@@ -3,6 +3,7 @@
 # Only pages that need nothing from the server, so that a test never counts as a player.
 set -eu
 APP=$1; OUT=$2; ID=games.corkboard.app; mkdir -p "$OUT"
+exec > >(tee "$OUT/steps.txt") 2>&1; set -x
 PHONE=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys
 all = [(k, d) for k, v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone')]

@@ -17,7 +17,8 @@ concurrency:
 jobs:
   iphone:
     name: iPhone
-    runs-on: xcode-27
+    # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub hardly ever has one of those free
+    runs-on: macos-26
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7

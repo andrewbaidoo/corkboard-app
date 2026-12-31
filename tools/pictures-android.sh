@@ -4,9 +4,12 @@
 # Only pages that need nothing from the server, so that a test never counts as a player.
 set -eu
 APK=$1; OUT=$2; APP=games.corkboard.app; mkdir -p "$OUT"
+exec > >(tee "$OUT/steps.txt") 2>&1; set -x
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 visit() { adb shell am start -W -a android.intent.action.VIEW -d "'$1'" $APP > /dev/null; }
-adb install -r "$APK"
+until adb shell service check package | grep -q "found" && ! adb shell service check package | grep -q "not found"; do sleep 2; done
+for n in 1 2 3 4; do adb install -r "$APK" && break; sleep 10; done
+adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
 adb shell settings put system screen_off_timeout 600000
 adb logcat -c
 adb shell am start -n $APP/.MainActivity
