@@ -20,10 +20,10 @@ shot() {
     sleep 3; xcrun simctl io "$PHONE" screenshot --type=bmp "$NOW" 2> /dev/null || continue
     python3 tools/there.py "$NOW" && break
   done
-  sleep 3; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png" 2> /dev/null
+  sleep "${2:-3}"; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png" 2> /dev/null
 }
 # A link would make the phone ask first whether to open it, so the app starts again on each page
-visit() { xcrun simctl terminate "$PHONE" $ID || true; xcrun simctl launch "$PHONE" $ID -page "$1"; }
+visit() { xcrun simctl terminate "$PHONE" $ID || true; xcrun simctl launch "$PHONE" $ID -page "$1" ${2:+-js "$2"}; }
 xcrun simctl install "$PHONE" "$APP"
 xcrun simctl launch "$PHONE" $ID
 shot 1-today
@@ -34,4 +34,7 @@ visit "multiplayer/hanging-by-a-thread-solo"; shot 5-hanging
 visit "account"; shot 6-account
 xcrun simctl ui "$PHONE" appearance dark; visit "daily"; shot 7-daily-dark
 xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-today-dark
+# Scrolled, with the light look on a dark phone: nothing of the phone's own may show behind the clock, and the keyboard has to be light too
+visit "daily" "document.documentElement.dataset.theme = 'light'; scrollTo(0, 300)"; shot 9-scrolled 15
+visit "account" "document.documentElement.dataset.theme = 'light'; document.querySelector('#acEmail').focus()"; shot 9-keyboard 15
 xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" && echo "Still running at the end"

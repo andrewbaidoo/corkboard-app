@@ -1,7 +1,7 @@
 /* What the app adds to the site's own pages: the bar at the bottom, going back, the phone's vibration and share sheet, and a second
    copy of your progress outside the web view. The site's scripts look for window.Corkboard.native and leave those things to it.
    tools/site.mjs puts this at the top of every page, ahead of the site's scripts. */
-import {Capacitor, SystemBars} from '@capacitor/core';
+import {Capacitor, SystemBars, registerPlugin} from '@capacitor/core';
 import {App} from '@capacitor/app';
 import {Filesystem} from '@capacitor/filesystem';
 import {Haptics} from '@capacitor/haptics';
@@ -121,9 +121,22 @@ App.addListener('appUrlOpen', ({url}) => {
   location.href = (/^multiplayer/.test(web || own) ? 'multiplayer.html' : './') + (hash || '#');
 });
 
+// ---------- the keyboard on an iPhone ----------
+// It has no key that closes it. A tap on the page does, beside anything you can press.
+if (os === 'ios') {
+  const PRESS = 'input, textarea, select, button, a, label, summary, [role="button"], [tabindex]';
+  let from = null;
+  addEventListener('touchstart', e => { const [t, second] = e.touches; from = second ? null : [t.clientX, t.clientY]; }, {passive: true});
+  addEventListener('touchend', e => {
+    const at = document.activeElement, t = e.changedTouches[0];
+    if (from && at && at.matches('input, textarea') && Math.hypot(t.clientX - from[0], t.clientY - from[1]) < 10 && !e.target.closest(PRESS)) at.blur();
+  }, {passive: true});
+}
+
 // ---------- the top of the screen ----------
 // The clock and the battery sit on whatever is up there: a game's colour, or the page's own. They have to stay readable on it.
-let bars = '';
+const Look = registerPlugin('Look');   // the iPhone app's own (ios/App/App/CapacitorView.swift): the keyboard goes light or dark with the page
+let bars = '', look = '';
 function top() {
   let dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, colour = '';
   if (page.dataset.at === 'home') {
@@ -137,6 +150,8 @@ function top() {
   if (!parseFloat(getComputedStyle(document.body, '::before').height)) dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const style = dark ? 'DARK' : 'LIGHT';
   if (style !== bars) { bars = style; SystemBars.setStyle({style}).catch(() => {}); }
+  const chosen = page.dataset.theme || 'auto';
+  if (os === 'ios' && chosen !== look) { look = chosen; Look.set({look}).catch(() => {}); }
 }
 let due = 0;
 addEventListener('scroll', () => { if (!due && page.dataset.at === 'home') due = requestAnimationFrame(() => { due = 0; top(); }); }, {passive: true});

@@ -1605,7 +1605,21 @@
     if (web === void 0 && own === void 0) return;
     location.href = (/^multiplayer/.test(web || own) ? "multiplayer.html" : "./") + (hash || "#");
   });
+  if (os === "ios") {
+    const PRESS = 'input, textarea, select, button, a, label, summary, [role="button"], [tabindex]';
+    let from = null;
+    addEventListener("touchstart", (e) => {
+      const [t, second] = e.touches;
+      from = second ? null : [t.clientX, t.clientY];
+    }, { passive: true });
+    addEventListener("touchend", (e) => {
+      const at = document.activeElement, t = e.changedTouches[0];
+      if (from && at && at.matches("input, textarea") && Math.hypot(t.clientX - from[0], t.clientY - from[1]) < 10 && !e.target.closest(PRESS)) at.blur();
+    }, { passive: true });
+  }
+  var Look = registerPlugin("Look");
   var bars = "";
+  var look = "";
   function top() {
     let dark = page.dataset.theme ? page.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, colour = "";
     if (page.dataset.at === "home") {
@@ -1625,6 +1639,12 @@
     if (style !== bars) {
       bars = style;
       SystemBars.setStyle({ style }).catch(() => {
+      });
+    }
+    const chosen = page.dataset.theme || "auto";
+    if (os === "ios" && chosen !== look) {
+      look = chosen;
+      Look.set({ look }).catch(() => {
       });
     }
   }

@@ -7,7 +7,7 @@ BRIDGE = {'ios': 'ios/Sources/Capacitor/assets/native-bridge.js', 'android': 'an
 PLUGINS = {
     'App': ['getInfo', 'getState', 'getLaunchUrl', 'minimizeApp', 'exitApp', 'toggleBackButtonHandler'], 'Haptics': ['impact', 'notification', 'vibrate', 'selectionStart', 'selectionChanged', 'selectionEnd'],
     'Share': ['canShare', 'share'], 'SplashScreen': ['show', 'hide'], 'Preferences': ['get', 'set', 'remove', 'clear', 'keys'], 'Filesystem': ['writeFile', 'getUri', 'deleteFile'],
-    'SystemBars': ['setStyle', 'getStyle', 'show', 'hide', 'setAnimation'], 'PushNotifications': ['checkPermissions', 'requestPermissions', 'register', 'unregister'], 'StatusBar': ['setStyle'], 'Keyboard': ['show', 'hide']}
+    'Look': ['set'], 'SystemBars': ['setStyle', 'getStyle', 'show', 'hide', 'setAnimation'], 'PushNotifications': ['checkPermissions', 'requestPermissions', 'register', 'unregister'], 'StatusBar': ['setStyle'], 'Keyboard': ['show', 'hide']}
 JS = """(() => {
   if (window.top !== window) return;
   const OS = %(os)s, PLUGINS = %(plugins)s, KEEP = '__native';

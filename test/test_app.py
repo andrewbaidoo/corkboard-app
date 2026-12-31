@@ -70,6 +70,13 @@ with sync_playwright() as pw:
             p.tap('.block[data-game=knot]'); p.wait_for_selector('.kn-card'); p.wait_for_timeout(500); p.tap('text="Rules"'); p.wait_for_selector('dialog[open]'); native.event(p, 'App', 'backButton'); check('it closes a card first', within(p, "() => !document.querySelector('dialog[open]')") and at(p) == '#knot-daily', at(p)); p.wait_for_timeout(300)
             native.event(p, 'App', 'backButton'); check('then goes back', went(p, '') or went(p, '#', 300), at(p))
             tab(p, 'Account'); p.wait_for_selector('#acEmail'); p.tap('#acEmail'); p.wait_for_timeout(200); check('the tabs hide while the keyboard is up', p.locator('.tabs').is_hidden()); p.evaluate("() => document.activeElement.blur()")
+        if kind == 'ios':
+            tab(p, 'Account'); p.wait_for_selector('#acEmail'); p.wait_for_timeout(300)
+            TOUCH = "q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), at = [new Touch({identifier: 1, target: e, clientX: r.x + 9, clientY: r.y + 9})]; for (const k of ['touchstart', 'touchend']) e.dispatchEvent(new TouchEvent(k, {bubbles: true, touches: k === 'touchend' ? [] : at, changedTouches: at})); return document.activeElement.id; }"
+            p.tap('#acEmail'); check('a tap on the box itself leaves the keyboard open', p.evaluate(TOUCH, '#acEmail') == 'acEmail'); check('a tap beside it closes the keyboard', p.evaluate(TOUCH, '#page h1') == '', p.evaluate("() => document.activeElement.outerHTML.slice(0, 90)"))
+            native.forget(p); looks = lambda: [c[1]['look'] for c in native_calls(p, 'Look.set')]
+            for look in ('Dark', 'Light', 'Auto'): p.tap(f'.app-set button >> text="{look}"'); p.wait_for_timeout(150)
+            check('the iPhone’s own parts take the same look', looks() == ['dark', 'light', 'auto'], looks())
         # ---- the top of the screen, and what a finger feels
         tab(p, 'Today'); p.wait_for_timeout(900); check('the clock is black on the first colour', moods(p)[-1:] == ['LIGHT'] or not moods(p), moods(p)); p.evaluate("() => { window.__v = []; navigator.vibrate = x => { __v.push(x); return true; }; }")
         p.evaluate("location.hash = '#hoodwink-daily'"); p.wait_for_selector('.rh-card'); native.forget(p); p.evaluate("() => { window.__v = []; }"); p.tap('.rh-card >> text="RAIN"'); p.wait_for_timeout(250); h = native_calls(p, 'Haptics'); v = p.evaluate('__v')
