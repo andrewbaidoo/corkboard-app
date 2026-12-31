@@ -13,15 +13,17 @@ xcrun simctl boot "$PHONE" || true
 xcrun simctl bootstatus "$PHONE" -b
 xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 shot() { sleep "${2:-3}"; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png"; }
-visit() { xcrun simctl openurl "$PHONE" "$1"; }
+# A link would make the phone ask first whether to open it, so the app starts again on each page
+visit() { xcrun simctl terminate "$PHONE" $ID || true; xcrun simctl launch "$PHONE" $ID -page "$1"; }
 xcrun simctl install "$PHONE" "$APP"
 xcrun simctl launch "$PHONE" $ID
 shot 0-opening 0
 shot 1-today 6
-visit "corkboard://open#knot-1"; shot 2-knot
-visit "corkboard://open#hoodwink-1"; shot 3-hoodwink
-visit "corkboard://multiplayer"; shot 4-multiplayer
-visit "corkboard://multiplayer#hanging-by-a-thread-solo"; shot 5-hanging 4
-visit "corkboard://open#account"; shot 6-account
-xcrun simctl ui "$PHONE" appearance dark; visit "corkboard://open#"; shot 7-today-dark
+visit "knot-1"; shot 2-knot 6
+visit "hoodwink-1"; shot 3-hoodwink 6
+visit "multiplayer/"; shot 4-multiplayer 7
+visit "multiplayer/hanging-by-a-thread-solo"; shot 5-hanging 7
+visit "account"; shot 6-account 6
+xcrun simctl ui "$PHONE" appearance dark; visit "daily"; shot 7-daily-dark 6
+xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-today-dark 6
 xcrun simctl spawn "$PHONE" launchctl list | grep -q "$ID" && echo "Still running at the end"
