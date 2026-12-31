@@ -2,7 +2,8 @@ Corkboard on your iPhone
 
 You need this Mac with Xcode, your iPhone and its cable, and your Apple ID.
 
-1. Open the folder ios, then App, and double-click App.xcodeproj. Xcode needs a minute the first time.
+1. Open the folder ios, then App, and double-click App.xcodeproj. Xcode needs a minute the first time. If it asks to download iOS,
+   let it. That takes longer.
 
 2. Connect the iPhone with its cable. If the phone asks whether to trust this computer, tap Trust.
 

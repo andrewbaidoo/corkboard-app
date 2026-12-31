@@ -13,18 +13,25 @@ print(all[-1][1]['udid'])")
 xcrun simctl boot "$PHONE" || true
 xcrun simctl bootstatus "$PHONE" -b
 xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
-shot() { sleep "${2:-3}"; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png"; }
+# Some of GitHub's Macs are slow, so this waits for the page to be there
+shot() {
+  local n NOW="${TMPDIR:-/tmp}/now.bmp"
+  for n in $(seq 1 20); do
+    sleep 3; xcrun simctl io "$PHONE" screenshot --type=bmp "$NOW" 2> /dev/null || continue
+    python3 tools/there.py "$NOW" && break
+  done
+  sleep 3; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png" 2> /dev/null
+}
 # A link would make the phone ask first whether to open it, so the app starts again on each page
 visit() { xcrun simctl terminate "$PHONE" $ID || true; xcrun simctl launch "$PHONE" $ID -page "$1"; }
 xcrun simctl install "$PHONE" "$APP"
 xcrun simctl launch "$PHONE" $ID
-shot 0-opening 0
-shot 1-today 6
-visit "knot-1"; shot 2-knot 6
-visit "hoodwink-1"; shot 3-hoodwink 6
-visit "multiplayer/"; shot 4-multiplayer 7
-visit "multiplayer/hanging-by-a-thread-solo"; shot 5-hanging 7
-visit "account"; shot 6-account 6
-xcrun simctl ui "$PHONE" appearance dark; visit "daily"; shot 7-daily-dark 6
-xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-today-dark 6
-xcrun simctl spawn "$PHONE" launchctl list | grep -q "$ID" && echo "Still running at the end"
+shot 1-today
+visit "knot-1"; shot 2-knot
+visit "hoodwink-1"; shot 3-hoodwink
+visit "multiplayer/"; shot 4-multiplayer
+visit "multiplayer/hanging-by-a-thread-solo"; shot 5-hanging
+visit "account"; shot 6-account
+xcrun simctl ui "$PHONE" appearance dark; visit "daily"; shot 7-daily-dark
+xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-today-dark
+xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" && echo "Still running at the end"
