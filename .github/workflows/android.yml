@@ -62,6 +62,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: false
+          disk-size: 8G
           script: bash tools/pictures-android.sh corkboard-test.apk pictures/android-${{ matrix.api }}
       - uses: actions/upload-artifact@v7
         if: always()
