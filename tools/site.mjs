@@ -16,6 +16,7 @@ rmSync(OUT, {recursive: true, force: true});
 mkdirSync(join(OUT, 'app'), {recursive: true});
 for (const f of ['fonts', 'games', 'mp', 'site', 'favicon.svg']) cpSync(join(SITE, f), join(OUT, f), {recursive: true});
 
+const used = new Set();   // scripts that are in a page's one file, and needn't be here a second time
 for (const f of ['index.html', 'multiplayer.html', 'privacy.html', 'traffic.html']) {
   let s = readFileSync(join(SITE, f), 'utf8');
   const swap = (from, to) => { if (!from.test(s)) throw new Error(`${f}: couldn't find ${from}`); s = s.replace(from, to); };
@@ -25,11 +26,12 @@ for (const f of ['index.html', 'multiplayer.html', 'privacy.html', 'traffic.html
   // Every script on the site is a function that runs itself, so they can follow each other in one file
   const all = [], tag = /<script src="((?:site|games|mp)\/[^"?]+)[^"]*"><\/script>\n|<script>(mp\.modes = \[\];)<\/script>\n/g, body = s.indexOf('<body>');
   let last = '';
-  s = s.slice(0, body) + s.slice(body).replace(tag, (x, src, own) => { all.push(src ? `// ${src}\n${readFileSync(join(SITE, src), 'utf8')}` : own); last = x; return last === x ? '\0' : ''; });
+  s = s.slice(0, body) + s.slice(body).replace(tag, (x, src, own) => { if (src) used.add(src); all.push(src ? `// ${src}\n${readFileSync(join(SITE, src), 'utf8')}` : own); last = x; return last === x ? '\0' : ''; });
   const js = `app/${f.replace('.html', '')}.js`, at = s.lastIndexOf('\0');
   if (all.length) { s = (s.slice(0, at) + `<script src="${js}"></script>\n` + s.slice(at + 1)).replace(/\0/g, ''); writeFileSync(join(OUT, js), all.join('\n;\n') + '\n'); }
   writeFileSync(join(OUT, f), s);
 }
+for (const f of used) rmSync(join(OUT, f));
 for (const f of ['app.css', 'old.html']) cpSync(join(HERE, 'src', f), join(OUT, 'app', f));
 await build({entryPoints: [join(HERE, 'src', 'app.js')], outfile: join(OUT, 'app', 'app.js'), bundle: true, format: 'iife', target: ['safari17', 'chrome123'], legalComments: 'inline', logLevel: 'warning'});
 
