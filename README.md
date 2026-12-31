@@ -39,7 +39,7 @@ With a free Apple ID it works for seven days, and then you press Run again.
 The tests in `test/` lean on the website's own test tools (a pretend Supabase on a local Postgres), which aren't in this repository:
 `CORKBOARD_TESTS=<their folder> CORKBOARD_SITE=<the website's folder> python3 test/test_app.py <folder for pictures>`.
 
-Every push builds both apps on GitHub, opens them on a pretend phone and takes pictures (`.github/workflows/build.yml`).
+Every push builds both apps on GitHub, opens them on a pretend phone and takes pictures (`.github/workflows/`).
 
 ## Not in here
 

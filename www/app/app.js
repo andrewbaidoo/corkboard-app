@@ -1620,6 +1620,7 @@
       }
     }
     page.style.setProperty("--strip", colour || "var(--bg)");
+    if (!parseFloat(getComputedStyle(document.body, "::before").height)) dark = matchMedia("(prefers-color-scheme: dark)").matches;
     const style = dark ? "DARK" : "LIGHT";
     if (style !== bars) {
       bars = style;

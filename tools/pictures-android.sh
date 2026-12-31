@@ -10,15 +10,15 @@ adb install -r "$APK"
 adb shell settings put system screen_off_timeout 600000
 adb logcat -c
 adb shell am start -n $APP/.MainActivity
-shot 0-opening 0
-shot 1-today 6
+shot 0-opening 1
+shot 1-today 8
 visit "corkboard://open#knot-1"; shot 2-knot
 visit "corkboard://open#hoodwink-1"; shot 3-hoodwink
-visit "corkboard://multiplayer"; shot 4-multiplayer
-visit "corkboard://multiplayer#hanging-by-a-thread-solo"; shot 5-hanging 4
-adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; shot 6-after-going-back 2
-visit "corkboard://open#account"; shot 7-account
-adb shell cmd uimode night yes; visit "corkboard://open#"; shot 8-today-dark
+visit "corkboard://multiplayer"; shot 4-multiplayer 7
+visit "corkboard://multiplayer#hanging-by-a-thread-solo"; shot 5-hanging 7
+adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; shot 6-after-going-back 7
+visit "corkboard://open#account"; shot 7-account 5
+adb shell cmd uimode night yes; visit "corkboard://open#"; shot 8-today-dark 6
 adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL" | tail -200 > "$OUT/log.txt" || true
 if grep -q "FATAL EXCEPTION" "$OUT/log.txt"; then echo "It stopped by itself"; exit 1; fi
 adb shell pidof $APP > /dev/null && echo "Still running at the end"

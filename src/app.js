@@ -133,6 +133,8 @@ function top() {
     if (up.length) { dark = up[0].classList.contains('done'); colour = up.length > 1 ? `linear-gradient(90deg,${of(up[0])} 50%,${of(up[1])} 50%)` : of(up[0]); }
   }
   page.style.setProperty('--strip', colour || 'var(--bg)');
+  // On an Android phone with an older web view the page stops short of the clock, which then has the phone's own light or dark behind it
+  if (!parseFloat(getComputedStyle(document.body, '::before').height)) dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const style = dark ? 'DARK' : 'LIGHT';
   if (style !== bars) { bars = style; SystemBars.setStyle({style}).catch(() => {}); }
 }
