@@ -5,6 +5,7 @@ name: Android
 on:
   push:
     branches: [main]
+    paths-ignore: ['ios/**', tools/pictures-iphone.sh, .github/workflows/iphone.yml, '**.md']
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
@@ -36,17 +37,17 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: {name: android-app, path: out/corkboard-test.apk}
 
-  # Android 16 came with an older web view, which keeps pages clear of the clock. On a newer one they go all the way up. (Android 17
-  # can't be tried yet: GitHub's pretend phone can't draw it.)
+  # Android 16 came with an older web view, which keeps pages clear of the clock. Phones get newer ones from the Play Store, and there the
+  # pages go all the way up. Android 17 has a newer one, but GitHub's pretend phone can't draw Android 17 yet, so Android 16 borrows it.
   try:
-    name: Try it on Android ${{ matrix.api }}
+    name: Try it with ${{ matrix.view }} web view
     needs: android
     strategy:
       fail-fast: false
       matrix:
-        api: ['36', '36.1']
+        view: [an older, a newer]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -56,18 +57,24 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Borrow the newer web view
+        if: matrix.view == 'a newer'
+        uses: reactivecircus/android-emulator-runner@v2
+        with: {api-level: '37.0', target: google_apis, arch: x86_64, profile: pixel_7, disk-size: 8G, script: bash tools/web-view.sh save /tmp/web-view}
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 36
           target: google_apis
           arch: x86_64
           profile: pixel_7
           disable-animations: false
           disk-size: 8G
-          script: bash tools/pictures-android.sh corkboard-test.apk pictures/android-${{ matrix.api }}
+          script: |
+            bash tools/web-view.sh install /tmp/web-view
+            bash tools/pictures-android.sh corkboard-test.apk "pictures/with ${{ matrix.view }} web view"
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: 'android-pictures-${{ matrix.api }}', path: pictures, if-no-files-found: ignore}
+        with: {name: 'android-pictures-with ${{ matrix.view }} web view', path: pictures, if-no-files-found: ignore}
 
   # The latest results, where a plain "git fetch" can get them
   keep:

@@ -5,6 +5,7 @@ name: iPhone
 on:
   push:
     branches: [main]
+    paths-ignore: ['android/**', tools/pictures-android.sh, tools/web-view.sh, .github/workflows/android.yml, '**.md']
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
