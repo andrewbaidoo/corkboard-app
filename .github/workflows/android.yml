@@ -36,14 +36,15 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: {name: android-app, path: out/corkboard-test.apk}
 
-  # Android 16 comes with an older web view, which keeps pages clear of the clock. On Android 17 they go all the way up.
+  # Android 16 came with an older web view, which keeps pages clear of the clock. On a newer one they go all the way up. (Android 17
+  # can't be tried yet: GitHub's pretend phone can't draw it.)
   try:
     name: Try it on Android ${{ matrix.api }}
     needs: android
     strategy:
       fail-fast: false
       matrix:
-        api: ['36', '37.0']
+        api: ['36', '36.1']
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

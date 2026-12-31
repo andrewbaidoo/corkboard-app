@@ -5,12 +5,18 @@
 set -eu
 APK=$1; OUT=$2; APP=games.corkboard.app; mkdir -p "$OUT"
 exec > >(tee "$OUT/steps.txt") 2>&1; set -x
-shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
-visit() { adb shell am start -W -a android.intent.action.VIEW -d "'$1'" $APP > /dev/null; }
+shot() {
+  sleep "${2:-3}"
+  adb exec-out screencap -p > "$OUT/$1.png"
+  [ "$(head -c 4 "$OUT/$1.png" | tail -c 3)" = PNG ] || { cat "$OUT/$1.png"; sleep 6; adb exec-out screencap -p > "$OUT/$1.png"; }
+}
+# The newest Android sometimes needs asking twice
+visit() { adb shell am start -W -a android.intent.action.VIEW -d "'$1'" $APP || { sleep 6; adb shell am start -a android.intent.action.VIEW -d "'$1'" $APP || true; }; }
 until adb shell service check package | grep -q "found" && ! adb shell service check package | grep -q "not found"; do sleep 2; done
 for n in 1 2 3 4; do adb install -r "$APK" && break; sleep 10; done
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
-adb shell settings put system screen_off_timeout 600000
+adb shell settings put system screen_off_timeout 600000 || true
+adb shell uptime
 adb logcat -c
 adb shell am start -n $APP/.MainActivity
 shot 0-opening 1
