@@ -1,0 +1,60 @@
+2027-01-01 22:57:45.322 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.327 Df Corkboard[15974:cb07] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 22:57:45.415 Df Corkboard[15974:cafe] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 22:57:45.416 Df Corkboard[15974:cafe] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:57:45.416 Df Corkboard[15974:cafe] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:57:45.416 Df Corkboard[15974:cafe] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:57:45.428 Df Corkboard[15974:cafe] [com.apple.BacklightServices:scenes] 0x600000c18030 setDelegate:<0x600000c18480 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:games.corkboard.app-default
+2027-01-01 22:57:45.429 Df Corkboard[15974:cafe] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 22:57:45.432 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 22:57:45.432 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10510a3e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:57:45.432 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10510a3e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:57:45.432 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 22:57:45.451 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.451 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.465 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.465 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.470 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.511 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.511 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.514 E  Corkboard[15974:cb0c] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: error = 2→(98) NOT_CODESIGNED;
+2027-01-01 22:57:45.514 E  Corkboard[15974:cb0c] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2027-01-01 22:57:45.514 E  Corkboard[15974:cb0c] [com.apple.ManagedConfiguration:MC] Error getting system group container for systemgroup.com.apple.configurationprofiles: 98
+2027-01-01 22:57:45.544 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.580 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.580 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.616 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.616 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.719 Df Corkboard[15974:cb0f] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:45.891 Df Corkboard[15974:cafe] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 22:57:46.281 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10500a730; contextId: 0x6FF98247; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:57:46.289 Df Corkboard[15974:cb19] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026083c0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; status: ancestor> was:target
+2027-01-01 22:57:46.289 Df Corkboard[15974:cafe] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 05D85153-B5F9-403F-976E-4727CA22FC0C
+2027-01-01 22:57:46.500 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:46.956 E  Corkboard[15974:cb05] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: CEED62FB-3EBD-4375-9282-D6A4FFBB3F47])
+2027-01-01 22:57:46.956 Df Corkboard[15974:cafe] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/47A0F38B-14E9-4F40-86A1-949101663292/Library/WebKit/games.corkboard.app/WebsiteData/Default'
+2027-01-01 22:57:47.263 Df Corkboard[15974:cafe] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 05D85153-B5F9-403F-976E-4727CA22FC0C
+2027-01-01 22:57:47.380 Df Corkboard[15974:cafe] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10510a3e0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:57:47.460 Df Corkboard[15974:cafe] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 05D85153-B5F9-403F-976E-4727CA22FC0C
+2027-01-01 22:57:48.365 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] WebContent[15979] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:48.366 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] WebContent[15983] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:48.367 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] WebContent[15984] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:48.367 Df Corkboard[15974:cb0a] [com.apple.xpc:connection] [0x104317fc0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:57:48.368 Df Corkboard[15974:cb06] [com.apple.xpc:connection] [0x1043118f0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:57:48.368 Df Corkboard[15974:cb06] [com.apple.xpc:connection] [0x104307bd0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:57:48.466 E  Corkboard[15974:cba0] [com.apple.WebKit:ProcessSuspension] WebContent[15984] 0x119048100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:57:48.475 E  Corkboard[15974:cba0] [com.apple.WebKit:ProcessSuspension] WebContent[15983] 0x106048100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:57:48.538 E  Corkboard[15974:cafe] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: error = 2→(98) NOT_CODESIGNED;
+2027-01-01 22:57:48.539 E  Corkboard[15974:cafe] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: error = ((container_error_t)98) NOT_CODESIGNED
+2027-01-01 22:57:50.174 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:51.089 Df Corkboard[15974:cafe] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=15974 task=Corkboard[15974]/0#-1 LF=22
+2027-01-01 22:57:52.962 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519297) name = positionX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.962 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519298) name = positionY, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.963 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519299) name = positionZ, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.963 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519300) name = forwardX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.963 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519301) name = forwardY, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.963 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519302) name = forwardZ, value = -1, default = -1, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.963 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519303) name = upX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.964 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519304) name = upY, value = 1, default = 1, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.965 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] AudioParam::AudioParam(481296717662519305) name = upZ, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:57:52.991 Df Corkboard[15974:cba0] [com.apple.WebKit:Media] WebContent[15979] MediaSessionManageriOS::updateSessionState(0) setting category = AmbientSound, mode = Default, policy = Default, previous category = None
