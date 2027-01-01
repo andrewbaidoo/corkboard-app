@@ -15,7 +15,8 @@ import SwiftUI
     var sent: (email: String, kept: Bool)?
     var said: (words: String, bad: Bool)?
     var trouble: String?
-    private(set) var sound = true, vibration = true
+    private(set) var sound = true
+    private(set) var vibration = true
     private let web: Web
 
     init(_ web: Web) { self.web = web }
