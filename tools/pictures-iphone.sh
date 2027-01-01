@@ -8,9 +8,10 @@ xcrun simctl list devices | grep "$PHONE"
 xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 xcrun simctl install "$PHONE" "$APP"
 # shot <name> <page> [a script for the page, once it's there] [how long to wait]. SLOW=3 for a Mac that needs three times as long
+# PRE="window.DONE = 1;" shot … for something the made-up server should know
 SLOW=${SLOW:-1}
 shot() {
-  local js="$SERVER_JS" then="${3:-}"
+  local js="${PRE:-} $SERVER_JS" then="${3:-}"
   if [ -n "$then" ]; then js="$js
 (() => { const want = '$2', wait = ms => new Promise(r => setTimeout(r, ms * $SLOW)), tap = (...w) => w.forEach(x => { const b = [...document.querySelectorAll('button, a')].find(y => (y.dataset.w || y.dataset.act || y.textContent.trim()) === x); if (b) b.click(); else console.log('no', x); });
   const go = async () => { await wait(1000); $then }, up = () => { const k = document.documentElement.dataset.kind; if (k && (!want || !['today', 'list'].includes(k))) go(); else setTimeout(up, 150); }; setTimeout(up, 300); })();"; fi
@@ -28,10 +29,13 @@ looks() {
 }
 xcrun simctl ui "$PHONE" appearance light; sleep 2
 looks 1-
-shot 2-group hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN', 'SLEET'); await wait(300); tap('submit')" 9
+PRE="window.DONE = 1;" shot 1-done ""
+FOUND="const play = async (...all) => { for (const g of all) { tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2300); } };"
+shot 2-away hoodwink-daily "document.querySelector('.rh-toast').classList.remove = () => {}; $FOUND play('ROBIN WREN FINCH PAN')" 9
+shot 2-group hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE')" 12
 shot 2-rules knot-daily "tap('help')" 8
 shot 2-puzzles hoodwink-1 "tap('files')" 8
-shot 2-result hoodwink-daily "for (const g of ['ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE']) { tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2500); }" 12
+shot 2-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH PAN', 'ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 26
 shot 2-days daily
 shot 2-needle thread-the-needle-1
 shot 2-stitch running-stitch-daily "tap('SECOND', 'MINUTE')"
@@ -42,6 +46,8 @@ shot 2-scrolled "" "scrollTo(0, 420)"
 xcrun simctl ui "$PHONE" appearance dark; sleep 2
 looks 3-dark-
 shot 3-dark-rules hoodwink-1 "tap('help')" 8
+PRE="window.DONE = 1;" shot 3-dark-done ""
+shot 3-dark-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 22
 xcrun simctl terminate "$PHONE" $ID; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon-dark.png"
 xcrun simctl ui "$PHONE" appearance light; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon.png"
 # The icon by itself, in the ways a phone can show it

@@ -105,6 +105,9 @@
 .app :is(.rh-pins,.kn-pins,.gk-pins) i{width:13px;height:13px}
 .app :is(.rh-ctrl,.kn-ctrl,.gk-ctrl)[data-ref],.app .lifted,.app :is(.rh-toast,.kn-toast,.gk-toast){display:none!important}
 .app :is(.rh-lede,.kn-lede,.gk-lede):has(+*>:is(.rh-show,.kn-show,.gk-show)){opacity:1}
+/* The glass it's said in comes down over the name, which makes way for it */
+.app :is(.rh-title,.kn-title,.gk-title){transition:opacity .2s}
+.app :is(.rh-wrap,.kn-wrap,.gk-wrap):has(:is(.rh-show,.kn-show,.gk-show)) :is(.rh-title,.kn-title,.gk-title){opacity:0}
 .app :is(.rh-stamp,.kn-stamp,.gk-stamp)>div{border-radius:30px}
 .app :is(.rh-wait,.kn-wait,.gk-wait){border-radius:28px;background:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.13))}
 .app .kn-badge{top:12px;right:12px}

@@ -89,7 +89,7 @@ function settle(more = {}) {
   shown = {...p, ground: RGB(getComputedStyle(document.body).backgroundColor)};
   page.dataset.kind = p.kind;
   const now = JSON.stringify(shown);
-  if (more.how) clock = row = '';
+  if (more.how) { clock = null; row = ''; }
   if (now !== said || more.how) { said = now; tell('here', {place: shown, ...more}); }
   heading();
   sky();
@@ -108,19 +108,18 @@ function heading() {
   eye = new IntersectionObserver(([x]) => tell('named', {on: !x.isIntersecting && x.boundingClientRect.top < 200}), {rootMargin: `-${Math.round(bar)}px 0px 0px 0px`});
   eye.observe(h);
 }
-// The clock has to stay readable on whatever is behind it, and so do the tabs. Today has the games' colours there, and a finished one is black
+// The clock has to stay readable on whatever is behind it. Today has the games' colours up there, and a finished one is black
 const RGB = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number), isDark = c => c[0] * .299 + c[1] * .587 + c[2] * .114 < 110;
-let clock = '';
+let clock = null;
 function sky() {
   if (!shown) return;
-  let c = shown.ground, tabs = null;
+  let c = shown.ground;
   if (shown.kind === 'today') {
-    const all = [...document.querySelectorAll('.block')].filter(x => !x.hidden).map(x => [x, x.getBoundingClientRect()]), at = y => { const b = all.filter(([, r]) => r.top < y && r.bottom > y + 12).pop(); return b && RGB(getComputedStyle(b[0]).backgroundColor); };
-    c = at(28) || c;
-    tabs = at(innerHeight - 60);
+    const b = [...document.querySelectorAll('.block')].filter(x => { const r = x.getBoundingClientRect(); return !x.hidden && r.top < 28 && r.bottom > 40; }).pop();
+    if (b) c = RGB(getComputedStyle(b).backgroundColor);
   }
-  const x = {dark: isDark(c), tabs: tabs ? (isDark(tabs) ? 'dark' : 'light') : ''}, now = JSON.stringify(x);
-  if (now !== clock) { clock = now; tell('sky', x); }
+  const dark = isDark(c);
+  if (dark !== clock) { clock = dark; tell('sky', {dark}); }
 }
 let due = 0;
 addEventListener('scroll', () => { if (!due && shown && shown.kind === 'today') due = requestAnimationFrame(() => { due = 0; sky(); }); }, {passive: true});

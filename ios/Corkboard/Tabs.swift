@@ -65,17 +65,6 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         if url.scheme == "https", url.host() == "corkboard.games" { open(url.path().hasPrefix("/multiplayer") ? "multiplayer/" + at : at) }
     }
 
-    /// The glass of the bars goes by what's behind it on this screen, which isn't always what the phone is set to
-    func dressBars() {
-        guard let stack = selectedViewController as? Stack else { return }
-        let page = stack.topViewController as? Page
-        if stack.navigationBar.overrideUserInterfaceStyle != page?.above ?? .unspecified { stack.navigationBar.overrideUserInterfaceStyle = page?.above ?? .unspecified }
-        if tabBar.overrideUserInterfaceStyle != page?.below ?? .unspecified { tabBar.overrideUserInterfaceStyle = page?.below ?? .unspecified }
-    }
-
-    func tabBarController(_ tabBarController: UITabBarController, didSelect controller: UIViewController) { dressBars() }
-    override var selectedViewController: UIViewController? { didSet { if isViewLoaded { dressBars() } } }
-
     private func leaderboard(_ game: Game?, _ day: String?) -> UIViewController {
         UIHostingController(rootView: LeaderboardScreen(standings: Standings(games, game, day), play: { [weak self] in self?.open("\($0.rawValue)-daily") }, signIn: { [weak self] in self?.open("account") }))
     }
@@ -123,7 +112,7 @@ extension Tabs: WebEar {
         case "here": arrived(x, web)
         case "named": screen?.name(shown: x["on"] as? Bool ?? false)
         case "room": return web.room?.told
-        case "sky": screen?.sky(above: x["dark"] as? Bool == true ? .dark : .light, below: x["tabs"] as? String == "dark" ? .dark : x["tabs"] as? String == "light" ? .light : .unspecified)
+        case "sky": screen?.sky(is: x["dark"] as? Bool == true ? .dark : .light)
         case "buttons": screen?.buttons((try? Web.read(x["row"], as: [Key].self)) ?? [])
         case "say": screen?.say(x["text"] as? String ?? "")
         case "shouts": screen?.shouts(x["list"] as? [String] ?? [])
@@ -183,7 +172,12 @@ extension Tabs: WebEar {
         let next = Page(web, place)
         next.take()
         next.become(place)
-        if screen.door != nil { next.preferredTransition = .zoom { [weak screen] _ in screen?.door } }
+        if screen.door != nil {
+            // It grows out of the card, and shrinks back into it. A swipe to the right does that too, but one down the board doesn't
+            let how = UIViewController.Transition.ZoomOptions()
+            how.interactiveDismissShouldBegin = { $0.willBegin && $0.velocity.dx > abs($0.velocity.dy) }
+            next.preferredTransition = .zoom(options: how) { [weak screen] _ in screen?.door }
+        }
         stack.pushViewController(next, animated: true)
     }
 

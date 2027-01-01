@@ -14,9 +14,8 @@ final class Page: UIViewController {
     private var deckScreen: UIHostingController<Deck>?
     private var lift: NSLayoutConstraint?
     private lazy var toast = Toast()
-    /// Whether it's dark or light behind the clock and the bar at the top, and behind the tabs. Their glass goes by that
-    private(set) var above = UIUserInterfaceStyle.unspecified
-    private(set) var below = UIUserInterfaceStyle.unspecified
+    /// Whether it's dark or light behind the clock and the bar at the top. The glass up there goes by that
+    private(set) var sky = UIUserInterfaceStyle.unspecified
     private var settled = false                // it has come in, and isn't on its way out
 
     init(_ web: Web, _ place: Place) {
@@ -28,7 +27,7 @@ final class Page: UIViewController {
 
     @available(*, unavailable) required init?(coder: NSCoder) { nil }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { above == .dark ? .lightContent : above == .light ? .darkContent : .default }
+    override var preferredStatusBarStyle: UIStatusBarStyle { sky == .dark ? .lightContent : sky == .light ? .darkContent : .default }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,6 +36,7 @@ final class Page: UIViewController {
         if place.deep == 2 { buildDeck() }
         dress()
         if web.screen == nil { take(); web.load() }
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (page: Page, _: UITraitCollection) in page.scrolled(to: page.web.view.scrollView.contentOffset.y) }
     }
 
     // MARK: the page comes and goes
@@ -49,6 +49,7 @@ final class Page: UIViewController {
         web.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.insertSubview(web.view, at: 0)
         setContentScrollView(web.view.scrollView)
+        scrolled(to: web.view.scrollView.contentOffset.y)
         measure()
     }
 
@@ -153,20 +154,19 @@ final class Page: UIViewController {
         navigationItem.rightBarButtonItem = it
     }
 
-    func sky(above: UIUserInterfaceStyle, below: UIUserInterfaceStyle) {
-        self.above = above
-        self.below = below
+    func sky(is style: UIUserInterfaceStyle) {
+        sky = style
         setNeedsStatusBarAppearanceUpdate()
-        (tabBarController as? Tabs)?.dressBars()
+        (navigationController as? Stack)?.dress()
     }
 
     /// At rest nothing blurs under the bars. Once the page moves, what goes under them does. Today keeps its colours clear: its cards see to the
-    /// clock themselves (src/iphone.css)
+    /// clock themselves (src/iphone.css). In the dark the white words on the tabs do need the phone's own shade behind them
     func scrolled(to y: CGFloat) {
         guard #available(iOS 26.0, *) else { return }
-        let scroll = web.view.scrollView, rest = y < 4, today = place.kind == "today"
+        let scroll = web.view.scrollView, rest = y < 4, today = place.kind == "today", clear = rest && today && traitCollection.userInterfaceStyle != .dark
         if scroll.topEdgeEffect.isHidden != (rest || today) { scroll.topEdgeEffect.isHidden = rest || today }
-        if scroll.bottomEdgeEffect.isHidden != (rest && today) { scroll.bottomEdgeEffect.isHidden = rest && today }
+        if scroll.bottomEdgeEffect.isHidden != clear { scroll.bottomEdgeEffect.isHidden = clear }
     }
 
     // MARK: the buttons under a board

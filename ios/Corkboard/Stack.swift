@@ -13,17 +13,21 @@ final class Stack: UINavigationController, UINavigationControllerDelegate {
 
     override var childForStatusBarStyle: UIViewController? { topViewController }
 
+    /// The glass of the bar goes by what's behind it on this screen, which isn't always what the phone is set to
+    func dress() {
+        let sky = (topViewController as? Page)?.sky ?? .unspecified
+        if navigationBar.overrideUserInterfaceStyle != sky { navigationBar.overrideUserInterfaceStyle = sky }
+    }
+
     func navigationController(_ stack: UINavigationController, willShow screen: UIViewController, animated: Bool) {
-        (tabBarController as? Tabs)?.dressBars()
+        dress()
         // A swipe back can change its mind
-        stack.transitionCoordinator?.notifyWhenInteractionChanges { [weak self] in
-            if $0.isCancelled { (self?.tabBarController as? Tabs)?.dressBars() }
-        }
+        stack.transitionCoordinator?.notifyWhenInteractionChanges { [weak self] in if $0.isCancelled { self?.dress() } }
     }
 
     /// Back on a screen whose page went on to another one: the page comes back too
     func navigationController(_ stack: UINavigationController, didShow screen: UIViewController, animated: Bool) {
-        (tabBarController as? Tabs)?.dressBars()
+        dress()
         guard let page = screen as? Page, page.web.screen !== page else { return }
         Task { await page.comeBack() }
     }

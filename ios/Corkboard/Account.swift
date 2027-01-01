@@ -128,6 +128,7 @@ struct AccountScreen: View {
                             .background(said.bad ? Game.knot.colour : Game.needle.colour, in: .rect(cornerRadius: 22, style: .continuous))
                     }
                 }
+                .padding(.top, -5)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
                 .listRowSeparator(.hidden)

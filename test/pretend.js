@@ -1,11 +1,12 @@
 /* Stands in for the iPhone app (ios/Corkboard) in a browser on a computer: it answers src/iphone.js, keeps the pages it would have on top of
    each other, and with PRETEND.draw it draws something like the phone's bars, for looking at a page. */
 (() => {
-const P = window.PRETEND = Object.assign({said: [], stack: [], kept: null, draw: false, tab: 'Today'}, window.PRETEND);
+const P = window.PRETEND = Object.assign({said: [], stack: [], kept: null, draw: false, tab: 'Today', phone: {clock: 62, tabs: 83, deck: 86}}, window.PRETEND);
 const call = (name, x) => Corkboard.app.call(name, x);
+P.bars = deep => ({clock: P.phone.clock, top: P.phone.clock + 54, low: deep === 2 ? P.phone.deck : P.phone.tabs});   // what they cover (Room in Web.swift)
 P.calls = what => P.said.filter(m => m.what === what);
 P.last = what => P.calls(what).pop();
-P.back = async (to = P.stack.length - 2) => { P.stack.length = to + 1; await call('show', {at: P.stack[to].at, y: P.stack[to].y || 0}); paint(); };
+P.back = async (to = P.stack.length - 2) => { P.stack.length = to + 1; await call('room', P.bars(P.stack[to].deep)); await call('show', {at: P.stack[to].at, y: P.stack[to].y || 0}); paint(); };
 function answer(m) {
   const top = P.stack[P.stack.length - 1];
   switch (m.what) {
@@ -13,9 +14,10 @@ function answer(m) {
       const i = P.stack.findIndex(p => p.id === m.place.id);
       if (i > -1) { setTimeout(() => P.back(i), 30); return {how: 'back'}; }
       if (top) top.y = scrollY;
-      return {how: m.place.deep > top.deep ? 'push' : 'stay'};
+      return {how: m.place.deep > top.deep ? 'push' : 'stay', ...P.bars(m.place.deep)};
     }
     case 'here': if (m.how === 'push' || m.how === 'first') P.stack.push({...m.place}); else Object.assign(top, m.place); setTimeout(paint); return null;
+    case 'room': return P.bars(top ? top.deep : 0);
     case 'kept': return P.kept;
     case 'keep': P.kept = m.value; return null;
     case 'share': return true;
@@ -35,13 +37,13 @@ function paint() {
   const p = P.stack[P.stack.length - 1] || {}, dark = matchMedia('(prefers-color-scheme: dark)').matches, deep = p.deep === 2;
   b.shadowRoot.innerHTML = `<style>
     :host{position:fixed;inset:0;z-index:99;pointer-events:none;font:600 17px -apple-system,Inter,"Helvetica Neue",Arial;color:${dark ? '#fff' : '#000'}}
-    .up{top:calc(env(safe-area-inset-top) - 54px)}.g{position:absolute;display:grid;place-items:center;height:44px;min-width:44px;border-radius:30px;background:${dark ? 'rgb(40 40 40/.55)' : 'rgb(255 255 255/.52)'};backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 0 0 .7px rgb(255 255 255/.75),0 5px 22px rgb(0 0 0/.13);box-sizing:border-box}
-    .clock{position:absolute;top:calc(env(safe-area-inset-top)/2 - 37px);left:52px;font-size:17px;color:${P.sky && P.sky.dark ? '#fff' : '#000'}}
-    .t{position:absolute;top:calc(env(safe-area-inset-top) - 50px);left:0;right:0;text-align:center}.t small{display:block;font-size:12px;font-weight:500;opacity:.65}
+    .up{top:calc(var(--top) - 54px)}.g{position:absolute;display:grid;place-items:center;height:44px;min-width:44px;border-radius:30px;background:${dark ? 'rgb(40 40 40/.55)' : 'rgb(255 255 255/.52)'};backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 0 0 .7px rgb(255 255 255/.75),0 5px 22px rgb(0 0 0/.13);box-sizing:border-box}
+    .clock{position:absolute;top:calc(var(--top)/2 - 37px);left:52px;font-size:17px;color:${P.sky && P.sky.dark ? '#fff' : '#000'}}
+    .t{position:absolute;top:calc(var(--top) - 50px);left:0;right:0;text-align:center}.t small{display:block;font-size:12px;font-weight:500;opacity:.65}
     .tabs{left:21px;right:21px;bottom:21px;height:62px;display:flex;justify-content:space-around;font-size:10.5px}
     .tabs span{display:grid;place-items:center;gap:1px;padding:5px 14px;border-radius:26px}.tabs i{font:400 21px/1 Arial}.tabs .on{background:rgb(0 0 0/.09)}
     .deck{position:absolute;left:18px;right:18px;bottom:30px;display:flex;gap:9px}.deck .g{position:relative;height:52px;padding:0 19px}.deck .go{flex:1;background:${dark ? '#fff' : '#000'};color:${dark ? '#000' : '#fff'}}.deck .wait{flex:1}.deck .off{color:rgb(${dark ? '255 255 255' : '0 0 0'}/.35)}.deck .icon{width:52px;padding:0}
-    .say{top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);padding:0 20px;white-space:nowrap}
+    .say{top:calc(var(--top) + 2px);left:50%;transform:translateX(-50%);padding:0 20px;white-space:nowrap}
     </style><b class="clock">9:41</b>
     ${P.stack.length > 1 ? '<div class="g up" style="left:16px">‹</div>' : ''}
     ${p.kind === 'today' ? '<div class="g up" style="right:16px">▦</div>' : p.kind === 'game' ? '<div class="g up" style="right:16px">?</div>' : ''}

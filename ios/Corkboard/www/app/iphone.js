@@ -114,7 +114,10 @@
     shown = { ...p, ground: RGB(getComputedStyle(document.body).backgroundColor) };
     page.dataset.kind = p.kind;
     const now = JSON.stringify(shown);
-    if (more.how) clock = row = "";
+    if (more.how) {
+      clock = null;
+      row = "";
+    }
     if (now !== said || more.how) {
       said = now;
       tell("here", { place: shown, ...more });
@@ -138,22 +141,21 @@
   }
   var RGB = (c) => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
   var isDark = (c) => c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114 < 110;
-  var clock = "";
+  var clock = null;
   function sky() {
     if (!shown) return;
-    let c = shown.ground, tabs = null;
+    let c = shown.ground;
     if (shown.kind === "today") {
-      const all = [...document.querySelectorAll(".block")].filter((x2) => !x2.hidden).map((x2) => [x2, x2.getBoundingClientRect()]), at = (y) => {
-        const b = all.filter(([, r]) => r.top < y && r.bottom > y + 12).pop();
-        return b && RGB(getComputedStyle(b[0]).backgroundColor);
-      };
-      c = at(28) || c;
-      tabs = at(innerHeight - 60);
+      const b = [...document.querySelectorAll(".block")].filter((x) => {
+        const r = x.getBoundingClientRect();
+        return !x.hidden && r.top < 28 && r.bottom > 40;
+      }).pop();
+      if (b) c = RGB(getComputedStyle(b).backgroundColor);
     }
-    const x = { dark: isDark(c), tabs: tabs ? isDark(tabs) ? "dark" : "light" : "" }, now = JSON.stringify(x);
-    if (now !== clock) {
-      clock = now;
-      tell("sky", x);
+    const dark = isDark(c);
+    if (dark !== clock) {
+      clock = dark;
+      tell("sky", { dark });
     }
   }
   var due = 0;

@@ -5,19 +5,17 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); WWW = os.path.join(HERE, '..', 'ios', 'Corkboard', 'www'); DB = os.environ.get('CORKBOARD_SITE', '../corkboard')
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
 #         width, height, clock, what the tabs cover, what the buttons cover, dots
-PHONES = {'pro': (402, 874, 62, 83, 96, 3), 'max': (440, 956, 62, 83, 96, 3), 'small': (375, 667, 20, 70, 72, 2), 'e': (390, 844, 47, 83, 96, 3), 'ipad': (834, 1194, 24, 30, 90, 2)}
+PHONES = {'pro': (402, 874, 62, 83, 86, 3), 'max': (440, 956, 62, 83, 86, 3), 'small': (375, 667, 20, 70, 70, 2), 'e': (390, 844, 47, 83, 86, 3), 'ipad': (834, 1194, 24, 30, 90, 2)}
 class Phone:
     def __init__(s, b, root, name='pro', scheme='light', draw=True, more=''):
-        s.w, s.h, s.clock, s.tabs, s.deck, dots = PHONES[name]; s.root = root
+        s.w, s.h, s.clock, tabs, deck, dots = PHONES[name]; s.root = root
         s.c = b.new_context(viewport={'width': s.w, 'height': s.h}, is_mobile=True, has_touch=True, device_scale_factor=dots, color_scheme=scheme, user_agent=UA, locale='en-GB', timezone_id='Europe/Amsterdam')
-        s.c.add_init_script(f'window.PRETEND = {{draw: {str(draw).lower()}}};' + more); s.c.add_init_script(path=os.path.join(HERE, 'pretend.js')); s.p = s.c.new_page(); s.p.set_default_timeout(12000); s.errs = []
+        s.c.add_init_script(f'window.PRETEND = {{draw: {str(draw).lower()}, phone: {{clock: {s.clock}, tabs: {tabs}, deck: {deck}}}}};' + more); s.c.add_init_script(path=os.path.join(HERE, 'pretend.js')); s.p = s.c.new_page(); s.p.set_default_timeout(12000); s.errs = []
         s.p.on('pageerror', lambda e: s.errs.append(str(e) + '\n' + (e.stack or '')[:600])); s.p.on('console', lambda m: s.errs.append(m.text) if m.type == 'error' and 'Failed to load' not in m.text else None)
-        s.cdp = s.c.new_cdp_session(s.p); s.low(s.tabs)
-    def low(s, n): s.cdp.send('Emulation.setSafeAreaInsetsOverride', {'insets': {'top': s.clock + 54, 'bottom': n, 'left': 0, 'right': 0}})
     def go(s, to='', wait=900):
         """A page by its address, as the app opens it"""
-        s.p.goto('about:blank'); f, _, at = to.partition('#'); s.low(s.tabs); s.p.goto(s.root + (f or '')); s.p.wait_for_function("() => PRETEND.calls('ready').length > 0")
-        if at: s.p.evaluate("at => Corkboard.app.call('visit', {at})", at); s.p.wait_for_function("() => PRETEND.stack.length > 1"); s.low(s.deck if s.p.evaluate('PRETEND.stack.at(-1).deep') == 2 else s.tabs)
+        s.p.goto('about:blank'); f, _, at = to.partition('#'); s.p.goto(s.root + (f or '')); s.p.wait_for_function("() => PRETEND.calls('ready').length > 0")
+        if at: s.p.evaluate("at => Corkboard.app.call('visit', {at})", at); s.p.wait_for_function("() => PRETEND.stack.length > 1")
         s.p.wait_for_timeout(wait); s.p.evaluate('PRETEND.paint()')
     said = lambda s, what='': s.p.evaluate('w => w ? PRETEND.calls(w) : PRETEND.said', what)
     last = lambda s, what: s.p.evaluate('w => PRETEND.last(w)', what)
