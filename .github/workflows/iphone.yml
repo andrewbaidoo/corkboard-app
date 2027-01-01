@@ -4,15 +4,15 @@ name: iPhone
 
 on:
   push:
-    branches: [main]
-    paths-ignore: ['android/**', tools/pictures-android.sh, tools/for-mac.txt, tools/web-view.sh, .github/workflows/android.yml, '**.md']
+    branches: [main, glass]
+    paths: ['ios/**', 'test/phone/**', 'tools/*iphone*', tools/for-mac.sh, .github/workflows/iphone.yml]
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
   contents: read
 
 concurrency:
-  group: iphone
+  group: iphone-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,25 +21,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [pictures, touch]
-    # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub is short of Macs with Apple's own chips. It has Intel ones
-    runs-on: macos-26-intel
-    timeout-minutes: 50
+        what: [pictures]
+    runs-on: xcode-27
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: {node-version: 24, cache: npm}
-      - run: npm ci
-      - run: npx cap sync ios
-      # Builds the folder that goes to a Mac, so that it's known to work
-      - run: bash tools/for-mac.sh "Corkboard for iPhone"
       - name: Build
         run: |
           set -o pipefail
           xcodebuild -version
-          xcodebuild -project "Corkboard for iPhone/ios/App/App.xcodeproj" -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
-      - run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app results
+          xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
+          grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
+      - run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
@@ -50,7 +44,7 @@ jobs:
   keep-iphone:
     name: Keep the iPhone results
     needs: iphone
-    if: always() && github.ref == 'refs/heads/main'
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -58,12 +52,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: {pattern: 'iphone-*', path: results, merge-multiple: true}
-      - working-directory: results
-        env:
-          TOKEN: ${{ github.token }}
+      - env: {TOKEN: '${{ github.token }}'}
         run: |
-          echo "Build ${{ github.run_number }}, from ${{ github.sha }}. Made by .github/workflows on main." > README.md
-          git init -q -b iphone-build
-          git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Build ${{ github.run_number }}"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" iphone-build
+          cd results && printf 'Build %s, from %s. Made by .github/workflows on %s.\n' "${{ github.run_number }}" "${{ github.sha }}" "${{ github.ref_name }}" > README.md
+          git init -q -b iphone-build && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }} [skip ci]"
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-build

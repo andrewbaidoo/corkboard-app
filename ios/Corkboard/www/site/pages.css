@@ -1,0 +1,84 @@
+/* Daily, Leaderboard and Account. (Numbered tiles, .pd, are styled with the games' in games/games.css.) */
+.pagev{flex:1}
+.pg{padding:clamp(8px,2.4vw,28px) var(--edge) 24px}
+.pg-title{margin:0 0 clamp(14px,2vw,22px);font-size:clamp(66px,13vw,136px);line-height:.88}
+.pg-lede{max-width:52ch;margin:0;font-size:18px;text-wrap:pretty}
+.pg-narrow{max-width:calc(680px + 2 * var(--edge))}
+.pg h2{margin:0 0 12px;font-size:clamp(34px,5vw,44px)}
+.pg p{margin:0 0 12px}
+.pg-small{color:var(--soft);font-size:15px}
+.pg a:not(.btn,.pd,.lb-tabs a,.lb-step,.d-now){color:inherit;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* Daily: a band of colour for each game, with today's puzzle and the days before it */
+.d-bands{margin:clamp(20px,3vw,34px) calc(-1 * var(--edge)) 0}
+.d-band{display:grid;gap:18px 40px;padding:22px var(--edge) 26px;background:var(--game);color:#000;--fg:#000;--bg:var(--game);--solid:#000;--solid-fg:#fff;--faint:#fff}
+@media (min-width:900px){.d-band{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
+.d-now{display:block;color:inherit;text-decoration:none}
+.t-game{display:block;font:400 clamp(44px,6.4vw,84px)/.92 var(--big)}
+.t-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;line-height:1.25}
+.t-st{font-weight:600}
+.d-past p{margin:0 0 9px;font-weight:600;font-size:16px}
+.pds{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px}
+.d-end{margin-top:26px!important}
+
+/* Leaderboard: one game at a time, on its colour (in the dark, with the title in it) */
+:root[data-game] .pg-title{color:light-dark(#000,var(--game))}
+.lb-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 34px}
+@media (min-width:760px){.lb-tabs{display:flex;flex-wrap:wrap}}
+.lb-tabs a{display:grid;place-items:center;min-height:56px;padding:0 18px;border-radius:var(--r);background:var(--tile);color:inherit;font:400 clamp(23px,6vw,28px)/1 var(--big);text-align:center;text-decoration:none;transition:var(--now,var(--press))}
+.lb-tabs a:is(:active,.down){scale:.95;--now:var(--press-in)}
+.lb-tabs a[aria-current]{background:var(--solid);color:var(--solid-fg)}
+@media (hover:hover){.lb-tabs a:hover:not([aria-current]){box-shadow:inset 0 0 0 2px var(--fg)}}
+.lb-cols{display:grid;gap:44px clamp(24px,3vw,44px)}
+@media (min-width:980px){.lb-cols{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.lb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-bottom:8px}
+.lb-head h2{margin:0}
+.lb-steps{display:flex;gap:2px;margin-right:-8px}
+.lb-step{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r);color:inherit;transition:var(--now,var(--press))}
+.lb-step .ico{width:22px;height:22px}
+.lb-step[href]:hover{background:var(--faint)}
+.lb-step:is(:active,.down):not([aria-disabled]){scale:.86;--now:var(--press-in)}
+.lb-step[aria-disabled]{opacity:.25}
+.lb-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.lb-list li{display:grid;grid-template-columns:minmax(1.6em,auto) minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px;padding:6px 14px;border-radius:var(--r);background:var(--tile)}
+.lb-list li.me{background:var(--solid);color:var(--solid-fg)}
+.lb-sum{margin:12px 0 0!important}
+.lb-place{font:400 26px/1 var(--big)}
+.lb-name{font-weight:600;overflow-wrap:anywhere}
+.lb-score{font-size:15px;white-space:nowrap}
+.lb-end{max-width:62ch;margin-top:44px!important}
+
+/* Account */
+.pg-block{margin:0 0 48px}
+.pg-form label{display:block;margin:4px 0 7px;font-weight:600}
+.pg-row{display:flex;flex-wrap:wrap;gap:8px}
+.pg-row input{flex:1 1 230px;min-height:50px;padding:0 14px;border:2px solid var(--fg);border-radius:var(--r);background:var(--bg);font-size:17px}
+.pg-row input::placeholder{color:var(--soft);opacity:1}
+.pg-code input{flex:0 1 190px;font-size:24px;letter-spacing:.14em}
+.pg-after{margin-top:18px!important}
+.pg-hint{margin:8px 0 0!important;color:var(--soft);font-size:15px}
+.pg-err{margin:10px 0 0!important;font-weight:700}
+.pg-or{margin:14px 0 10px!important}
+.pg-flash{margin:0 0 28px!important;padding:13px 16px 14px;border-radius:var(--r);background:var(--blue);color:#000;font-weight:600}
+.pg-flash.bad{background:var(--orange)}
+.pg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pg-actions+p{margin-top:16px}
+.pg-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.pg-links a{display:inline-flex;align-items:center;min-height:44px}
+.pg-link{min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline 2px;text-underline-offset:4px;cursor:pointer}
+.pg-dialog{padding:26px 24px 24px}
+.pg-dialog h2{margin:0 0 12px;font-size:44px}
+.pg-dialog p{margin:0}
+
+/* Your stats, a block of each game's colour */
+.st-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:6px;margin-bottom:16px}
+.st-game{padding:16px 16px 18px;border-radius:var(--r);background:var(--game);color:#000}
+.st-game h3{margin:0 0 14px;font-size:30px}
+.st-nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin:0 0 16px}
+.st-nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.st-nums dt{font-size:14px;line-height:1.2}
+.st-nums dd{margin:0;font:400 38px/1 var(--big)}
+.st-bars{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.st-bars li{display:grid;grid-template-columns:9.4ch minmax(0,1fr);align-items:center;gap:10px;font-size:15px}
+.st-bar{width:calc(26px + (100% - 26px) * var(--w));padding:0 8px;background:#000;color:#fff;font:400 18px/24px var(--big);text-align:right}
+.st-game .pg-small{margin:0;color:#000}
