@@ -51,24 +51,32 @@
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
 			<string>hoodwink-daily</string>
+			<key>UIApplicationShortcutItemIconFile</key>
+			<string>MenuHoodwink</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Today’s Hoodwink</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
 			<string>knot-daily</string>
+			<key>UIApplicationShortcutItemIconFile</key>
+			<string>MenuKnot</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Today’s Knot</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
 			<string>thread-the-needle-daily</string>
+			<key>UIApplicationShortcutItemIconFile</key>
+			<string>MenuNeedle</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Today’s Thread the Needle</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
 			<string>running-stitch-daily</string>
+			<key>UIApplicationShortcutItemIconFile</key>
+			<string>MenuStitch</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Today’s Running Stitch</string>
 		</dict>

@@ -45,8 +45,9 @@ struct Standing: Decodable {
     var span = Span.day
     var day: String
     private(set) var firsts: [Game: String] = [:]
-    private(set) var now: Standing?
+    private(set) var now: (list: Standing, of: Span, day: String, game: Game)?
     private(set) var trouble: String?
+    private(set) var key = ""                // what's on the screen, or what couldn't be had
     private let web: Web
 
     init(_ web: Web, _ game: Game?, _ day: String?) {
@@ -55,25 +56,22 @@ struct Standing: Decodable {
         self.day = day.flatMap { $0.isEmpty ? nil : $0 } ?? Day.today
     }
 
-    var key: String { "\(game.rawValue) \(span.rawValue) \(day)" }
+    var wanted: String { "\(game.rawValue) \(span.rawValue) \(day)" }
     var live: [Game] { firsts.isEmpty ? Game.allCases : Game.allCases.filter { firsts[$0] != nil } }
     var first: String { firsts[game] ?? "2026-12-17" }
-    var number: Int { Day.number(day, since: first) }
     var isToday: Bool { day == Day.today }
 
     func load() async {
         if firsts.isEmpty, let x = try? await web.ask("games", as: Starts.self) { firsts = Dictionary(uniqueKeysWithValues: x.games.compactMap { g in Game(rawValue: g.id).map { ($0, g.first) } }) }
         if day < first { day = first }
-        let asked = key
+        let asked = wanted, span = self.span, day = self.day, game = self.game
         do {
             let x = try await web.ask("board", ["game": game.rawValue, "day": day, "span": span.rawValue], as: Standing.self)
-            if asked == key { withAnimation(.smooth) { now = x; trouble = nil } }
+            if asked == wanted { withAnimation(.smooth(duration: 0.3)) { now = (x, span, day, game); trouble = nil; key = asked } }
         } catch {
-            if asked == key, !(error is CancellationError) { withAnimation(.smooth) { now = nil; trouble = error.localizedDescription } }
+            if asked == wanted, !(error is CancellationError) { withAnimation(.smooth(duration: 0.3)) { now = nil; trouble = error.localizedDescription; key = asked } }
         }
     }
-
-    func clear() { now = nil; trouble = nil }
 }
 
 struct LeaderboardScreen: View {
@@ -100,7 +98,7 @@ struct LeaderboardScreen: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
                 if standings.span != .all { steps.padding(.top, 18) }
-                list.padding(.top, standings.span == .all ? 22 : 10)
+                list.padding(.top, standings.span == .all ? 22 : 10).opacity(standings.key == standings.wanted || standings.key.isEmpty ? 1 : 0.35)
                 Text("The day goes to whoever made the fewest mistakes, and ties share a place. A week runs Monday to Sunday and counts how many dailies you solved, then your mistakes. All time counts perfect solves first. A daily only counts on the day it comes out.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 24).padding(.top, 26)
             }
@@ -111,7 +109,7 @@ struct LeaderboardScreen: View {
         .background(ground.ignoresSafeArea())
         .animation(.smooth(duration: 0.35), value: standings.game)
         .refreshable { await standings.load() }
-        .task(id: standings.key) { await standings.load() }
+        .task(id: standings.wanted) { await standings.load() }
         .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 58 } action: { _, now in withAnimation(.easeOut(duration: 0.2)) { under = now } }
         .toolbar { ToolbarItem(placement: .principal) { Text("Leaderboard").font(.headline).opacity(under ? 1 : 0) } }
         .navigationBarTitleDisplayMode(.inline)
@@ -122,7 +120,7 @@ struct LeaderboardScreen: View {
             Glasses(spacing: 8) {
                 HStack(spacing: 8) {
                     ForEach(standings.live) { game in
-                        Button(game.name) { standings.clear(); standings.game = game }
+                        Button(game.name) { standings.game = game }
                             .buttonStyle(Chip(on: game == standings.game))
                             .accessibilityAddTraits(game == standings.game ? .isSelected : [])
                     }
@@ -157,29 +155,27 @@ struct LeaderboardScreen: View {
     }
 
     private func step(_ symbol: String, _ label: String, _ n: Int, on: Bool) -> some View {
-        Button(label, systemImage: symbol) {
-            standings.clear()
-            standings.day = min(Day.today, max(standings.first, Day.shift(standings.day, n)))
-        }
+        Button(label, systemImage: symbol) { standings.day = min(Day.today, max(standings.first, Day.shift(standings.day, n))) }
         .labelStyle(.iconOnly)
         .buttonStyle(Chip(on: false, round: true))
         .disabled(!on)
     }
 
     @ViewBuilder private var list: some View {
-        if let now = standings.now {
+        if let (now, span, day, game) = standings.now {
+            let number = Day.number(day, since: standings.firsts[game] ?? standings.first)
             VStack(alignment: .leading, spacing: 12) {
-                if let line = mine(now) { Text(line).font(.headline).padding(.horizontal, 24) }
+                if let line = mine(now, span) { Text(line).font(.headline).padding(.horizontal, 24) }
                 if now.top.isEmpty {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text(nobody)
-                        if standings.isToday, standings.span == .day { Button("Play today’s \(standings.game.puzzle)") { play(standings.game) }.buttonStyle(Chip(on: true)) }
+                        Text(nobody(span, number))
+                        if day == Day.today, span == .day { Button("Play today’s \(game.puzzle)") { play(game) }.buttonStyle(Chip(on: true)) }
                     }
                     .padding(.horizontal, 24)
                 } else {
                     VStack(spacing: 0) {
                         ForEach(now.top) { row in
-                            Line(row: row, score: score(row), me: !now.mine.isEmpty && row.name == now.mine)
+                            Line(row: row, score: score(row, span), me: !now.mine.isEmpty && row.name == now.mine)
                             if row.id != now.top.last?.id { Divider().padding(.leading, 62) }
                         }
                     }
@@ -187,11 +183,11 @@ struct LeaderboardScreen: View {
                     .clipShape(.rect(cornerRadius: 28, style: .continuous))
                     .padding(.horizontal, 14)
                 }
-                if standings.span == .day, let n = now.players, n > 0 {
-                    Text(n == 1 ? "1 person has finished No. \(standings.number)\((now.solved ?? 0) > 0 ? " and solved it" : "")." : "\(n) people have finished No. \(standings.number), and \(now.solved ?? 0) solved it.")
+                if span == .day, let n = now.players, n > 0 {
+                    Text(n == 1 ? "1 person has finished No. \(number)\((now.solved ?? 0) > 0 ? " and solved it" : "")." : "\(n) people have finished No. \(number), and \(now.solved ?? 0) solved it.")
                         .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24)
                 }
-                if standings.span == .day, !now.signed {
+                if span == .day, !now.signed {
                     Button(now.guest ? "Guest results aren’t listed. Sign in to put your name here." : "Sign in to put your name here.") { signIn() }
                         .font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading).padding(.horizontal, 24)
                 }
@@ -208,9 +204,9 @@ struct LeaderboardScreen: View {
         }
     }
 
-    private var nobody: String {
-        switch standings.span {
-        case .day: "No one has solved No. \(standings.number) yet."
+    private func nobody(_ span: Standings.Span, _ number: Int) -> String {
+        switch span {
+        case .day: "No one has solved No. \(number) yet."
         case .week: week == "This week" ? "No one has solved a daily this week yet." : "No one solved a daily that week."
         case .all: "No solves yet."
         }
@@ -224,17 +220,17 @@ struct LeaderboardScreen: View {
         return f.string(from: n as NSNumber) ?? "\(n)"
     }
 
-    private func score(_ row: Standing.Row) -> String {
-        switch standings.span {
+    private func score(_ row: Standing.Row, _ span: Standings.Span) -> String {
+        switch span {
         case .day: (row.mistakes ?? 0) == 0 ? "Perfect" : slips(row.mistakes)
         case .week: "\(row.solved ?? 0) solved, \(slips(row.mistakes))"
         case .all: "\(row.solved ?? 0) solved, \(row.perfect ?? 0) perfect"
         }
     }
 
-    private func mine(_ now: Standing) -> String? {
+    private func mine(_ now: Standing, _ span: Standings.Span) -> String? {
         guard let me = now.me else { return nil }
-        switch standings.span {
+        switch span {
         case .day: return "You placed \(nth(me.place))" + ((me.mistakes ?? 0) == 0 ? ", without a mistake." : " with \(slips(me.mistakes)).")
         case .week: return "You’re \(nth(me.place)) \(week == "This week" ? "this week" : "that week"), with \(me.solved ?? 0) solved and \(slips(me.mistakes))."
         case .all: return "You’re \(nth(me.place)) of \(now.players ?? me.place)."

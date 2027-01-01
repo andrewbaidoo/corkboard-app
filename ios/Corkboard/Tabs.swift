@@ -11,7 +11,7 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
     private lazy var board = Stack(leaderboard(nil, nil))
     private lazy var me = Stack(UIHostingController(rootView: AccountScreen(me: account, privacy: { [weak self] in self?.privacy() }, send: { [weak self] in self?.send($0) })))
     private let card = Card()
-    private var cover: UIView?
+    private var cover: Cover?
 
     init() {
         account = Account(games)
@@ -29,12 +29,15 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         viewControllers = names.map(\.0)
         if #available(iOS 26.0, *) { tabBarMinimizeBehavior = .onScrollDown }
         // The opening screen stays until the first page is there
-        if let first = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()?.view {
-            first.frame = view.bounds
-            first.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            view.addSubview(first)
-            cover = first
-        }
+        let first = Cover(frame: view.bounds)
+        first.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(first)
+        cover = first
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        cover?.setNeedsLayout()
     }
 
     override var childForStatusBarStyle: UIViewController? { selectedViewController }
@@ -69,9 +72,16 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         UIHostingController(rootView: LeaderboardScreen(standings: Standings(games, game, day), play: { [weak self] in self?.open("\($0.rawValue)-daily") }, signIn: { [weak self] in self?.open("account") }))
     }
 
+    /// What's covered on the first screen of a tab
+    private var room: Room? {
+        guard let screen = (selectedViewController as? Stack)?.viewControllers.first?.viewIfLoaded, let phone = screen.window?.safeAreaInsets ?? view.window?.safeAreaInsets else { return nil }
+        return Room(clock: phone.top, top: screen.safeAreaInsets.top, low: screen.safeAreaInsets.bottom)
+    }
+
     private func privacy() {
         let web = Web("privacy.html")
         web.ear = self
+        web.room = room
         (selectedViewController as? Stack)?.pushViewController(Page(web, Place(id: "privacy", kind: "text", deep: 1, title: "Privacy")), animated: true)
     }
 
@@ -107,9 +117,9 @@ extension Tabs: WebEar {
     func hear(_ what: String, _ x: [String: Any], from web: Web) async -> Any? {
         let screen = web.screen
         switch what {
-        case "ready": began(web)
+        case "ready": await began(web)
         case "go": return going(x, web)
-        case "here": arrived(x, web)
+        case "here": await arrived(x, web)
         case "named": screen?.name(shown: x["on"] as? Bool ?? false)
         case "room": return web.room?.told
         case "sky": screen?.sky(is: x["dark"] as? Bool == true ? .dark : .light)
@@ -138,12 +148,19 @@ extension Tabs: WebEar {
     /// Where the first version of the app kept its second copy of what you've played
     private static let copy = "CapacitorStorage.copy"
 
-    private func began(_ web: Web) {
+    private func began(_ web: Web) async {
         guard web === games, let cover else { return }
         self.cover = nil
+        await web.seen()
         UIView.animate(withDuration: 0.16) { cover.alpha = 0 } completion: { _ in cover.removeFromSuperview() }
-        // The multiplayer page gets ready out of sight, so that its tab opens at once
-        Task { try? await Task.sleep(for: .seconds(1)); table.load() }
+        // The multiplayer page gets ready behind this one, the size it's going to be, so that its tab opens at once
+        try? await Task.sleep(for: .seconds(1))
+        if table.screen == nil {
+            table.view.frame = view.bounds
+            table.room = room
+            view.window?.insertSubview(table.view, at: 0)
+        }
+        table.load()
     }
 
     /// The page wants to become another one. Say how: "push" for a screen over this one, "back" for one that's there already, or "stay". And
@@ -166,12 +183,16 @@ extension Tabs: WebEar {
         return answer
     }
 
-    private func arrived(_ x: [String: Any], _ web: Web) {
+    private func arrived(_ x: [String: Any], _ web: Web) async {
         guard let place = try? Web.read(x["place"], as: Place.self), let screen = web.screen else { return }
         guard x["how"] as? String == "push", let stack = screen.navigationController else { return screen.become(place) }
+        // The new screen hears what the page says from now on. The page itself comes along once it's really drawn
         let next = Page(web, place)
-        next.take()
+        web.screen = next
+        next.loadViewIfNeeded()
         next.become(place)
+        await web.seen()
+        next.take()
         if screen.door != nil {
             // It grows out of the card, and shrinks back into it. A swipe to the right does that too, but one down the board doesn't
             let how = UIViewController.Transition.ZoomOptions()

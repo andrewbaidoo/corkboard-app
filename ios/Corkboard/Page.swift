@@ -35,7 +35,7 @@ final class Page: UIViewController {
         navigationItem.backButtonDisplayMode = .minimal
         if place.deep == 2 { buildDeck() }
         dress()
-        if web.screen == nil { take(); web.load() }
+        if web.screen == nil { take() }
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (page: Page, _: UITraitCollection) in page.scrolled(to: page.web.view.scrollView.contentOffset.y) }
     }
 
@@ -45,6 +45,7 @@ final class Page: UIViewController {
     func take() {
         web.screen = self
         loadViewIfNeeded()
+        guard web.view.superview !== view else { return }
         web.view.frame = view.bounds
         web.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.insertSubview(web.view, at: 0)
@@ -74,6 +75,7 @@ final class Page: UIViewController {
     func comeBack() async {
         take()
         _ = try? await web.ask("show", ["at": place.at, "y": down])
+        await web.seen()
         guard web.screen === self else { return }
         let old = [still, door].compactMap(\.self)
         still = nil
@@ -223,6 +225,15 @@ final class Page: UIViewController {
     func room(for to: Place) -> Room? {
         guard let phone = view.window?.safeAreaInsets else { return web.room }
         return Room(clock: phone.top, top: view.safeAreaInsets.top, low: to.kind == "game" ? Page.gap(phone.bottom) + Page.deckHeight + 8 : to.deep == 2 ? phone.bottom : view.safeAreaInsets.bottom)
+    }
+
+    // The page starts once it's known what the bars cover, so that it's right from the first moment
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        guard web.screen === self, !web.started else { return }
+        settled = true
+        measure()
+        web.load()
     }
 
     override func viewDidAppear(_ animated: Bool) {

@@ -9,7 +9,7 @@ on:
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
-  contents: read
+  contents: write      # only for the last step, which keeps the results on a branch of their own
 
 concurrency:
   group: iphone-${{ github.ref }}
@@ -25,12 +25,15 @@ jobs:
           - {what: pictures, on: xcode-27}
           - {what: film, on: xcode-27}
           - {what: touch, on: xcode-27}
+          - {what: sizes, on: xcode-27}
+          - {what: move, on: xcode-27}
           - {what: older, on: macos-26-intel}     # Xcode 26, to be sure that it still builds with that
     runs-on: ${{ matrix.on }}
     timeout-minutes: 50
     continue-on-error: ${{ github.ref_name != 'main' }}   # while something is being tried out, a failure is no news for anybody's inbox
     steps:
       - uses: actions/checkout@v7
+        with: {persist-credentials: false}
       - name: Build
         run: |
           set -o pipefail
@@ -45,22 +48,11 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: {name: 'iphone-${{ matrix.what }}', path: results, if-no-files-found: ignore}
-
-  # The latest results, where a plain "git fetch" can get them
-  keep-iphone:
-    name: Keep the iPhone results
-    needs: iphone
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with: {pattern: 'iphone-*', path: results, merge-multiple: true}
-      - env: {TOKEN: '${{ github.token }}'}
+      - name: Keep them on a branch too, where a plain "git fetch" can get them
+        if: always()
+        env: {TOKEN: '${{ github.token }}'}
         run: |
           cd results && printf 'Build %s, from %s. Made by .github/workflows on %s.\n' "${{ github.run_number }}" "${{ github.sha }}" "${{ github.ref_name }}" > README.md
-          git init -q -b iphone-build && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }} [skip ci]"
-          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-build
+          git init -q -b iphone-${{ matrix.what }} && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}

@@ -1,14 +1,10 @@
-"""Draws the app's icons from the site's own (favicon.svg): two eyes, one of them winking. Run again if the icon changes.
-iPhone: a picture in the light, one for the dark and one for a phone that tints its icons. Android: shapes, which the phone cuts out itself."""
-import math, os
+"""Draws what the apps need from the site's own shapes: two eyes, one of them winking (favicon.svg), and the four games' marks. Run it again if
+one of those changes: python3 tools/art.py <the website's folder>
+iPhone: the layers of the icon (AppIcon.icon, which opens in Icon Composer) and the marks in the menu under it. Android: shapes, which the
+phone cuts out itself."""
+import json, math, os, re, sys
 from playwright.sync_api import sync_playwright
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-
-
-def eyes(eye, white, pupil, wink):   # on the 64 by 64 square of favicon.svg
-    return f'''<ellipse cx="19.5" cy="32" rx="12" ry="18" fill="{eye}"/><ellipse cx="44.5" cy="32" rx="12" ry="18" fill="{eye}"/><ellipse cx="19.5" cy="32" rx="8" ry="13.5" fill="{white}"/><circle cx="21.2" cy="34.5" r="5" fill="{pupil}"/><path d="M37.5 31Q44.5 39.5 51.5 31" fill="none" stroke="{wink}" stroke-width="3.6" stroke-linecap="round"/>'''
-def square(back, inside): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="{back}"/>{inside}</svg>'
-ICONS = {'icon': square('#ffc800', eyes('#000', '#fff', '#000', '#fff')), 'icon-dark': square('#000', eyes('#ffc800', '#fff', '#000', '#000')), 'icon-tinted': square('#000', eyes('#e6e6e6', '#fff', '#000', '#000'))}
 
 ell = lambda cx, cy, rx, ry: f'M{cx - rx:g},{cy:g}a{rx:g},{ry:g} 0 1,0 {2 * rx:g},0a{rx:g},{ry:g} 0 1,0 {-2 * rx:g},0z'
 def smile(w=1.8, n=14):   # the wink as a shape with round ends, to be cut out of the eye
@@ -32,11 +28,28 @@ P = lambda d, colour, more='': f'        <path android:fillColor="{colour}"{more
 colour = '\n'.join([P(ell(19.5, 32, 12, 18) + ell(44.5, 32, 12, 18), '#000000'), P(ell(19.5, 32, 8, 13.5), '#FFFFFF'), P(ell(21.2, 34.5, 5, 5), '#000000'), P(smile(), '#FFFFFF')])
 one = P(ell(19.5, 32, 12, 18) + ell(19.5, 32, 8, 13.5) + ell(21.2, 34.5, 5, 5) + ell(44.5, 32, 12, 18) + smile(), '#000000', ' android:fillType="evenOdd"')
 
+# The marks of the games in one colour, 35 by 35: the eyes, the knot in Knot, a needle with its thread, and some stitches
+def marks(site):
+    knot = re.search(r'<g class="tie"[^>]*>(.*?)</g>', open(f'{site}/index.html').read(), re.S).group(1)
+    rope = re.sub(r'class="rope"', 'stroke="#fff" stroke-width="8.6"', re.sub(r'class="gap"', 'stroke="#000" stroke-width="13.6"', knot))
+    return {
+        'Hoodwink': f'<g transform="translate(-3.9 -3.9) scale(.669)"><path fill-rule="evenodd" d="{ell(19.5, 32, 12, 18) + ell(19.5, 32, 8, 13.5) + ell(21.2, 34.5, 5, 5) + ell(44.5, 32, 12, 18) + smile()}"/></g>',
+        'Knot': f'<mask id="m" maskUnits="userSpaceOnUse" x="70" y="-75" width="95" height="90"><g fill="none">{rope}</g></mask><g transform="translate(17.5 18.6) scale(.45) translate(-117.1 27.4)"><rect x="75" y="-70" width="85" height="80" mask="url(#m)"/></g>',
+        'Needle': '<path fill-rule="evenodd" d="M4.2 31.6L22.6 9.2C24.9 6.4 28.2 3.9 30 5.4C31.8 6.9 29.9 10.6 27.6 13.4L4.9 32.2C4.3 32.6 3.8 32.1 4.2 31.6ZM25.1 11.2L26.4 12.2C27.7 10.8 28.9 8.7 28.3 8.2C27.7 7.7 26.3 9.6 25.1 11.2Z"/><path d="M27.3 9.8C20 2.6 9.5 4.4 8.6 11.3C7.8 17.5 17.5 19.3 21 22.6C24.6 26 22.5 31 16.8 30.2" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/>',
+        'Stitch': '<path d="M3.4 24.5C5.6 6.2 13.4 6.2 17.5 17.5S29.4 28.8 31.6 10.5" fill="none" stroke="#000" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="5 6.9" pathLength="52.6"/>'
+    }
+
 if __name__ == '__main__':
-    app = f'{HERE}/ios/App/App/Assets.xcassets/AppIcon.appiconset'; res = f'{HERE}/android/app/src/main/res'
+    site = sys.argv[1] if len(sys.argv) > 1 else f'{HERE}/../corkboard'; res = f'{HERE}/android/app/src/main/res'; app = f'{HERE}/ios/Corkboard'
+    for n, d, colour_ in (('eyes', ell(19.5, 32, 12, 18) + ell(44.5, 32, 12, 18), '#000'), ('white', ell(19.5, 32, 8, 13.5), '#fff'), ('pupil', ell(21.2, 34.5, 5, 5), '#000'), ('wink', smile(), '#fff')):
+        open(f'{app}/AppIcon.icon/Assets/{n}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64"><path d="{d}" fill="{colour_}"/></svg>\n')
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')); p = b.new_page(viewport={'width': 1024, 'height': 1024})
-        for n, s in ICONS.items():
-            open(f'{HERE}/art/{n}.svg', 'w').write(s + '\n'); p.set_content(f'<style>*{{margin:0}}svg{{display:block;width:1024px}}</style>{s}'); p.screenshot(path=f'{app}/{n}.png')
+        b = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'))
+        for n, inside in marks(site).items():
+            to = f'{app}/Assets.xcassets/Menu{n}.imageset'; os.makedirs(to, exist_ok=True)
+            for k in (2, 3):
+                p = b.new_page(viewport={'width': 35, 'height': 35}, device_scale_factor=k)
+                p.set_content(f'<style>*{{margin:0;background:none}}svg{{display:block;width:35px}}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35">{inside}</svg>'); p.screenshot(path=f'{to}/mark@{k}x.png', omit_background=True); p.close()
+            json.dump({'images': [{'idiom': 'universal', 'scale': '1x'}] + [{'filename': f'mark@{k}x.png', 'idiom': 'universal', 'scale': f'{k}x'} for k in (2, 3)], 'info': {'author': 'xcode', 'version': 1}, 'properties': {'template-rendering-intent': 'template'}}, open(f'{to}/Contents.json', 'w'), indent=2)
         b.close()
     open(f'{res}/drawable/eyes.xml', 'w').write(vector(colour, 'The two eyes: the icon, and the screen while the app opens.')); open(f'{res}/drawable/eyes_mono.xml', 'w').write(vector(one, 'The eyes in one colour, for a phone that colours its icons to match the wallpaper.'))

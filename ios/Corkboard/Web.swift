@@ -58,7 +58,7 @@ final class Web: NSObject {
     }
     private(set) var ready = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
-    private var asked = false
+    private(set) var started = false
     private var watch: NSKeyValueObservation?
     private static let home = "capacitor://localhost/"   // where the first version of the app kept what you've played, so that it's still there
 
@@ -93,8 +93,8 @@ final class Web: NSObject {
     }
 
     func load() {
-        guard !asked, let url = URL(string: Web.home + file) else { return }
-        asked = true
+        guard !started, let url = URL(string: Web.home + file) else { return }
+        started = true
         view.load(URLRequest(url: url))
     }
 
@@ -108,6 +108,22 @@ final class Web: NSObject {
         let all = waiting
         waiting = []
         all.forEach { $0.resume() }
+    }
+
+    /// Until what the page has drawn last is really on the screen, which can be a good while after the page itself thinks so
+    func seen() async {
+        guard view.window != nil else { return }
+        let look = WKSnapshotConfiguration()
+        look.rect = CGRect(x: 0, y: 0, width: 8, height: 8)
+        look.afterScreenUpdates = true
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            var told = false
+            let tell = {
+                if !told { told = true; done.resume() }
+            }
+            view.takeSnapshot(with: look) { _, _ in tell() }
+            Task { try? await Task.sleep(for: .seconds(1.5)); tell() }   // but never for ever
+        }
     }
 
     /// Has the page do something, or asks it something (the list called "does" in src/iphone.js)

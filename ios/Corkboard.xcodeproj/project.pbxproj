@@ -12,6 +12,7 @@
 		B05EFA88FF92002CAA35EE02 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03127E1FC661DAE87511D3ED /* Brand.swift */; };
 		8CAEAC336B9096A95960C3A9 /* Buzz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DAC64F1195FC3F3A9EA647B /* Buzz.swift */; };
 		82E4F72ECD244B3A8B3A11F6 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED914CB7A16A731279D3D04 /* Card.swift */; };
+		BC5A1038D00129869582955E /* Cover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7672DC407722AE56108220A4 /* Cover.swift */; };
 		9703DD0D9AE6DA4FB4CF3BB4 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E20B0C33DC50742664EC7F0 /* Deck.swift */; };
 		27656B88A0B0FFEC5BD9C42B /* Leaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59148FEBF9ABED68130A59E1 /* Leaderboard.swift */; };
 		D996572C4C57ED6F71BD5215 /* Page.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6AC940B40BC528034AD9DE /* Page.swift */; };
@@ -34,6 +35,7 @@
 		03127E1FC661DAE87511D3ED /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
 		5DAC64F1195FC3F3A9EA647B /* Buzz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buzz.swift; sourceTree = "<group>"; };
 		BED914CB7A16A731279D3D04 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		7672DC407722AE56108220A4 /* Cover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cover.swift; sourceTree = "<group>"; };
 		0E20B0C33DC50742664EC7F0 /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		5E32FCD812580D692B6BC6E2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 				03127E1FC661DAE87511D3ED /* Brand.swift */,
 				5DAC64F1195FC3F3A9EA647B /* Buzz.swift */,
 				BED914CB7A16A731279D3D04 /* Card.swift */,
+				7672DC407722AE56108220A4 /* Cover.swift */,
 				0E20B0C33DC50742664EC7F0 /* Deck.swift */,
 				5E32FCD812580D692B6BC6E2 /* Info.plist */,
 				D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */,
@@ -175,6 +178,7 @@
 				B05EFA88FF92002CAA35EE02 /* Brand.swift in Sources */,
 				8CAEAC336B9096A95960C3A9 /* Buzz.swift in Sources */,
 				82E4F72ECD244B3A8B3A11F6 /* Card.swift in Sources */,
+				BC5A1038D00129869582955E /* Cover.swift in Sources */,
 				9703DD0D9AE6DA4FB4CF3BB4 /* Deck.swift in Sources */,
 				27656B88A0B0FFEC5BD9C42B /* Leaderboard.swift in Sources */,
 				D996572C4C57ED6F71BD5215 /* Page.swift in Sources */,

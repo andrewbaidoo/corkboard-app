@@ -93,9 +93,10 @@
     }
     const { how, ...bars } = await tell("go", { place: to, from }) || {};
     if (how === "back") return;
+    if (eye) eye.disconnect();
     room(bars);
     draw();
-    await painted();
+    recall();
     settle({ how: how || "stay" });
   }
   addEventListener("click", (e) => {
@@ -108,6 +109,28 @@
     Object.defineProperty(document, "startViewTransition", { value: void 0, configurable: true });
   } catch (e) {
   }
+  var LAST = "corkboard-app-today";
+  var dayNow = () => cloud().dates.today();
+  function recall() {
+    if (FILE !== "home" || place().kind !== "today") return;
+    let was = null;
+    try {
+      was = JSON.parse(localStorage.getItem(LAST));
+    } catch (e) {
+    }
+    if (!was || was.day !== dayNow()) return;
+    document.querySelectorAll(".block").forEach((b) => {
+      const x = was.games[b.dataset.game];
+      if (x) {
+        b.classList.toggle("done", x.done);
+        b.querySelector("[data-st]").innerHTML = x.said;
+      }
+    });
+  }
+  var note = soon(() => {
+    const all = [...document.querySelectorAll(".block")].map((b) => [b.dataset.game, { done: b.classList.contains("done"), said: b.querySelector("[data-st]").innerHTML }]);
+    if (all.some(([, x]) => x.done || /<\/b>./.test(x.said))) localStorage.setItem(LAST, JSON.stringify({ day: dayNow(), games: Object.fromEntries(all) }));
+  });
   var said = "";
   function settle(more = {}) {
     const p = place();
@@ -158,6 +181,7 @@
       tell("sky", { dark });
     }
   }
+  var dim = soon(sky);
   var due = 0;
   addEventListener("scroll", () => {
     if (!due && shown && shown.kind === "today") due = requestAnimationFrame(() => {
@@ -347,6 +371,7 @@
       quietly(at);
       if (card) cardGone();
       draw();
+      recall();
       scrollTo(0, y || 0);
       settle({ how: "again" });
       await painted();
@@ -462,12 +487,22 @@
       }
     }).observe(m, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["disabled", "hidden", "class"] }));
     const four = document.querySelector(".four");
-    if (four) new MutationObserver(soon(sky)).observe(four, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    if (four) {
+      recall();
+      new MutationObserver(() => {
+        dim();
+        note();
+      }).observe(four, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    }
     const menu = document.querySelector(".menu");
     if (menu) new MutationObserver(mouth).observe(menu, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
     await Promise.race([Promise.all([roomy, document.fonts ? document.fonts.ready : null]), new Promise((r) => setTimeout(r, 700))]);
     settle({ how: "first" });
-    if (cloud()) cloud().on(() => tell("who", who()));
+    if (cloud()) cloud().on(() => {
+      const w = who();
+      if (w.ready && !w.user) localStorage.removeItem(LAST);
+      tell("who", w);
+    });
     await painted();
     tell("ready");
   });

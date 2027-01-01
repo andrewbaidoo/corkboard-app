@@ -284,7 +284,10 @@ struct AccountScreen: View {
     private var settings: some View {
         Section {
             Picker("Light or dark", selection: $look) { ForEach(Look.allCases) { Text($0.name).tag($0) } }
+                .pickerStyle(.segmented)
+                .controlSize(.large)
                 .onChange(of: look) { _, now in Look.now = now }
+                .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
             Toggle("Sound", isOn: Binding { me.sound } set: { me.set(sound: $0) })
             if UIDevice.current.userInterfaceIdiom == .phone { Toggle("Vibration", isOn: Binding { me.vibration } set: { me.set(vibration: $0) }) }
         } header: {

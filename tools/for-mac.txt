@@ -2,13 +2,12 @@ Corkboard on your iPhone
 
 You need this Mac with Xcode, your iPhone and its cable, and your Apple ID.
 
-1. Open the folder ios, then App, and double-click App.xcodeproj. Xcode needs a minute the first time. If it asks to download iOS,
-   let it. That takes longer.
+1. Double-click Corkboard.xcodeproj. Xcode needs a minute the first time. If it asks to download iOS, let it. That takes longer.
 
 2. Connect the iPhone with its cable. If the phone asks whether to trust this computer, tap Trust.
 
-3. In Xcode, click the blue App at the top of the list on the left. Then click App under Targets, and Signing & Capabilities at the top.
-   Next to Team, choose Add Account and sign in with your Apple ID. Then choose your name there.
+3. In Xcode, click the blue Corkboard at the top of the list on the left. Then click Corkboard under Targets, and Signing & Capabilities
+   at the top. Next to Team, choose your name. If it isn't there, choose Add Account and sign in with your Apple ID first.
 
 4. At the top of the window there's the name of a phone. Click it and choose your own.
 
@@ -17,4 +16,5 @@ You need this Mac with Xcode, your iPhone and its cable, and your Apple ID.
 
 6. If the phone says it doesn't trust the developer, go to Settings > General > VPN & Device Management, tap your Apple ID and tap Trust.
 
-With a free Apple ID the app works for seven days. After that, connect the phone and press play again. What you've played stays.
+If an older Corkboard is on the phone, this one takes its place, and what you've played stays.
+With a free Apple ID the app works for seven days. After that, connect the phone and press play again.

@@ -16,13 +16,13 @@
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="Card red" translatesAutoresizingMaskIntoConstraints="NO" id="car-d2-red" userLabel="red">
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="CardRed" translatesAutoresizingMaskIntoConstraints="NO" id="car-d2-red" userLabel="red">
                                 <rect key="frame" x="0.0" y="242.75" width="402" height="631.25"/>
                             </imageView>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="Card blue" translatesAutoresizingMaskIntoConstraints="NO" id="car-d3-blu" userLabel="blue">
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="CardBlue" translatesAutoresizingMaskIntoConstraints="NO" id="car-d3-blu" userLabel="blue">
                                 <rect key="frame" x="0.0" y="423.5" width="402" height="450.5"/>
                             </imageView>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="Card pink" translatesAutoresizingMaskIntoConstraints="NO" id="car-d4-pin" userLabel="pink">
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="CardPink" translatesAutoresizingMaskIntoConstraints="NO" id="car-d4-pin" userLabel="pink">
                                 <rect key="frame" x="0.0" y="604.25" width="402" height="269.75"/>
                             </imageView>
                             <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="row-10-hig" userLabel="how much of card 1 shows">
@@ -78,8 +78,8 @@
         </scene>
     </scenes>
     <resources>
-        <image name="Card red" width="68.5" height="35"/>
-        <image name="Card blue" width="68.5" height="35"/>
-        <image name="Card pink" width="68.5" height="35"/>
+        <image name="CardRed" width="68.5" height="35"/>
+        <image name="CardBlue" width="68.5" height="35"/>
+        <image name="CardPink" width="68.5" height="35"/>
     </resources>
 </document>

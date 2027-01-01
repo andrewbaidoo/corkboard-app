@@ -239,16 +239,15 @@ final class Touch: XCTestCase {
 
     func testLightAndDark() {
         start("account", until: words("Settings"))
-        button("Light or dark, Automatic").tap()
-        let dark = app.buttons["Dark"].firstMatch
-        XCTAssert(dark.waitForExistence(timeout: 20), "no choice of light or dark")
-        dark.tap()
+        let look = app.segmentedControls.firstMatch
+        XCTAssert(look.waitForExistence(timeout: 20), "no choice of light or dark")
+        look.buttons["Dark"].tap()
         wait(1.5); picture("dark")
         tab("Today"); wait(1); picture("Today in the dark")
         tab("Account")
-        button("Light or dark, Dark").tap()
-        app.buttons["Automatic"].firstMatch.tap()
-        XCTAssert(button("Light or dark, Automatic").waitForExistence(timeout: 20))
+        look.buttons["Automatic"].tap()
+        wait(1)
+        XCTAssert(look.buttons["Automatic"].isSelected, "it doesn’t go back to what the phone is set to")
     }
 
     /// A walk through the app, slow enough to film. Only when asked for

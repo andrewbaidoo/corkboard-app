@@ -1,0 +1,23 @@
+#!/bin/bash
+# The app on a small phone, a big one, one that folds and an iPad. tools/sizes-iphone.sh <Corkboard.app> <folder>
+set -euo pipefail
+APP=$1; OUT=$2; mkdir -p "$OUT"; ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+exec > >(tee "$OUT/sizes.txt") 2>&1
+xcrun simctl list devices available | grep -E "iPhone|iPad"
+n=0
+for WANT in 'iPhone \d+e' 'iPhone \d+ Pro Max' 'iPhone (Duo|Fold|Ultra).*' 'iPad Pro 1[13].*' 'iPad mini.*'; do
+  n=$((n + 1)); PHONE=
+  . tools/start-iphone.sh || { echo "no $WANT"; continue; }
+  xcrun simctl list devices | grep "$PHONE"
+  xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+  xcrun simctl install "$PHONE" "$APP"
+  . tools/shot-iphone.sh
+  xcrun simctl launch "$PHONE" $ID > /dev/null; sleep $((10 * SLOW))      # the first time takes longer
+  shot 6-$n-today ""
+  shot 6-$n-hoodwink hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN', 'SLEET')"
+  shot 6-$n-puzzles hoodwink-1 "tap('files')" 8
+  shot 6-$n-leaderboard leaderboard
+  shot 6-$n-account account
+  shot 6-$n-multiplayer multiplayer/
+  xcrun simctl shutdown "$PHONE"
+done

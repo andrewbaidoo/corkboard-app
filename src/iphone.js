@@ -66,9 +66,10 @@ async function travel(to) {
   if (to.screen) { quietly(shown.at); tell('screen', to); return; }
   const {how, ...bars} = await tell('go', {place: to, from}) || {};
   if (how === 'back') return;   // the app is on its way back to a page it still has, and asks for it with show()
+  if (eye) eye.disconnect();
   room(bars);
   draw();
-  await painted();
+  recall();
   settle({how: how || 'stay'});
 }
 // The coloured blocks open from where they are
@@ -80,6 +81,21 @@ addEventListener('click', e => {
 }, true);
 // What the site does itself when a block opens into a page
 try { Object.defineProperty(document, 'startViewTransition', {value: undefined, configurable: true}); } catch (e) {}
+
+/* Today starts the way it was last. The site draws it as if you hadn't played, and fills in how you did once it has asked. In an app that's
+   a flash of colour every time you come back. */
+const LAST = 'corkboard-app-today', dayNow = () => cloud().dates.today();
+function recall() {
+  if (FILE !== 'home' || place().kind !== 'today') return;
+  let was = null;
+  try { was = JSON.parse(localStorage.getItem(LAST)); } catch (e) {}
+  if (!was || was.day !== dayNow()) return;
+  document.querySelectorAll('.block').forEach(b => { const x = was.games[b.dataset.game]; if (x) { b.classList.toggle('done', x.done); b.querySelector('[data-st]').innerHTML = x.said; } });
+}
+const note = soon(() => {
+  const all = [...document.querySelectorAll('.block')].map(b => [b.dataset.game, {done: b.classList.contains('done'), said: b.querySelector('[data-st]').innerHTML}]);
+  if (all.some(([, x]) => x.done || /<\/b>./.test(x.said))) localStorage.setItem(LAST, JSON.stringify({day: dayNow(), games: Object.fromEntries(all)}));
+});
 
 // Tells the app about the page that's there now: its name, its colour, and what goes in the bars. how: it has come onto another screen, which
 // knows nothing yet
@@ -121,6 +137,7 @@ function sky() {
   const dark = isDark(c);
   if (dark !== clock) { clock = dark; tell('sky', {dark}); }
 }
+const dim = soon(sky);
 let due = 0;
 addEventListener('scroll', () => { if (!due && shown && shown.kind === 'today') due = requestAnimationFrame(() => { due = 0; sky(); }); }, {passive: true});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (shown) setTimeout(() => settle(), 60); });
@@ -258,6 +275,7 @@ const does = {
     quietly(at);
     if (card) cardGone();
     draw();
+    recall();
     scrollTo(0, y || 0);
     settle({how: 'again'});
     await painted();
@@ -298,12 +316,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('main').forEach(m => new MutationObserver(list => { changed(); if (list.some(x => x.type !== 'attributes' || x.attributeName === 'class')) passing(); if (FILE === 'multiplayer') { turns(); mouth(); } })
     .observe(m, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'hidden', 'class']}));
   const four = document.querySelector('.four');   // a game you've finished turns black
-  if (four) new MutationObserver(soon(sky)).observe(four, {subtree: true, attributes: true, attributeFilter: ['class', 'hidden']});
+  if (four) { recall(); new MutationObserver(() => { dim(); note(); }).observe(four, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden']}); }
   const menu = document.querySelector('.menu');
   if (menu) new MutationObserver(mouth).observe(menu, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
   await Promise.race([Promise.all([roomy, document.fonts ? document.fonts.ready : null]), new Promise(r => setTimeout(r, 700))]);
   settle({how: 'first'});
-  if (cloud()) cloud().on(() => tell('who', who()));
+  if (cloud()) cloud().on(() => { const w = who(); if (w.ready && !w.user) localStorage.removeItem(LAST); tell('who', w); });
   await painted();
   tell('ready');
 });
