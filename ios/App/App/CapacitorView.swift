@@ -45,11 +45,18 @@ class CorkboardViewController: CAPBridgeViewController {
     }
 
     #if DEBUG
-    // For the pictures: xcrun simctl launch <phone> games.corkboard.app -page daily -js "scrollTo(0, 300)"
+    // For the tests: xcrun simctl launch <phone> games.corkboard.app -page daily -js "scrollTo(0, 300)". It runs once on every page that
+    // has been there for three seconds, because the app may still be on its way to the one from -page
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         guard let script = UserDefaults.standard.string(forKey: "js") else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { self.webView?.evaluateJavaScript(script) }
+        let once = "if (document.readyState === 'complete' && performance.now() > 3000 && window.ran !== location.href) { window.ran = location.href; \(script) }"
+        Task {
+            while true {
+                webView?.evaluateJavaScript(once, completionHandler: nil)
+                try await Task.sleep(nanoseconds: 1_000_000_000)
+            }
+        }
     }
     #endif
 }

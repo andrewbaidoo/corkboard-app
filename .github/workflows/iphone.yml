@@ -1,4 +1,4 @@
-# Builds the iPhone app, opens it on a pretend phone and takes pictures. Nothing here signs the app or sends it to a store.
+# Builds the iPhone app, opens it on a pretend phone, takes pictures and tries it with real touches. Nothing here signs the app or sends it to a store.
 # The results are under "Artifacts" on the run's page, and the latest ones are also on the branch iphone-build.
 name: iPhone
 
@@ -17,7 +17,11 @@ concurrency:
 
 jobs:
   iphone:
-    name: iPhone
+    name: iPhone, ${{ matrix.what }}
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [pictures, touch]
     # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub is short of Macs with Apple's own chips. It has Intel ones
     runs-on: macos-26-intel
     timeout-minutes: 50
@@ -35,12 +39,12 @@ jobs:
           xcodebuild -version
           xcodebuild -project "Corkboard for iPhone/ios/App/App.xcodeproj" -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
-      - run: bash tools/pictures-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app pictures
+      - run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app results
       - if: always()
-        run: mkdir -p pictures && cp build.log pictures/build-log.txt || true
+        run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: iphone-pictures, path: pictures, if-no-files-found: ignore}
+        with: {name: 'iphone-${{ matrix.what }}', path: results, if-no-files-found: ignore}
 
   # The latest results, where a plain "git fetch" can get them
   keep-iphone:

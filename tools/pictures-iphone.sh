@@ -5,13 +5,7 @@ set -eu
 APP=$1; OUT=$2; mkdir -p "$OUT"
 ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
 exec > >(tee "$OUT/steps.txt") 2>&1; set -x
-PHONE=$(xcrun simctl list devices available -j | python3 -c "
-import json, sys
-all = [(k, d) for k, v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone')]
-all.sort(key=lambda x: (x[0], 'Pro Max' not in x[1]['name'], 'Pro' in x[1]['name']))
-print(all[-1][1]['udid'])")
-xcrun simctl boot "$PHONE" || true
-xcrun simctl bootstatus "$PHONE" -b
+. tools/start-iphone.sh
 xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 # Some of GitHub's Macs are slow, so this waits for the page to be there
 shot() {
@@ -39,6 +33,12 @@ visit "daily" "document.documentElement.dataset.theme = 'light'; scrollTo(0, 300
 visit "account" "document.documentElement.dataset.theme = 'light'; document.querySelector('#acEmail').focus()"; shot 9-keyboard 15
 # A film of six words in a row against Corkboard: the keyboard has to stay where it is all the time
 visit "multiplayer/hanging-by-a-thread-solo" "$(cat tools/words.js)"
-xcrun simctl io "$PHONE" recordVideo --codec h264 --force "$OUT/words.mp4" & FILM=$!
-sleep 45; xcrun simctl io "$PHONE" screenshot "$OUT/9-words.png"; kill -INT $FILM; wait $FILM || true
+python3 - "$PHONE" "$OUT/words.mp4" <<'PY'
+import signal, subprocess, sys, time
+film = subprocess.Popen(['xcrun', 'simctl', 'io', sys.argv[1], 'recordVideo', '--codec', 'h264', '--force', sys.argv[2]])
+time.sleep(45); film.send_signal(signal.SIGINT)
+try: film.wait(40)
+except subprocess.TimeoutExpired: film.kill(); print('The film had to be stopped')
+PY
+xcrun simctl io "$PHONE" screenshot "$OUT/9-words.png"
 xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" && echo "Still running at the end"

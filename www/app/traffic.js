@@ -327,7 +327,7 @@ function script(src) {
     const s = document.createElement('script');
     s.src = src;
     s.onload = ok;
-    s.onerror = () => fail(new Error('offline'));
+    s.onerror = () => fail(new Error(friendly()));
     document.head.appendChild(s);
   });
 }
