@@ -25,6 +25,8 @@ JS = """(() => {
     if (m.type && m.type !== 'message') return;
     const {callbackId, pluginId, methodName, options} = m, name = `${pluginId}.${methodName}`;
     if (pluginId !== 'Console' && methodName !== 'addListener') { const k = kept(); k.calls.push([name, options, Math.round(performance.now())]); k.calls = k.calls.slice(-400); put(k); }
+    // The link that the app was started with is kept until somebody asks for it, and then sent straight away
+    if (methodName === 'addListener' && options.eventName === 'appUrlOpen' && %(launch)s && !sessionStorage.getItem('__launched')) { sessionStorage.setItem('__launched', '1'); send({callbackId, pluginId, methodName, success: true, save: true, data: {url: %(launch)s}}); }
     if (methodName === 'addListener') { (ears[`${pluginId}/${options.eventName}`] = ears[`${pluginId}/${options.eventName}`] || []).push(callbackId); return; }
     if (callbackId === '-1') return;
     const fn = answers[name];
@@ -39,7 +41,7 @@ JS = """(() => {
 })();"""
 
 
-def script(os_name): return JS % {'os': json.dumps(os_name), 'plugins': json.dumps(PLUGINS), 'bridge': open(os.path.join(MODS, BRIDGE[os_name]), encoding='utf-8').read()}
+def script(os_name, launch=None): return JS % {'os': json.dumps(os_name), 'launch': json.dumps(launch), 'plugins': json.dumps(PLUGINS), 'bridge': open(os.path.join(MODS, BRIDGE[os_name]), encoding='utf-8').read()}
 def calls(p, name=None): return [c for c in p.evaluate("() => JSON.parse(sessionStorage.getItem('__native') || '{\"calls\":[]}').calls") if not name or c[0].startswith(name)]
 def forget(p): p.evaluate("() => { const k = JSON.parse(sessionStorage.getItem('__native') || '{\"calls\":[],\"prefs\":{}}'); k.calls = []; sessionStorage.setItem('__native', JSON.stringify(k)); }")
 def event(p, plugin, name, data=None): p.evaluate("([a, b, c]) => __event(a, b, c)", [plugin, name, data or {}])

@@ -44,11 +44,13 @@ function moved() {
   if (bar) bar.querySelectorAll('a').forEach(a => { if (a.dataset.tab === p.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   requestAnimationFrame(top);
 }
+// Whether it's in the file that's open now. An iPhone starts the app at capacitor://localhost, without a slash at the end, so that counts as one
+const here = to => [to, location].map(u => u.pathname.replace(/index\.html$/, '') || '/').every((p, i, all) => p === all[0]);
 // Changing tabs doesn't pile up pages to go back through: the new one takes the old one's place, and its number
 function go(url) {
   sessionStorage.setItem(AT, JSON.stringify([number() - 1, -1]));
   const to = new URL(url, location.href);
-  if (to.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') && !to.hash) location.replace('#'); else location.replace(to.href);
+  location.replace(here(to) ? to.hash || '#' : to.href);
 }
 function build() {
   bar = document.createElement('nav');
@@ -118,7 +120,9 @@ App.addListener('backButton', () => {   // Android's own
 App.addListener('appUrlOpen', ({url}) => {
   const [, web, own, hash = ''] = String(url).match(/^(?:https:\/\/corkboard\.games\/?([\w.-]*)(?:\?[^#]*)?|corkboard:\/\/(\w+)\/?)(#.*)?$/) || [];
   if (web === undefined && own === undefined) return;
-  location.href = (/^multiplayer/.test(web || own) ? 'multiplayer.html' : './') + (hash || '#');
+  const to = new URL((/^multiplayer/.test(web || own) ? 'multiplayer.html' : './') + hash, location.href);
+  // If the app was started for this link, this page is only half there, and it stays like that. Nobody should be able to go back to it.
+  if (here(to)) location.hash = to.hash; else if (document.readyState === 'complete') location.href = to.href; else location.replace(to.href);
 });
 
 // ---------- the keyboard on an iPhone ----------

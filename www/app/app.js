@@ -1523,11 +1523,11 @@
     });
     requestAnimationFrame(top);
   }
+  var here = (to) => [to, location].map((u2) => u2.pathname.replace(/index\.html$/, "") || "/").every((p, i, all) => p === all[0]);
   function go(url) {
     sessionStorage.setItem(AT, JSON.stringify([number() - 1, -1]));
     const to = new URL(url, location.href);
-    if (to.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "") && !to.hash) location.replace("#");
-    else location.replace(to.href);
+    location.replace(here(to) ? to.hash || "#" : to.href);
   }
   function build() {
     bar = document.createElement("nav");
@@ -1603,7 +1603,10 @@
   App.addListener("appUrlOpen", ({ url }) => {
     const [, web, own, hash = ""] = String(url).match(/^(?:https:\/\/corkboard\.games\/?([\w.-]*)(?:\?[^#]*)?|corkboard:\/\/(\w+)\/?)(#.*)?$/) || [];
     if (web === void 0 && own === void 0) return;
-    location.href = (/^multiplayer/.test(web || own) ? "multiplayer.html" : "./") + (hash || "#");
+    const to = new URL((/^multiplayer/.test(web || own) ? "multiplayer.html" : "./") + hash, location.href);
+    if (here(to)) location.hash = to.hash;
+    else if (document.readyState === "complete") location.href = to.href;
+    else location.replace(to.href);
   });
   if (os === "ios") {
     const PRESS = 'input, textarea, select, button, a, label, summary, [role="button"], [tabindex]';

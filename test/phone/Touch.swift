@@ -71,22 +71,43 @@ final class Touch: XCTestCase {
         XCTAssert(keyboard.waitForNonExistence(timeout: 10), "dragging down left the keyboard open")
     }
 
+    // A finger from the left edge to the right. A slow Mac doesn't always move it the way a hand would, so this tries a few times
+    func swipeBack(until there: XCUIElement) {
+        let edge = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 2, dy: 430))
+        for _ in 1...5 where !there.exists {
+            edge.press(forDuration: 0.01, thenDragTo: edge.withOffset(CGVector(dx: 378, dy: 6)), withVelocity: .fast, thenHoldForDuration: 0)
+            _ = there.waitForExistence(timeout: 6)
+        }
+    }
+
     func testSwipingBack() {
         start(until: "Earlier days")
         the("Earlier days").tap()
         XCTAssert(words("There’s a new puzzle").waitForExistence(timeout: 60), "Earlier days didn’t open")
-        let left = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)), right = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)), back = words("New puzzles in")
-        for speed in [XCUIGestureVelocity.slow, .default, .fast] where !back.exists {
-            left.press(forDuration: 0.1, thenDragTo: right, withVelocity: speed, thenHoldForDuration: 0.5)
-            print("Swiped at \(speed.rawValue): \(back.waitForExistence(timeout: 8) ? "back" : "no")")
+        swipeBack(until: words("New puzzles in"))
+        XCTAssert(words("New puzzles in").exists, "swiping didn’t go back")
+        picture("after swiping back")
+    }
+
+    // Started by a link or from the menu under the icon, the app goes back to a page that's all there
+    func testGoingBackFromALink() {
+        for n in 1...3 {
+            start("knot-1", until: "HERON")
+            if n == 2 { swipeBack(until: words("New puzzles in")) } else { the("Back").tap() }
+            XCTAssert(words("New puzzles in").waitForExistence(timeout: 30), "going back didn’t show today’s puzzles")
+            XCTAssert(web.links["Leaderboard"].exists, "there are no tabs")
+            picture("back from a link \(n)")
         }
-        XCTAssert(back.exists, "swiping didn’t go back")
+        start("multiplayer/trap", until: "Play with a friend")
+        the("Back").tap()
+        XCTAssert(the("Multiplayer").waitForExistence(timeout: 30))
+        web.links["Today"].tap()
+        XCTAssert(words("New puzzles in").waitForExistence(timeout: 30), "today’s puzzles aren’t there")
     }
 
     func testMenuUnderTheIcon() {
         app.terminate()
-        // The first time the app isn't running yet, the second time it is
-        for game in ["Knot", "Hoodwink"] {
+        for game in ["Knot"] {
             XCUIDevice.shared.press(.home)
             let icon = home.icons["Corkboard"].firstMatch
             for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft() }

@@ -64,6 +64,12 @@ with sync_playwright() as pw:
         for bad_link in ('https://example.com/multiplayer#trap-x', 'https://corkboard.games.example.com/#hoodwink-1', 'corkboardx://open#hoodwink-1', 'javascript:alert(1)'): native.event(q, 'App', 'appUrlOpen', {'url': bad_link})
         q.wait_for_timeout(500); check('but not from anywhere else', at(q) == '#knot-daily', at(q))
         native.event(q, 'App', 'appUrlOpen', {'url': 'corkboard://open#hoodwink-daily'}); check('the menu under the icon opens a daily', went(q, '#hoodwink-daily'), at(q)); native.event(q, 'App', 'appUrlOpen', {'url': 'corkboard://multiplayer#trap'}); check('or a multiplayer game', went(q, 'multiplayer.html#trap'), at(q)); q.context.close()
+        # ---- started by a link, or from the menu under the icon: back leads to a whole page, and not to the one that was left half drawn
+        WHOLE = "() => document.querySelectorAll('.tabs a').length === 4 && /New puzzles in/.test(document.body.innerText) && /No\\. \\d/.test(document.querySelector('.block').innerText)"
+        q = phone(b, name, launch='corkboard://open#knot-daily'); q.goto(ROOT); q.wait_for_selector('.kn-card'); check('the icon’s menu starts the app in today’s knot', stands(q, 'Today', 'deep'), here(q))
+        q.tap('.app-back'); check('and from there you get back to Today', went(q, '') or went(q, '#', 300), at(q)); check('which is all there', within(q, WHOLE), q.inner_text('body')[:200]); q.context.close()
+        q = phone(b, name, launch='https://corkboard.games/multiplayer#trap'); q.goto(ROOT); check('a link starts the app in a multiplayer game', went(q, 'multiplayer.html#trap'), at(q)); q.wait_for_selector('text="Play with a friend"')
+        q.tap('.app-back'); check('and back goes up a page', went(q, 'multiplayer.html#home'), at(q)); tab(q, 'Today'); check('and Today is all there', within(q, WHOLE), q.inner_text('body')[:200]); q.context.close()
         if kind == 'android':
             tab(p, 'Leaderboard'); went(p, '#leaderboard'); native.event(p, 'App', 'backButton', {'canGoBack': True}); check('the phone’s back button goes from another tab to Today', went(p, '') or went(p, '#', 300), at(p))
             native.forget(p); native.event(p, 'App', 'backButton', {'canGoBack': False}); p.wait_for_timeout(300); check('and from Today it leaves the app', [c[0] for c in native_calls(p, 'App')] == ['App.minimizeApp'], native_calls(p))
