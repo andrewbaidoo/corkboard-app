@@ -2,22 +2,20 @@
   "name": "corkboard-app",
   "version": "0.1.0",
   "private": true,
-  "description": "Corkboard for iPhone and Android: the site's own pages in a native app",
+  "description": "Corkboard for iPhone and Android, around the site's own pages",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "site": "node tools/site.mjs",
-    "sync": "npm run site && cap sync"
+    "sync": "npm run site && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
     "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/haptics": "^9.0.0",
-    "@capacitor/ios": "^9.2.1",
     "@capacitor/preferences": "^9.0.3",
     "@capacitor/share": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3"

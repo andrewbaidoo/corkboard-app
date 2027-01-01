@@ -1180,95 +1180,13 @@
     }
   });
 
-  // node_modules/@capacitor/haptics/dist/esm/definitions.js
-  var ImpactStyle, NotificationType;
-  var init_definitions2 = __esm({
-    "node_modules/@capacitor/haptics/dist/esm/definitions.js"() {
-      (function(ImpactStyle2) {
-        ImpactStyle2["Heavy"] = "HEAVY";
-        ImpactStyle2["Medium"] = "MEDIUM";
-        ImpactStyle2["Light"] = "LIGHT";
-      })(ImpactStyle || (ImpactStyle = {}));
-      (function(NotificationType2) {
-        NotificationType2["Success"] = "SUCCESS";
-        NotificationType2["Warning"] = "WARNING";
-        NotificationType2["Error"] = "ERROR";
-      })(NotificationType || (NotificationType = {}));
-    }
-  });
-
-  // node_modules/@capacitor/haptics/dist/esm/web.js
+  // node_modules/@capacitor/preferences/dist/esm/web.js
   var web_exports3 = {};
   __export(web_exports3, {
-    HapticsWeb: () => HapticsWeb
-  });
-  var HapticsWeb;
-  var init_web3 = __esm({
-    "node_modules/@capacitor/haptics/dist/esm/web.js"() {
-      init_dist();
-      init_definitions2();
-      HapticsWeb = class extends WebPlugin {
-        constructor() {
-          super(...arguments);
-          this.selectionStarted = false;
-        }
-        async impact(options) {
-          const pattern = this.patternForImpact(options === null || options === void 0 ? void 0 : options.style);
-          this.vibrateWithPattern(pattern);
-        }
-        async notification(options) {
-          const pattern = this.patternForNotification(options === null || options === void 0 ? void 0 : options.type);
-          this.vibrateWithPattern(pattern);
-        }
-        async vibrate(options) {
-          const duration = (options === null || options === void 0 ? void 0 : options.duration) || 300;
-          this.vibrateWithPattern([duration]);
-        }
-        async selectionStart() {
-          this.selectionStarted = true;
-        }
-        async selectionChanged() {
-          if (this.selectionStarted) {
-            this.vibrateWithPattern([70]);
-          }
-        }
-        async selectionEnd() {
-          this.selectionStarted = false;
-        }
-        patternForImpact(style = ImpactStyle.Heavy) {
-          if (style === ImpactStyle.Medium) {
-            return [43];
-          } else if (style === ImpactStyle.Light) {
-            return [20];
-          }
-          return [61];
-        }
-        patternForNotification(type = NotificationType.Success) {
-          if (type === NotificationType.Warning) {
-            return [30, 40, 30, 50, 60];
-          } else if (type === NotificationType.Error) {
-            return [27, 45, 50];
-          }
-          return [35, 65, 21];
-        }
-        vibrateWithPattern(pattern) {
-          if (navigator.vibrate) {
-            navigator.vibrate(pattern);
-          } else {
-            throw this.unavailable("Browser does not support the vibrate API");
-          }
-        }
-      };
-    }
-  });
-
-  // node_modules/@capacitor/preferences/dist/esm/web.js
-  var web_exports4 = {};
-  __export(web_exports4, {
     PreferencesWeb: () => PreferencesWeb
   });
   var PreferencesWeb;
-  var init_web4 = __esm({
+  var init_web3 = __esm({
     "node_modules/@capacitor/preferences/dist/esm/web.js"() {
       init_dist();
       PreferencesWeb = class extends WebPlugin {
@@ -1343,12 +1261,12 @@
   });
 
   // node_modules/@capacitor/share/dist/esm/web.js
-  var web_exports5 = {};
-  __export(web_exports5, {
+  var web_exports4 = {};
+  __export(web_exports4, {
     ShareWeb: () => ShareWeb
   });
   var ShareWeb;
-  var init_web5 = __esm({
+  var init_web4 = __esm({
     "node_modules/@capacitor/share/dist/esm/web.js"() {
       init_dist();
       ShareWeb = class extends WebPlugin {
@@ -1375,12 +1293,12 @@
   });
 
   // node_modules/@capacitor/splash-screen/dist/esm/web.js
-  var web_exports6 = {};
-  __export(web_exports6, {
+  var web_exports5 = {};
+  __export(web_exports5, {
     SplashScreenWeb: () => SplashScreenWeb
   });
   var SplashScreenWeb;
-  var init_web6 = __esm({
+  var init_web5 = __esm({
     "node_modules/@capacitor/splash-screen/dist/esm/web.js"() {
       init_dist();
       SplashScreenWeb = class extends WebPlugin {
@@ -1460,38 +1378,30 @@
   });
   f();
 
-  // node_modules/@capacitor/haptics/dist/esm/index.js
-  init_dist();
-  init_definitions2();
-  var Haptics = registerPlugin("Haptics", {
-    web: () => Promise.resolve().then(() => (init_web3(), web_exports3)).then((m) => new m.HapticsWeb())
-  });
-
   // node_modules/@capacitor/preferences/dist/esm/index.js
   init_dist();
   var Preferences = registerPlugin("Preferences", {
-    web: () => Promise.resolve().then(() => (init_web4(), web_exports4)).then((m) => new m.PreferencesWeb())
+    web: () => Promise.resolve().then(() => (init_web3(), web_exports3)).then((m) => new m.PreferencesWeb())
   });
 
   // node_modules/@capacitor/share/dist/esm/index.js
   init_dist();
   var Share = registerPlugin("Share", {
-    web: () => Promise.resolve().then(() => (init_web5(), web_exports5)).then((m) => new m.ShareWeb())
+    web: () => Promise.resolve().then(() => (init_web4(), web_exports4)).then((m) => new m.ShareWeb())
   });
 
   // node_modules/@capacitor/splash-screen/dist/esm/index.js
   init_dist();
   var SplashScreen = registerPlugin("SplashScreen", {
-    web: () => Promise.resolve().then(() => (init_web6(), web_exports6)).then((m) => new m.SplashScreenWeb())
+    web: () => Promise.resolve().then(() => (init_web5(), web_exports5)).then((m) => new m.SplashScreenWeb())
   });
 
   // src/app.js
   var page = document.documentElement;
   var site = window.Corkboard = window.Corkboard || {};
-  var os = Capacitor.getPlatform();
   var phone = Math.min(screen.width, screen.height) < 600;
   var FILE = (location.pathname.match(/(multiplayer|privacy|traffic)\.html$/) || [])[1] || "home";
-  page.classList.add("app", os);
+  page.classList.add("app", "android");
   var GAMES = /^(hoodwink|knot|thread-the-needle|running-stitch|red-herring|common-thread)(-|$)/;
   function place() {
     let h = location.hash.slice(1);
@@ -1525,7 +1435,6 @@
   }
   var here = (to) => [to, location].map((u2) => u2.pathname.replace(/index\.html$/, "") || "/").every((p, i, all) => p === all[0]);
   function go(url) {
-    sessionStorage.setItem(AT, JSON.stringify([number() - 1, -1]));
     const to = new URL(url, location.href);
     location.replace(here(to) ? to.hash || "#" : to.href);
   }
@@ -1557,23 +1466,6 @@
     const four = document.querySelector(".four");
     if (four) new MutationObserver(top).observe(four, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
   }
-  var AT = "corkboard-at";
-  var exact = !!(window.navigation && navigation.currentEntry);
-  function number() {
-    const s2 = history.state, was = JSON.parse(sessionStorage.getItem(AT) || "null");
-    let n = s2 && Number.isInteger(s2.at) ? s2.at : null;
-    if (n === null) {
-      n = !was ? 0 : was[0] === was[1] - 1 && history.length === was[1] ? was[0] : was[0] + 1;
-      try {
-        history.replaceState({ ...s2 && typeof s2 === "object" ? s2 : {}, at: n }, "");
-      } catch (e) {
-      }
-    }
-    sessionStorage.setItem(AT, JSON.stringify([n, history.length]));
-    return n;
-  }
-  var behind = () => exact ? navigation.currentEntry.index : number();
-  var leaving = 0;
   function goBack() {
     const open = [...document.querySelectorAll("dialog[open]")].pop();
     if (open) {
@@ -1582,19 +1474,10 @@
     }
     const p = place();
     if (!p.deep) return false;
-    clearTimeout(leaving);
-    if (behind() > 0) {
-      if (!exact) leaving = setTimeout(() => go(p.up), 1500);
-      history.back();
-    } else go(p.up);
+    if (navigation.currentEntry.index > 0) history.back();
+    else go(p.up);
     return true;
   }
-  addEventListener("hashchange", () => {
-    clearTimeout(leaving);
-    number();
-  });
-  addEventListener("pagehide", () => clearTimeout(leaving));
-  number();
   App.addListener("backButton", () => {
     if (goBack()) return;
     if (place().tab !== "today") go("./");
@@ -1608,25 +1491,7 @@
     else if (document.readyState === "complete") location.href = to.href;
     else location.replace(to.href);
   });
-  if (os === "ios") {
-    const PRESS = 'input, textarea, select, button, a, label, summary, [role="button"], [tabindex]';
-    let from = null;
-    addEventListener("touchstart", (e) => {
-      const [t, second] = e.touches;
-      from = second ? null : [t.clientX, t.clientY];
-    }, { passive: true });
-    addEventListener("touchend", (e) => {
-      const at = document.activeElement, t = e.changedTouches[0];
-      if (from && at && at.matches("input, textarea") && Math.hypot(t.clientX - from[0], t.clientY - from[1]) < 10 && !e.target.closest(PRESS)) at.blur();
-    }, { passive: true });
-  }
-  if (os === "ios" && window.visualViewport) {
-    const along = () => page.style.setProperty("--slid", Math.max(0, visualViewport.offsetTop) + "px");
-    for (const on of ["scroll", "resize"]) visualViewport.addEventListener(on, along);
-  }
-  var Look = registerPlugin("Look");
   var bars = "";
-  var look = "";
   function top() {
     let dark = page.dataset.theme ? page.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, colour = "";
     if (page.dataset.at === "home") {
@@ -1648,12 +1513,6 @@
       SystemBars.setStyle({ style }).catch(() => {
       });
     }
-    const chosen = page.dataset.theme || "auto";
-    if (os === "ios" && chosen !== look) {
-      look = chosen;
-      Look.set({ look }).catch(() => {
-      });
-    }
   }
   var due = 0;
   addEventListener("scroll", () => {
@@ -1664,38 +1523,6 @@
   }, { passive: true });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", top);
   new MutationObserver(top).observe(page, { attributes: true, attributeFilter: ["data-theme"] });
-  var L = "LIGHT";
-  var M = "MEDIUM";
-  var H = "HEAVY";
-  var BUZZ = {
-    press: [[0, L]],
-    pick: [[0, M]],
-    unpick: [[0, L]],
-    shuffle: [[0, L], [70, L], [140, L]],
-    solve: (o) => [[0, o.n > 1 ? H : M], [110, L], [190, L]],
-    // a thump and two ticks after it
-    roll: [[0, L], [110, L], [220, L], [330, L]],
-    // each group hops in turn
-    stamp: [[0, H], [150, M], [230, L], [310, L]],
-    tally: (o) => Array.from({ length: Math.min(8, o.n || 4) }, (_, i) => [200 + i * 70, L])
-  };
-  var beats = [];
-  function buzz(kind, o = {}) {
-    beats.forEach(clearTimeout);
-    beats = [];
-    if (kind === "wrong") {
-      Haptics.notification({ type: "ERROR" }).catch(() => {
-      });
-      return;
-    }
-    const list = typeof BUZZ[kind] === "function" ? BUZZ[kind](o) : BUZZ[kind];
-    (list || []).forEach(([at, style]) => {
-      const go2 = () => Haptics.impact({ style }).catch(() => {
-      });
-      if (at) beats.push(setTimeout(go2, at));
-      else go2();
-    });
-  }
   var share = async ({ title, text, url }) => {
     try {
       await Share.share({ title: title || "Corkboard", text, url, dialogTitle: title });
@@ -1711,17 +1538,16 @@
     } catch (e) {
     }
   }
-  if (!navigator.share || os === "android") try {
+  try {
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
   } catch (e) {
   }
   site.native = {
-    os,
+    os: "android",
     moved,
     share,
     save,
-    here: `on this ${phone ? "phone" : "tablet"}`,
-    ...os === "ios" && phone ? { buzz } : {}
+    here: `on this ${phone ? "phone" : "tablet"}`
   };
   var HERE = "corkboard-app";
   var COPY = "copy";

@@ -22,14 +22,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {what: pictures, on: xcode-27}
-          - {what: film, on: xcode-27}
-          - {what: touch, on: xcode-27}
-          - {what: sizes, on: xcode-27}
-          - {what: move, on: xcode-27}
-          - {what: older, on: macos-26-intel}     # Xcode 26, to be sure that it still builds with that
+          # A pretend iPhone with iOS 27
+          - {what: film, on: xcode-27, slow: 2}
+          - {what: touch, on: xcode-27, slow: 2}
+          - {what: pictures, on: xcode-27, slow: 2}
+          # Others with iOS 26, and Xcode 26 to be sure that it still builds with that. These Macs are slower, and there are more of them
+          - {what: sizes, on: macos-26-intel, slow: 3}
+          - {what: move, on: macos-26-intel, slow: 3}
     runs-on: ${{ matrix.on }}
-    timeout-minutes: 50
+    timeout-minutes: 75
     continue-on-error: ${{ github.ref_name != 'main' }}   # while something is being tried out, a failure is no news for anybody's inbox
     steps:
       - uses: actions/checkout@v7
@@ -41,8 +42,7 @@ jobs:
           xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
           grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
-      - if: matrix.what != 'older'
-        run: SLOW=2 bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
+      - run: SLOW=${{ matrix.slow }} bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
