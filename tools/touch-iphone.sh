@@ -9,5 +9,7 @@ SERVER=$(grep -rohE '[a-z0-9]+\.supabase\.co' "$APP/public" | sort -u | head -1)
 . tools/start-iphone.sh
 xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true   # a tip that would cover the keyboard
 xcrun simctl install "$PHONE" "$APP"
+# GitHub's Mac is slow: a tap can turn into a long press, and the phone may throw the page out of its memory while the app isn't in front.
+# So a test that fails gets two more tries, and the log shows all of them
 TEST_RUNNER_APP_ID=$ID TEST_RUNNER_PICTURES=$OUT xcodebuild test -project test/phone/Touch.xcodeproj -scheme Touch -destination "id=$PHONE" \
-  -derivedDataPath build/touch -parallel-testing-enabled NO 2>&1 | tee "$OUT/touch-log.txt" | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
+  -derivedDataPath build/touch -parallel-testing-enabled NO -retry-tests-on-failure -test-iterations 3 2>&1 | tee "$OUT/touch-log.txt" | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"

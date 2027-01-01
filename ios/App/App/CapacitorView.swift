@@ -52,12 +52,14 @@ class CorkboardViewController: CAPBridgeViewController {
         guard let script = UserDefaults.standard.string(forKey: "js") else { return }
         let once = "if (document.readyState === 'complete' && performance.now() > 3000 && window.ran !== location.href) { window.ran = location.href; \(script) }"
         Task {
-            while true {
-                webView?.evaluateJavaScript(once, completionHandler: nil)
-                try await Task.sleep(nanoseconds: 1_000_000_000)
+            while !Task.isCancelled {
+                run(once)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
             }
         }
     }
+
+    private func run(_ script: String) { webView?.evaluateJavaScript(script, completionHandler: nil) }
     #endif
 }
 
