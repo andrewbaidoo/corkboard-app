@@ -35,7 +35,7 @@ jobs:
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
           grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
       - if: matrix.what != 'older'
-        run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
+        run: SLOW=3 bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
