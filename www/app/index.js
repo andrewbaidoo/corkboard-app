@@ -3034,6 +3034,13 @@ function untilTomorrow() {
 
 // Loading and session --------------------------------------------------------------------------
 const hasStoredSession = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
+// A session that has run out is renewed on the spot. Without a connection the library would go on trying for 25 seconds, so look first.
+const spent = () => { try { return JSON.parse(localStorage.getItem(AUTH_KEY)).expires_at * 1000 < Date.now() + 9e4; } catch (e) { return false; } };
+async function renewable() {
+  if (!spent()) return;
+  try { await Promise.race([fetch(`${CONFIG.url}/auth/v1/health?apikey=${CONFIG.key}`, {mode: 'no-cors', cache: 'no-store'}), new Promise((ok, no) => setTimeout(no, 8000))]); }
+  catch (e) { throw new Error(friendly()); }
+}
 const isCallback = () => /(^|[#&])(access_token|error_description|error_code)=/.test(location.hash);
 
 function emit() { listeners.forEach(fn => { try { fn(state); } catch (e) { console.error(e); } }); }
@@ -3056,6 +3063,16 @@ function setUser(session) {
   if (!u || u.id !== was) { state.name = null; state.owner = false; }
 }
 
+// Whoever is signed in here, guests too. A session that couldn't be renewed stays in the browser for when there's a connection again,
+// so that's an error and not “nobody”: for nobody the next step is a new guest, who would take its place.
+async function whoever() {
+  await renewable();
+  client.auth.lastRefreshFailure = null;   // the library waits a minute after a failure, but somebody has just asked
+  const {data} = await client.auth.getSession();
+  if (!data.session && hasStoredSession()) throw new Error(friendly());
+  return data.session;
+}
+
 function load() {
   if (loading) return loading;
   let linking = false;
@@ -3065,8 +3082,9 @@ function load() {
     state.callback = p.get('error_description') ? {error: p.get('error_description').replace(/\+/g, ' '), code: p.get('error_code') || ''} : {ok: true};
   }
   loading = (async () => {
+    await renewable();
     if (!window.supabase) await script(CONFIG.lib);
-    client = window.supabase.createClient(CONFIG.url, CONFIG.key, {
+    client = client || window.supabase.createClient(CONFIG.url, CONFIG.key, {
       auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit'}
     });
     // A guest tried to add a Google account that already has a Corkboard account of its own:
@@ -3078,9 +3096,9 @@ function load() {
       if (!error) return new Promise(() => {});   // on the way to Google
       state.callback = {error: friendly(error), code: ''};
     }
-    const {data} = await client.auth.getSession();
-    setUser(data.session);
-    if (state.callback && state.callback.ok && !data.session) state.callback = {error: 'That sign-in link didn’t work. Send yourself a new one.'};
+    const session = await whoever();
+    setUser(session);
+    if (state.callback && state.callback.ok && !session) state.callback = {error: 'That sign-in link didn’t work. Send yourself a new one.'};
     state.ready = true;
     client.auth.onAuthStateChange((event, session) => {
       const before = state.user && state.user.id + state.user.guest;
@@ -3097,6 +3115,7 @@ function load() {
   loading.catch(() => { loading = null; });
   return loading;
 }
+addEventListener('online', () => { if (!state.ready && hasStoredSession()) load().catch(() => {}); });
 
 // Where to go after a sign-in link brings the player back.
 function afterSignIn() {
@@ -3116,15 +3135,20 @@ function friendly(err) {
 async function guest() {
   await load();
   if (state.user) return state.user;
-  const {data, error} = await client.auth.signInAnonymously();
-  if (error) throw new Error(friendly(error));
-  setUser(data.session);
+  let session = await whoever();
+  if (!session) {
+    const {data, error} = await client.auth.signInAnonymously();
+    if (error) throw new Error(friendly(error));
+    session = data.session;
+  }
+  setUser(session);
   emit();
   return state.user;
 }
 
 // call() needs the client already made; rpc() loads it first (and so must not be used inside load()).
 async function call(fn, args = {}) {
+  if (state.user) await whoever();   // or the library would ask as nobody
   const {data, error} = await client.rpc(fn, args);
   if (error) throw new Error(friendly(error));
   return data;
@@ -3343,7 +3367,7 @@ const daily = {
 };
 
 site.cloud = {
-  CONFIG, state, on, load, guest, rpc, client: () => client, profile, setName, sendLink, useCode, google, signOut, deleteAccount, myData,
+  CONFIG, state, on, load, whoever, guest, rpc, client: () => client, profile, setName, sendLink, useCode, google, signOut, deleteAccount, myData,
   queueSave, flush, syncPractice, daily, runs, afterSignIn, hasStoredSession, isCallback, friendly,
   dates: {today, shift, number, dayOf, start, pretty, untilTomorrow, launch: CONFIG.launch}
 };
@@ -3682,7 +3706,9 @@ pages.account = {
         </dialog>`;
     function draw() {
       if (!alive) return;
-      const s = c.state, f = flash ? `<p class="pg-flash${flash.bad ? ' bad' : ''}" role="status">${esc(flash.text)}</p>` : '';
+      const s = c.state;
+      if (s.ready && flash && flash.stuck) flash = null;
+      const f = flash ? `<p class="pg-flash${flash.bad ? ' bad' : ''}" role="status">${esc(flash.text)}</p>` : '';
       if (!s.ready) { body.innerHTML = f ? `${f}<p><button class="btn go" type="button" data-act="retry">Try again</button></p>` : '<p>Loading…</p>'; return; }
       if (sent) {
         const code = label => `<form class="pg-form" data-form="code">
@@ -3842,7 +3868,7 @@ pages.account = {
     root.addEventListener('submit', onSubmit);
     root.addEventListener('click', onClick);
     const off = c.on(() => { if (!busy) draw(); });
-    const start = () => { draw(); c.load().then(() => { takeCallback(); if (c.state.user && !c.state.user.guest && !c.state.name) return c.profile(); }).catch(x => { flash = {bad: true, text: x.message}; }).then(draw); };
+    const start = () => { draw(); c.load().then(() => { takeCallback(); if (c.state.user && !c.state.user.guest && !c.state.name) return c.profile(); }).catch(x => { flash = {bad: true, text: x.message, stuck: !c.state.ready}; }).then(draw); };
     start();
     return {destroy() {
       alive = false;

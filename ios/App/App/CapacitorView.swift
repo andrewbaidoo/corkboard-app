@@ -49,6 +49,15 @@ class CorkboardViewController: CAPBridgeViewController {
     // has been there for three seconds, because the app may still be on its way to the one from -page
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        // -views <file> keeps a list there of everything on the screen and where it is, for a stripe that no page has drawn
+        if let file = UserDefaults.standard.string(forKey: "views") {
+            Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    let all = self?.view.window?.perform(Selector(("recursiveDescription")))?.takeUnretainedValue() as? String
+                    try? all?.write(toFile: file, atomically: true, encoding: .utf8)
+                }
+            }
+        }
         guard let script = UserDefaults.standard.string(forKey: "js") else { return }
         let once = "if (document.readyState === 'complete' && performance.now() > 3000 && window.ran !== location.href) { window.ran = location.href; \(script) }"
         Task {

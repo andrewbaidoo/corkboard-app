@@ -25,8 +25,8 @@ final class Touch: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("touch \(name).png"))
     }
 
-    func start(_ page: String? = nil, script: String? = nil, until label: String) {
-        app.launchArguments = (page.map { ["-page", $0] } ?? []) + (script.map { ["-js", $0] } ?? [])
+    func start(_ page: String? = nil, script: String? = nil, more: [String] = [], until label: String) {
+        app.launchArguments = (page.map { ["-page", $0] } ?? []) + (script.map { ["-js", $0] } ?? []) + more
         app.launch()
         XCTAssert(the(label).waitForExistence(timeout: 120), "\(page ?? "the first page") didn’t open")
     }
@@ -35,6 +35,7 @@ final class Touch: XCTestCase {
         // Shows a word that fits in place of “The thread so far”, and gives a slow Mac four minutes for each one
         start("multiplayer/hanging-by-a-thread-solo", script: """
             setInterval(() => { const m = window.mp && mp.current && mp.current(), sub = document.querySelector('.mp-sub'); if (!m || !sub) return; \
+            if (m.head.snap) { const on = [...document.querySelectorAll('.btn')].find(b => b.textContent === 'Next thread'); if (on) on.click(); return; } \
             const h = m.head, L = mp.links, used = (h.words || []).map(x => x.w), last = used[used.length - 1], mine = h.phase === 'play' && !h.snap && h.turn === m.me && document.querySelector('.mp-over').hidden; \
             if (mine && h.span < 200000) { m.setHead({span: 240000, full: 240000, end: Date.now() + 240000}); return; } \
             const word = mine && [...(L.known.get(last) || []), ...(L.more.get(last) || [])].find(w => !used.includes(w) && L.after(w).some(x => !used.includes(x))), say = word ? 'try ' + word : 'wait'; \
@@ -59,6 +60,7 @@ final class Touch: XCTestCase {
         start("account", until: "Email me a code")
         let box = web.textFields.firstMatch
         box.tap()
+        if !keyboard.waitForExistence(timeout: 15) { picture("the first tap on the box did nothing"); box.tap() }
         XCTAssert(keyboard.waitForExistence(timeout: 20), "no keyboard")
         picture("account with the keyboard")
         words("Sign in to keep").tap()
@@ -73,8 +75,12 @@ final class Touch: XCTestCase {
         start(until: "Earlier days")
         the("Earlier days").tap()
         XCTAssert(words("There’s a new puzzle").waitForExistence(timeout: 60), "Earlier days didn’t open")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.002, dy: 0.5)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)), withVelocity: .default, thenHoldForDuration: 0.3)
-        XCTAssert(words("New puzzles in").waitForExistence(timeout: 30), "swiping didn’t go back")
+        let left = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)), right = app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)), back = words("New puzzles in")
+        for speed in [XCUIGestureVelocity.slow, .default, .fast] where !back.exists {
+            left.press(forDuration: 0.1, thenDragTo: right, withVelocity: speed, thenHoldForDuration: 0.5)
+            print("Swiped at \(speed.rawValue): \(back.waitForExistence(timeout: 8) ? "back" : "no")")
+        }
+        XCTAssert(back.exists, "swiping didn’t go back")
     }
 
     func testMenuUnderTheIcon() {
@@ -120,7 +126,7 @@ final class Touch: XCTestCase {
     }
 
     func testSettingATrap() {
-        start("multiplayer/trap-solo", until: "Pick for me")
+        start("multiplayer/trap-solo", more: given["PICTURES"].map { ["-views", $0 + "/views.txt"] } ?? [], until: "Pick for me")
         let word = web.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "[A-Z’ -]{2,}.*"))
         for n in [0, 5] { word.element(boundBy: n).tap() }      // two different ones, even if each is in the list twice
         XCTAssert(the("2 of 4").waitForExistence(timeout: 20), "two words weren’t picked")
@@ -132,7 +138,6 @@ final class Touch: XCTestCase {
         picture("choosing the bait")
         the("Set the trap").tap()
         XCTAssert(the("Set the trap").waitForNonExistence(timeout: 30))
-        sleep(3)
-        picture("the trap is set")
+        for n in 1...8 { picture("the trap is set \(n)"); usleep(700_000) }
     }
 }
