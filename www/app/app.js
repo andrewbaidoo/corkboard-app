@@ -1617,6 +1617,10 @@
       if (from && at && at.matches("input, textarea") && Math.hypot(t.clientX - from[0], t.clientY - from[1]) < 10 && !e.target.closest(PRESS)) at.blur();
     }, { passive: true });
   }
+  if (os === "ios" && window.visualViewport) {
+    const along = () => page.style.setProperty("--slid", Math.max(0, visualViewport.offsetTop) + "px");
+    for (const on of ["scroll", "resize"]) visualViewport.addEventListener(on, along);
+  }
   var Look = registerPlugin("Look");
   var bars = "";
   var look = "";

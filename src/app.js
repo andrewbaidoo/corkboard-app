@@ -133,6 +133,12 @@ if (os === 'ios') {
   }, {passive: true});
 }
 
+// With the keyboard open, an iPhone slides the page up past what's fixed to the top. The strip behind the clock has to come along
+if (os === 'ios' && window.visualViewport) {
+  const along = () => page.style.setProperty('--slid', Math.max(0, visualViewport.offsetTop) + 'px');
+  for (const on of ['scroll', 'resize']) visualViewport.addEventListener(on, along);
+}
+
 // ---------- the top of the screen ----------
 // The clock and the battery sit on whatever is up there: a game's colour, or the page's own. They have to stay readable on it.
 const Look = registerPlugin('Look');   // the iPhone app's own (ios/App/App/CapacitorView.swift): the keyboard goes light or dark with the page

@@ -33,6 +33,13 @@ adb shell cmd uimode night no; adb shell settings put secure show_ime_with_hard_
 visit "corkboard://open#account"; sleep 5; adb shell input tap 540 860; shot 9-account-keyboard 5
 adb shell input keyevent KEYCODE_BACK
 visit "corkboard://multiplayer#hanging-by-a-thread-solo"; sleep 5; adb shell input tap 790 773; shot 9-hanging-keyboard 4
-adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL" | tail -200 > "$OUT/log.txt" || true
+# The line to a pretend phone sometimes drops for a moment, most of all when it has a long log to send
+for n in 1 2 3 4; do
+  adb wait-for-device; adb logcat -d -t 4000 > "$OUT/all.txt" || true
+  [ "$(wc -l < "$OUT/all.txt")" -gt 100 ] && break; adb devices; sleep 5
+done
+grep -iE "Capacitor|chromium|AndroidRuntime|FATAL" "$OUT/all.txt" | tail -200 > "$OUT/log.txt" || true; rm -f "$OUT/all.txt"
+[ -s "$OUT/log.txt" ] || echo "The phone gave no log"
 if grep -q "FATAL EXCEPTION" "$OUT/log.txt"; then echo "It stopped by itself"; exit 1; fi
-adb shell pidof $APP > /dev/null && echo "Still running at the end"
+for n in 1 2 3; do adb wait-for-device; adb shell pidof $APP > /dev/null && { echo "Still running at the end"; exit 0; }; sleep 5; done
+echo "It was gone at the end"; exit 1

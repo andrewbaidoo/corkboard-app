@@ -74,6 +74,8 @@ with sync_playwright() as pw:
             tab(p, 'Account'); p.wait_for_selector('#acEmail'); p.wait_for_timeout(300)
             TOUCH = "q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), at = [new Touch({identifier: 1, target: e, clientX: r.x + 9, clientY: r.y + 9})]; for (const k of ['touchstart', 'touchend']) e.dispatchEvent(new TouchEvent(k, {bubbles: true, touches: k === 'touchend' ? [] : at, changedTouches: at})); return document.activeElement.id; }"
             p.tap('#acEmail'); check('a tap on the box itself leaves the keyboard open', p.evaluate(TOUCH, '#acEmail') == 'acEmail'); check('a tap beside it closes the keyboard', p.evaluate(TOUCH, '#page h1') == '', p.evaluate("() => document.activeElement.outerHTML.slice(0, 90)"))
+            strip = "() => new DOMMatrix(getComputedStyle(document.body, '::before').transform).m42"; slide = "y => { Object.defineProperty(visualViewport, 'offsetTop', {value: y, configurable: true}); visualViewport.dispatchEvent(new Event('scroll')); }"
+            p.evaluate(slide, 61); down = p.evaluate(strip); p.evaluate(slide, 0); check('the strip behind the clock slides along with the page', [down, p.evaluate(strip)] == [61, 0], (down, p.evaluate(strip)))
             native.forget(p); looks = lambda: [c[1]['look'] for c in native_calls(p, 'Look.set')]
             for look in ('Dark', 'Light', 'Auto'): p.tap(f'.app-set button >> text="{look}"'); p.wait_for_timeout(150)
             check('the iPhone’s own parts take the same look', looks() == ['dark', 'light', 'auto'], looks())

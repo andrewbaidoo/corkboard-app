@@ -37,4 +37,8 @@ xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-to
 # Scrolled, with the light look on a dark phone: nothing of the phone's own may show behind the clock, and the keyboard has to be light too
 visit "daily" "document.documentElement.dataset.theme = 'light'; scrollTo(0, 300)"; shot 9-scrolled 15
 visit "account" "document.documentElement.dataset.theme = 'light'; document.querySelector('#acEmail').focus()"; shot 9-keyboard 15
+# A film of six words in a row against Corkboard: the keyboard has to stay where it is all the time
+visit "multiplayer/hanging-by-a-thread-solo" "$(cat tools/words.js)"
+xcrun simctl io "$PHONE" recordVideo --codec h264 --force "$OUT/words.mp4" & FILM=$!
+sleep 45; xcrun simctl io "$PHONE" screenshot "$OUT/9-words.png"; kill -INT $FILM; wait $FILM || true
 xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" && echo "Still running at the end"
