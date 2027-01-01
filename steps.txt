@@ -1,0 +1,66 @@
+    iPhone 17 Pro (8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F) (Booted) 
+1-today 22:09:34
+1-hoodwink 22:10:46
+1-ready 22:11:04
+1-leaderboard 22:11:22
+1-account 22:11:42
+1-multiplayer 22:11:59
+2-group 22:12:22
+2-rules 22:12:42
+2-puzzles 22:13:01
+2-result 22:13:31
+2-days 22:13:47
+2-needle 22:14:04
+2-stitch 22:14:20
+2-mode 22:14:35
+2-trap 22:14:50
+2-hanging 22:15:12
+2-scrolled 22:15:27
+3-dark-today 22:15:49
+3-dark-hoodwink 22:16:05
+3-dark-ready 22:16:19
+3-dark-leaderboard 22:16:35
+3-dark-account 22:17:11
+3-dark-multiplayer 22:17:35
+3-dark-rules 22:17:59
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: F343E7BA-CAA0-4E23-82C5-0A3D9113F714 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon-dark.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: F343E7BA-CAA0-4E23-82C5-0A3D9113F714 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon.png
+1-account.png
+1-hoodwink.png
+1-leaderboard.png
+1-multiplayer.png
+1-ready.png
+1-today.png
+2-days.png
+2-group.png
+2-hanging.png
+2-mode.png
+2-needle.png
+2-puzzles.png
+2-result.png
+2-rules.png
+2-scrolled.png
+2-stitch.png
+2-trap.png
+3-dark-account.png
+3-dark-hoodwink.png
+3-dark-leaderboard.png
+3-dark-multiplayer.png
+3-dark-ready.png
+3-dark-rules.png
+3-dark-today.png
+4-icon-dark.png
+4-icon.png
+5-icon-ClearDark.png
+5-icon-ClearLight.png
+5-icon-Dark.png
+5-icon-Default.png
+5-icon-TintedDark.png
+5-icon-TintedLight.png
+ictool.txt
+steps.txt
+grep: stdout: Broken pipe

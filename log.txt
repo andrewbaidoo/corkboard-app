@@ -1,0 +1,60 @@
+2027-01-01 22:09:19.261 Df Corkboard[15083:b44c] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 22:09:19.303 Df Corkboard[15083:b444] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 22:09:19.303 Df Corkboard[15083:b444] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:19.304 Df Corkboard[15083:b444] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:19.305 Df Corkboard[15083:b444] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:19.337 Df Corkboard[15083:b444] [com.apple.BacklightServices:scenes] 0x103dfd920 setDelegate:<0x103dfd980 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:games.corkboard.app-default
+2027-01-01 22:09:19.338 Df Corkboard[15083:b444] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 22:09:19.348 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 22:09:19.348 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x1037b35d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:19.349 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1037b35d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:19.349 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 22:09:20.260 Df Corkboard[15083:b444] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 22:09:20.337 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103d80000; contextId: 0x542BE8AF; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:20.343 Df Corkboard[15083:b444] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:20.382 Df Corkboard[15083:b444] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Data/Application/DBE74D03-CC22-4235-9FA1-0C80D5B5A4F8/Library/WebKit/games.corkboard.app/WebsiteData/Default'
+2027-01-01 22:09:20.392 Df Corkboard[15083:b44b] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103c36160; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; status: ancestor> was:target
+2027-01-01 22:09:20.427 E  Corkboard[15083:b44d] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: AC43F6D0-8C16-4F8C-966B-4DB7699F39CF])
+2027-01-01 22:09:20.642 Df Corkboard[15083:b444] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1037b35d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:20.643 Df Corkboard[15083:b444] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:20.653 Df Corkboard[15083:b444] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:21.877 Df Corkboard[15083:b451] [com.apple.xpc:connection] [0x133865680] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:21.877 Df Corkboard[15083:b449] [com.apple.xpc:connection] [0x133867840] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:21.878 Df Corkboard[15083:b449] [com.apple.xpc:connection] [0x133acea80] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:22.201 E  Corkboard[15083:b4ae] [com.apple.WebKit:ProcessSuspension] WebContent[15097] 0x112060100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:09:22.201 E  Corkboard[15083:b4ae] [com.apple.WebKit:ProcessSuspension] WebContent[15096] 0x10f060100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:09:22.998 Df Corkboard[15083:b449] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2027-01-01 22:09:23.012 E  Corkboard[15083:b444] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2027-01-01 22:09:36.357 Df Corkboard[15448:b832] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 22:09:36.400 Df Corkboard[15448:b82a] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 22:09:36.401 Df Corkboard[15448:b82a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:36.401 Df Corkboard[15448:b82a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:36.401 Df Corkboard[15448:b82a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 22:09:36.410 Df Corkboard[15448:b82a] [com.apple.BacklightServices:scenes] 0x101a255f0 setDelegate:<0x101a25350 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:games.corkboard.app-default
+2027-01-01 22:09:36.411 Df Corkboard[15448:b82a] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 22:09:36.414 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 22:09:36.414 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x100b5c630; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:36.414 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x100b5c630; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:36.414 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 22:09:36.603 Df Corkboard[15448:b82a] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 22:09:36.647 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x101994400; contextId: 0x12D54A2D; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:36.649 Df Corkboard[15448:b82a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:36.649 Df Corkboard[15448:b832] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x101835800; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; status: ancestor> was:target
+2027-01-01 22:09:36.666 Df Corkboard[15448:b82a] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Data/Application/DBE74D03-CC22-4235-9FA1-0C80D5B5A4F8/Library/WebKit/games.corkboard.app/WebsiteData/Default'
+2027-01-01 22:09:36.799 Df Corkboard[15448:b82a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:36.804 Df Corkboard[15448:b82a] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x100b5c630; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-01 22:09:36.805 Df Corkboard[15448:b82a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 5E54D6F6-EAC1-4ABD-A69B-06274613A73B
+2027-01-01 22:09:36.939 E  Corkboard[15448:b834] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 1F231438-8C4A-4B9C-A259-B01AC667D50E])
+2027-01-01 22:09:37.790 E  Corkboard[15448:b8d1] [com.apple.WebKit:IPC] WebContent[15453] XPCServiceEventHandler: Received unexpected XPC event type: error
+2027-01-01 22:09:37.790 Df Corkboard[15448:b839] [com.apple.xpc:connection] [0x1316cf840] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:37.790 Df Corkboard[15448:b833] [com.apple.xpc:connection] [0x1316cc3c0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:37.793 Df Corkboard[15448:b832] [com.apple.xpc:connection] [0x131530780] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2027-01-01 22:09:37.817 E  Corkboard[15448:b8d1] [com.apple.WebKit:ProcessSuspension] WebContent[15463] 0x10d060100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:09:37.817 E  Corkboard[15448:b8d1] [com.apple.WebKit:ProcessSuspension] WebContent[15460] 0x10f060100 - [sessionID=1] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2027-01-01 22:09:43.766 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061313) name = positionX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061314) name = positionY, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061315) name = positionZ, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061316) name = forwardX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061317) name = forwardY, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061318) name = forwardZ, value = -1, default = -1, min = -3.4028235e+38, max = 3.4028235e+38
+2027-01-01 22:09:43.767 Df Corkboard[15448:b8d1] [com.apple.WebKit:Media] WebContent[15453] AudioParam::AudioParam(4466701676722061319) name = upX, value = 0, default = 0, min = -3.4028235e+38, max = 3.4028235e+38
