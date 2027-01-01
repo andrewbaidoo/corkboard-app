@@ -153,6 +153,9 @@ extension Tabs: WebEar {
         self.cover = nil
         await web.seen()
         UIView.animate(withDuration: 0.16) { cover.alpha = 0 } completion: { _ in cover.removeFromSuperview() }
+        #if DEBUG
+        try? Data().write(to: FileManager.default.temporaryDirectory.appendingPathComponent("ready"))   // for the scripts that take pictures
+        #endif
         // The multiplayer page gets ready behind this one, the size it's going to be, so that its tab opens at once
         try? await Task.sleep(for: .seconds(1))
         if table.screen == nil {

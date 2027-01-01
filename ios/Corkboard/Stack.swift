@@ -16,11 +16,15 @@ final class Stack: UINavigationController, UINavigationControllerDelegate {
     /// The glass of the bar goes by what's behind it on this screen, which isn't always what the phone is set to
     func dress() {
         let sky = (topViewController as? Page)?.sky ?? .unspecified
-        if navigationBar.overrideUserInterfaceStyle != sky { navigationBar.overrideUserInterfaceStyle = sky }
+        guard navigationBar.overrideUserInterfaceStyle != sky else { return }
+        navigationBar.overrideUserInterfaceStyle = sky
+        navigationBar.tintColor = sky == .light ? .black : sky == .dark ? .white : nil   // iOS 26 doesn't do that by itself
     }
 
     func navigationController(_ stack: UINavigationController, willShow screen: UIViewController, animated: Bool) {
         dress()
+        // Every screen starts with all four tabs, also when they had made themselves small on the last one
+        if #available(iOS 26.0, *) { tabBarController?.tabBarMinimizeBehavior = .never }
         // A swipe back can change its mind
         stack.transitionCoordinator?.notifyWhenInteractionChanges { [weak self] in if $0.isCancelled { self?.dress() } }
     }
@@ -28,6 +32,7 @@ final class Stack: UINavigationController, UINavigationControllerDelegate {
     /// Back on a screen whose page went on to another one: the page comes back too
     func navigationController(_ stack: UINavigationController, didShow screen: UIViewController, animated: Bool) {
         dress()
+        if #available(iOS 26.0, *) { tabBarController?.tabBarMinimizeBehavior = .onScrollDown }
         guard let page = screen as? Page, page.web.screen !== page else { return }
         Task { await page.comeBack() }
     }

@@ -7,6 +7,7 @@ git fetch -q --depth 1 origin e4e0407643458b96f47e17446bb3d0b35ed6c7fd
 OLD=$(mktemp -d); git archive FETCH_HEAD | tar -x -C "$OLD"
 (cd "$OLD"; npm ci; npx cap sync ios; xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build) > "$OUT/move-old-build.txt" 2>&1 || { tail -40 "$OUT/move-old-build.txt"; exit 1; }
 . tools/start-iphone.sh
+. tools/shot-iphone.sh
 S=${SLOW:-1}
 # What the pages have stored, and the app's second copy of it
 stored() {
@@ -29,10 +30,10 @@ xcrun simctl install "$PHONE" "$OLD/build/Build/Products/Debug-iphonesimulator/A
 PLAY="const tap = b => b && b.click(), cards = [...document.querySelectorAll('.kn-card')]; cards.slice(0, 4).forEach(tap); setTimeout(() => tap(document.querySelector('[data-act=submit]')), 400); localStorage.setItem('corkboard-theme', 'dark'); localStorage.setItem('corkboard-sound', '0'); localStorage.setItem('sb-jeyvkqwwvushwuhtwcqo-auth-token', JSON.stringify({access_token: 'made.up.x', refresh_token: 'y', expires_at: 4102444800, token_type: 'bearer', user: {id: 'z', email: 'sam@example.com', is_anonymous: false}}));"
 xcrun simctl launch "$PHONE" $ID -page knot-1 -js "$PLAY" > /dev/null; sleep $((16 * S)); picture 1-old; away; stored 1-old
 xcrun simctl install "$PHONE" "$APP"
-xcrun simctl launch "$PHONE" $ID -page knot-1 > /dev/null; sleep $((10 * S)); picture 2-new; away; stored 2-new
+launch -page knot-1; sleep $((4 * S)); picture 2-new; away; stored 2-new
 # The phone was short of space and cleared what the pages had stored
 rm -rf "$(xcrun simctl get_app_container "$PHONE" $ID data)"/Library/WebKit
-xcrun simctl launch "$PHONE" $ID -page knot-1 > /dev/null; sleep $((12 * S)); picture 3-cleared; away; stored 3-cleared
+launch -page knot-1; sleep $((6 * S)); picture 3-cleared; away; stored 3-cleared
 python3 - "$OUT" <<'PY'
 import json, sys
 read = lambda n: json.load(open(f'{sys.argv[1]}/move-{n}.json')); pages = lambda x: {k: v for d in x['pages'].values() for k, v in d.items()}

@@ -261,7 +261,7 @@ final class Touch: XCTestCase {
         XCTAssert(words("How to play").waitForExistence(timeout: 30)); wait(1.5); button("Close").tap(); wait(1.5)
         back.tap(); wait(2)
         app.swipeUp(velocity: .slow); wait(2); app.swipeDown(velocity: .slow); wait(1.5)
-        button("Every day’s puzzles").tap(); wait(2.5); back.tap(); wait(2)
+        button("Every day’s puzzles").tap(); wait(2.5); back.tap(); wait(2); picture("back from every day")
         tab("Multiplayer"); wait(2.5); the("Tongue-Tied").tap(); wait(2.5); back.tap(); wait(2)
         tab("Leaderboard"); wait(2.5); button("Knot").tap(); wait(2); button("All time").tap(); wait(2)
         tab("Account"); wait(2.5); app.swipeUp(velocity: .slow); wait(2)

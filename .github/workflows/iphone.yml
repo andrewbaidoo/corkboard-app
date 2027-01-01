@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   iphone:
-    name: iPhone, ${{ matrix.what }}
+    name: iPhone, ${{ matrix.what }}${{ matrix.ios && ' with iOS ' }}${{ matrix.ios }}
     strategy:
       fail-fast: false
       matrix:
@@ -29,6 +29,8 @@ jobs:
           # Others with iOS 26, and Xcode 26 to be sure that it still builds with that. These Macs are slower, and there are more of them
           - {what: sizes, on: macos-26-intel, slow: 3}
           - {what: move, on: macos-26-intel, slow: 3}
+          # And an older iOS, without Liquid Glass
+          - {what: sizes, on: macos-15, slow: 2, ios: 18, kinds: 'iPhone 16 Pro'}
     runs-on: ${{ matrix.on }}
     timeout-minutes: 75
     continue-on-error: ${{ github.ref_name != 'main' }}   # while something is being tried out, a failure is no news for anybody's inbox
@@ -42,17 +44,18 @@ jobs:
           xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
           grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
-      - run: SLOW=${{ matrix.slow }} bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
+      - env: {SLOW: '${{ matrix.slow }}', IOS: '${{ matrix.ios }}', KINDS: '${{ matrix.kinds }}'}
+        run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: 'iphone-${{ matrix.what }}', path: results, if-no-files-found: ignore}
+        with: {name: 'iphone-${{ matrix.what }}${{ matrix.ios }}', path: results, if-no-files-found: ignore}
       - name: Keep them on a branch too, where a plain "git fetch" can get them
         if: always()
         env: {TOKEN: '${{ github.token }}'}
         run: |
           cd results && printf 'Build %s, from %s. Made by .github/workflows on %s.\n' "${{ github.run_number }}" "${{ github.sha }}" "${{ github.ref_name }}" > README.md
-          git init -q -b iphone-${{ matrix.what }} && git add -A
+          git init -q -b iphone-${{ matrix.what }}${{ matrix.ios }} && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }}"
-          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}${{ matrix.ios }}

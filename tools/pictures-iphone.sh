@@ -20,23 +20,23 @@ xcrun simctl ui "$PHONE" appearance light; sleep 2
 looks 1-
 PRE="window.DONE = 1;" shot 1-done ""
 FOUND="const play = async (...all) => { for (const g of all) { tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2300); } };"
-shot 2-away hoodwink-daily "document.querySelector('.rh-toast').classList.remove = () => {}; $FOUND play('ROBIN WREN FINCH PAN')" 9
-shot 2-group hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE')" 12
-shot 2-rules knot-daily "tap('help')" 8
-shot 2-puzzles hoodwink-1 "tap('files')" 8
-shot 2-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH PAN', 'ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 26
+shot 2-away hoodwink-daily "document.querySelector('.rh-toast').classList.remove = () => {}; $FOUND play('ROBIN WREN FINCH PAN')" 5
+shot 2-group hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE')" 9
+shot 2-rules knot-daily "tap('help')" 5
+shot 2-puzzles hoodwink-1 "tap('files')" 5
+shot 2-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH PAN', 'ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 24
 shot 2-days daily
 shot 2-needle thread-the-needle-1
 shot 2-stitch running-stitch-daily "tap('SECOND', 'MINUTE')"
 shot 2-mode multiplayer/tongue-tied
 shot 2-trap multiplayer/trap-solo
-shot 2-hanging multiplayer/hanging-by-a-thread-solo "" 9
+shot 2-hanging multiplayer/hanging-by-a-thread-solo "" 6
 shot 2-scrolled "" "scrollTo(0, 420)"
 xcrun simctl ui "$PHONE" appearance dark; sleep 2
 looks 3-dark-
-shot 3-dark-rules hoodwink-1 "tap('help')" 8
+shot 3-dark-rules hoodwink-1 "tap('help')" 5
 PRE="window.DONE = 1;" shot 3-dark-done ""
-shot 3-dark-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 22
+shot 3-dark-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 20
 xcrun simctl terminate "$PHONE" $ID; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon-dark.png"
 xcrun simctl ui "$PHONE" appearance light; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon.png"
 # The icon by itself, in the ways a phone can show it
