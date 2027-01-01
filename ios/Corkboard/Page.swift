@@ -14,7 +14,10 @@ final class Page: UIViewController {
     private var deckScreen: UIHostingController<Deck>?
     private var lift: NSLayoutConstraint?
     private lazy var toast = Toast()
-    private var clockIsWhite = false { didSet { if clockIsWhite != oldValue { setNeedsStatusBarAppearanceUpdate() } } }
+    /// Whether it's dark or light behind the clock and the bar at the top, and behind the tabs. Their glass goes by that
+    private(set) var above = UIUserInterfaceStyle.unspecified
+    private(set) var below = UIUserInterfaceStyle.unspecified
+    private var settled = false                // it has come in, and isn't on its way out
 
     init(_ web: Web, _ place: Place) {
         self.web = web
@@ -25,7 +28,7 @@ final class Page: UIViewController {
 
     @available(*, unavailable) required init?(coder: NSCoder) { nil }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { clockIsWhite ? .lightContent : .darkContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { above == .dark ? .lightContent : above == .light ? .darkContent : .default }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -138,13 +141,11 @@ final class Page: UIViewController {
     }
 
     /// A page that starts with its name in big letters has it up here only once those have gone under the bar
-    func name(shown: Bool) {
-        guard heading.alpha != (shown ? 1 : 0) else { return }
-        UIView.animate(withDuration: 0.2) { self.heading.alpha = shown ? 1 : 0 }
-    }
+    func name(shown: Bool) { heading.show(shown) }
 
     /// A few things to call out to the others in a game
     func shouts(_ list: [String]) {
+        guard place.kind == "match" else { return }
         guard !list.isEmpty else { navigationItem.rightBarButtonItem = nil; return }
         let menu = UIMenu(title: "Shout", children: list.enumerated().map { n, words in UIAction(title: words) { [web] _ in web.tell("shout", ["i": n]) } })
         let it = UIBarButtonItem(image: UIImage(systemName: "bubble.left.and.bubble.right"), menu: menu)
@@ -152,20 +153,27 @@ final class Page: UIViewController {
         navigationItem.rightBarButtonItem = it
     }
 
-    func sky(white: Bool) { clockIsWhite = white }
+    func sky(above: UIUserInterfaceStyle, below: UIUserInterfaceStyle) {
+        self.above = above
+        self.below = below
+        setNeedsStatusBarAppearanceUpdate()
+        (tabBarController as? Tabs)?.dressBars()
+    }
 
-    /// At rest nothing blurs under the bars. Once the page moves, what goes under them does
+    /// At rest nothing blurs under the bars. Once the page moves, what goes under them does. Today keeps its colours clear: its cards see to the
+    /// clock themselves (src/iphone.css)
     func scrolled(to y: CGFloat) {
         guard #available(iOS 26.0, *) else { return }
-        let scroll = web.view.scrollView, rest = y < 4
-        if scroll.topEdgeEffect.isHidden != rest { scroll.topEdgeEffect.isHidden = rest }
-        let bottom = place.kind == "today" && rest
-        if scroll.bottomEdgeEffect.isHidden != bottom { scroll.bottomEdgeEffect.isHidden = bottom }
+        let scroll = web.view.scrollView, rest = y < 4, today = place.kind == "today"
+        if scroll.topEdgeEffect.isHidden != (rest || today) { scroll.topEdgeEffect.isHidden = rest || today }
+        if scroll.bottomEdgeEffect.isHidden != (rest && today) { scroll.bottomEdgeEffect.isHidden = rest && today }
     }
 
     // MARK: the buttons under a board
 
     private static let deckHeight: CGFloat = 52
+    /// The same height above the edge of the phone as the middle of the tabs
+    private static func gap(_ edge: CGFloat) -> CGFloat { max(10, edge - 8) }
 
     private func buildDeck() {
         let screen = UIHostingController(rootView: Deck(model: deck) { [web] i in web.tell("press", ["i": i]) })
@@ -195,19 +203,37 @@ final class Page: UIViewController {
         measure()
     }
 
-    /// Tells the page how much of it the clock and the buttons cover
+    /// Makes room for the buttons, and tells the page what's covered. While a screen is still coming in, what the phone says about that isn't
+    /// right yet, so until then the page goes by room(for:)
     private func measure() {
-        let phone = view.safeAreaInsets.bottom - additionalSafeAreaInsets.bottom, gap = max(10, phone - 8)
-        lift?.constant = -gap
-        let more = deckScreen != nil && !deck.row.isEmpty ? gap + Page.deckHeight + 8 - phone : 0
-        if abs(additionalSafeAreaInsets.bottom - more) > 0.5 { additionalSafeAreaInsets.bottom = more }
-        guard web.screen === self, let clock = view.window?.safeAreaInsets.top ?? navigationController?.view.window?.safeAreaInsets.top else { return }
-        web.clock(clock)
+        guard let phone = (view.window ?? navigationController?.view.window)?.safeAreaInsets else { return }
+        let gap = Page.gap(phone.bottom), low = deckScreen != nil && !deck.row.isEmpty ? gap + Page.deckHeight + 8 : phone.bottom
+        if let lift, lift.constant != -gap { lift.constant = -gap }
+        if deckScreen != nil, abs(additionalSafeAreaInsets.bottom - (low - phone.bottom)) > 0.5 { additionalSafeAreaInsets.bottom = low - phone.bottom }
+        guard web.screen === self else { return }
+        if settled {
+            web.room = Room(clock: phone.top, top: view.safeAreaInsets.top, low: view.safeAreaInsets.bottom)
+        } else if deckScreen != nil, var room = web.room {
+            room.low = low
+            web.room = room
+        }
+    }
+
+    /// What the bars are going to cover on a screen that isn't there yet
+    func room(for to: Place) -> Room? {
+        guard let phone = view.window?.safeAreaInsets else { return web.room }
+        return Room(clock: phone.top, top: view.safeAreaInsets.top, low: to.kind == "game" ? Page.gap(phone.bottom) + Page.deckHeight + 8 : to.deep == 2 ? phone.bottom : view.safeAreaInsets.bottom)
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        settled = true
         measure()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        settled = false
     }
 
     // MARK: what the game says in passing
@@ -227,31 +253,43 @@ final class Page: UIViewController {
     }
 }
 
-/// The name of a page in the bar, with the day under it for a daily
-private final class Heading: UIStackView {
-    private let name = UILabel(), sub = UILabel()
+/// The name of a page in the bar, with the day under it for a daily. The bar fades this view in and out itself, so what hides the name is
+/// inside it
+private final class Heading: UIView {
+    private let name = UILabel(), sub = UILabel(), both = UIStackView()
 
     init() {
         super.init(frame: .zero)
-        axis = .vertical
-        alignment = .center
-        spacing = -1
+        both.axis = .vertical
+        both.alignment = .center
+        both.spacing = -1
         name.font = .systemFont(ofSize: 17, weight: .semibold)
         sub.font = .systemFont(ofSize: 12, weight: .medium)
         sub.alpha = 0.72
-        [name, sub].forEach(addArrangedSubview)
+        [name, sub].forEach(both.addArrangedSubview)
+        both.alpha = 0
+        both.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(both)
+        NSLayoutConstraint.activate([
+            both.topAnchor.constraint(equalTo: topAnchor), both.bottomAnchor.constraint(equalTo: bottomAnchor),
+            both.leadingAnchor.constraint(equalTo: leadingAnchor), both.trailingAnchor.constraint(equalTo: trailingAnchor)
+        ])
         isAccessibilityElement = true
         accessibilityTraits = .header
     }
 
-    @available(*, unavailable) required init(coder: NSCoder) { fatalError() }
+    @available(*, unavailable) required init?(coder: NSCoder) { nil }
 
     func set(_ title: String, _ line: String?) {
         name.text = title
         sub.text = line
         sub.isHidden = line == nil
         accessibilityLabel = [title, line].compactMap(\.self).joined(separator: ", ")
-        sizeToFit()
+    }
+
+    func show(_ on: Bool) {
+        guard both.alpha != (on ? 1 : 0) else { return }
+        UIView.animate(withDuration: window == nil ? 0 : 0.2) { self.both.alpha = on ? 1 : 0 }
     }
 }
 

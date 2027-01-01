@@ -13,8 +13,17 @@ final class Stack: UINavigationController, UINavigationControllerDelegate {
 
     override var childForStatusBarStyle: UIViewController? { topViewController }
 
+    func navigationController(_ stack: UINavigationController, willShow screen: UIViewController, animated: Bool) {
+        (tabBarController as? Tabs)?.dressBars()
+        // A swipe back can change its mind
+        stack.transitionCoordinator?.notifyWhenInteractionChanges { [weak self] in
+            if $0.isCancelled { (self?.tabBarController as? Tabs)?.dressBars() }
+        }
+    }
+
     /// Back on a screen whose page went on to another one: the page comes back too
     func navigationController(_ stack: UINavigationController, didShow screen: UIViewController, animated: Bool) {
+        (tabBarController as? Tabs)?.dressBars()
         guard let page = screen as? Page, page.web.screen !== page else { return }
         Task { await page.comeBack() }
     }

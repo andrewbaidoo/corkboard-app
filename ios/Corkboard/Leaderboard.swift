@@ -88,7 +88,7 @@ struct LeaderboardScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Leaderboard").font(.brand(64)).foregroundStyle(look == .dark ? standings.game.colour : .black).padding(.horizontal, 20).accessibilityAddTraits(.isHeader)
+                Text("Leaderboard").font(.brand(64)).foregroundStyle(look == .dark ? standings.game.colour : .black).padding(.horizontal, 20).padding(.top, -6).accessibilityAddTraits(.isHeader)
                 chips.padding(.top, 10)
                 Picker("When", selection: $standings.span) {
                     Text("Day").tag(Standings.Span.day)

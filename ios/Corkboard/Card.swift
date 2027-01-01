@@ -7,7 +7,8 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
     let inside = Web("app/card.html")
     private weak var page: Web?              // whose card it is
     private let deck = DeckModel()
-    private var tall: CGFloat = 400
+    private var tall: CGFloat = 400          // what's written on it
+    private var foot: CGFloat = 0            // the buttons under that
     private lazy var buttons = UIHostingController(rootView: Deck(model: deck) { [weak self] i in self?.page?.tell("cardPress", ["i": i]) })
     private var showing = false
 
@@ -52,14 +53,15 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
         let row = (try? Web.read(["row": x["row"] ?? []], as: Row.self).row) ?? []
         loadViewIfNeeded()
         if showing { withAnimation(.smooth(duration: 0.3)) { deck.row = row } } else { deck.row = row }
-        additionalSafeAreaInsets.bottom = row.isEmpty ? 0 : 66
+        foot = row.isEmpty ? 0 : 66
+        additionalSafeAreaInsets.bottom = foot
         if let h = try? await inside.ask("show", x.filter { $0.key != "row" && $0.key != "what" }) as? Double { tall = h }
         guard !showing, screen.viewIfLoaded?.window != nil else { resize(); return }
         showing = true
         modalPresentationStyle = .pageSheet
         presentationController?.delegate = self
         if let sheet = sheetPresentationController {
-            sheet.detents = [.custom(identifier: .init("fits")) { [weak self] context in min(self?.tall ?? 400, context.maximumDetentValue) }]
+            sheet.detents = [.custom(identifier: .init("fits")) { [weak self] context in min((self?.tall ?? 400) + (self?.foot ?? 0), context.maximumDetentValue) }]
             sheet.prefersGrabberVisible = true
         }
         screen.present(self, animated: true)

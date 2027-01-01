@@ -145,6 +145,7 @@ struct AccountScreen: View {
             about
         }
         .listSectionSpacing(26)
+        .contentMargins(.top, 0, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
         .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 64 } action: { _, now in withAnimation(.easeOut(duration: 0.2)) { under = now } }
         .toolbar { ToolbarItem(placement: .principal) { Text("Account").font(.headline).opacity(under ? 1 : 0) } }
@@ -262,14 +263,7 @@ struct AccountScreen: View {
     private var stats: some View {
         Section {
             if let stats = me.stats, stats.values.contains(where: { $0.played > 0 }) {
-                ScrollView(.horizontal) {
-                    HStack(spacing: 10) { ForEach(Game.allCases.filter { stats[$0] != nil }) { StatCard(game: $0, stat: stats[$0]!) } }.scrollTargetLayout()
-                }
-                .scrollIndicators(.hidden)
-                .scrollClipDisabled()
-                .scrollTargetBehavior(.viewAligned)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
+                StatCards(stats: stats).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
             } else if me.stats != nil {
                 Text("Your stats start with your first daily puzzle.")
             } else if let words = me.statsTrouble {
@@ -278,7 +272,7 @@ struct AccountScreen: View {
                 ProgressView().frame(maxWidth: .infinity)
             }
         } header: {
-            Text("Your stats").font(.brand(30, like: .title2)).foregroundStyle(.primary).textCase(nil)
+            title("Your stats")
         } footer: {
             Text("These count the dailies you finished on their own day. A streak is the days in a row you solved, and it keeps going until you miss one.")
         }
@@ -293,9 +287,13 @@ struct AccountScreen: View {
             Toggle("Sound", isOn: Binding { me.sound } set: { me.set(sound: $0) })
             if UIDevice.current.userInterfaceIdiom == .phone { Toggle("Vibration", isOn: Binding { me.vibration } set: { me.set(vibration: $0) }) }
         } header: {
-            Text("Settings").font(.brand(30, like: .title2)).foregroundStyle(.primary).textCase(nil)
+            title("Settings")
         }
         .tint(.green)
+    }
+
+    private func title(_ words: String) -> some View {
+        Text(words).font(.brand(32, like: .title2)).foregroundStyle(Color(uiColor: .label)).textCase(nil).padding(.bottom, 4)
     }
 
     private var data: some View {
@@ -326,6 +324,34 @@ struct AccountScreen: View {
     }
 }
 
+/// A card for each game you've played, to swipe through
+private struct StatCards: View {
+    let stats: [Game: Account.Stat]
+    @State private var at: Game?
+    private var games: [Game] { Game.allCases.filter { stats[$0] != nil } }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            ScrollView(.horizontal) {
+                HStack(spacing: 0) {
+                    ForEach(games) { game in StatCard(game: game, stat: stats[game]!).containerRelativeFrame(.horizontal) }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $at)
+            .clipShape(.rect(cornerRadius: 30, style: .continuous))
+            HStack(spacing: 8) {
+                ForEach(games) { game in
+                    Circle().fill(game == (at ?? games.first) ? Color.primary : Color.primary.opacity(0.22)).frame(width: 7, height: 7)
+                }
+            }
+            .accessibilityHidden(true)
+        }
+    }
+}
+
 /// How one of the games has been going, on its colour
 private struct StatCard: View {
     let game: Game
@@ -353,10 +379,9 @@ private struct StatCard: View {
             }
         }
         .foregroundStyle(.black)
-        .padding(20)
-        .frame(width: 318, alignment: .leading)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .background(game.colour, in: .rect(cornerRadius: 30, style: .continuous))
+        .padding(22)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(game.colour)
     }
 
     private func number(_ n: Int, _ name: String, _ unit: String = "") -> some View {

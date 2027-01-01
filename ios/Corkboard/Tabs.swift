@@ -65,6 +65,17 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         if url.scheme == "https", url.host() == "corkboard.games" { open(url.path().hasPrefix("/multiplayer") ? "multiplayer/" + at : at) }
     }
 
+    /// The glass of the bars goes by what's behind it on this screen, which isn't always what the phone is set to
+    func dressBars() {
+        guard let stack = selectedViewController as? Stack else { return }
+        let page = stack.topViewController as? Page
+        if stack.navigationBar.overrideUserInterfaceStyle != page?.above ?? .unspecified { stack.navigationBar.overrideUserInterfaceStyle = page?.above ?? .unspecified }
+        if tabBar.overrideUserInterfaceStyle != page?.below ?? .unspecified { tabBar.overrideUserInterfaceStyle = page?.below ?? .unspecified }
+    }
+
+    func tabBarController(_ tabBarController: UITabBarController, didSelect controller: UIViewController) { dressBars() }
+    override var selectedViewController: UIViewController? { didSet { if isViewLoaded { dressBars() } } }
+
     private func leaderboard(_ game: Game?, _ day: String?) -> UIViewController {
         UIHostingController(rootView: LeaderboardScreen(standings: Standings(games, game, day), play: { [weak self] in self?.open("\($0.rawValue)-daily") }, signIn: { [weak self] in self?.open("account") }))
     }
@@ -111,7 +122,8 @@ extension Tabs: WebEar {
         case "go": return going(x, web)
         case "here": arrived(x, web)
         case "named": screen?.name(shown: x["on"] as? Bool ?? false)
-        case "sky": screen?.sky(white: x["dark"] as? Bool ?? false)
+        case "room": return web.room?.told
+        case "sky": screen?.sky(above: x["dark"] as? Bool == true ? .dark : .light, below: x["tabs"] as? String == "dark" ? .dark : x["tabs"] as? String == "light" ? .light : .unspecified)
         case "buttons": screen?.buttons((try? Web.read(x["row"], as: [Key].self)) ?? [])
         case "say": screen?.say(x["text"] as? String ?? "")
         case "shouts": screen?.shouts(x["list"] as? [String] ?? [])
@@ -145,18 +157,24 @@ extension Tabs: WebEar {
         Task { try? await Task.sleep(for: .seconds(1)); table.load() }
     }
 
-    /// The page wants to become another one. Say how: "push" for a screen over this one, "back" for one that's there already, or "stay"
-    private func going(_ x: [String: Any], _ web: Web) -> String {
-        guard let to = try? Web.read(x["place"], as: Place.self), let screen = web.screen, let stack = screen.navigationController else { return "stay" }
+    /// The page wants to become another one. Say how: "push" for a screen over this one, "back" for one that's there already, or "stay". And
+    /// what will be covered there
+    private func going(_ x: [String: Any], _ web: Web) -> [String: Any] {
+        guard let to = try? Web.read(x["place"], as: Place.self), let screen = web.screen, let stack = screen.navigationController else { return ["how": "stay"] }
         card.shut()
         if let back = stack.viewControllers.first(where: { ($0 as? Page)?.web === web && ($0 as? Page)?.place.id == to.id }), back !== screen {
             stack.popToViewController(back, animated: true)
-            return "back"
+            return ["how": "back"]
         }
-        guard to.deep > screen.place.deep else { return "stay" }
+        guard to.deep > screen.place.deep else { return ["how": "stay"] }
         let b = x["from"] as? [String: Double]
         screen.leave(through: b.map { CGRect(x: $0["x"] ?? 0, y: $0["y"] ?? 0, width: $0["w"] ?? 0, height: $0["h"] ?? 0) }, corner: b?["r"] ?? 0)
-        return "push"
+        var answer: [String: Any] = ["how": "push"]
+        if let room = screen.room(for: to) {
+            web.room = room
+            for (what, much) in room.told { answer[what] = much }
+        }
+        return answer
     }
 
     private func arrived(_ x: [String: Any], _ web: Web) {

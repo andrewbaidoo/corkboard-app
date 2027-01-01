@@ -24,6 +24,12 @@ struct Key: Codable, Equatable, Identifiable {
     var busy: Bool
 }
 
+/// How much of a page is covered: by the clock, by that and the bar under it, and at the bottom by the tabs or the buttons under a board
+struct Room: Equatable {
+    var clock: CGFloat, top: CGFloat, low: CGFloat
+    var told: [String: Double] { ["clock": clock, "top": top, "low": low] }
+}
+
 struct Trouble: LocalizedError {
     let words: String
     var errorDescription: String? { words }
@@ -43,6 +49,13 @@ final class Web: NSObject {
     weak var ear: WebEar?
     /// The screen it's on now
     weak var screen: Page?
+    /// What the bars cover. The page asks for it as it starts (the message "room"), and hears about every change after that
+    var room: Room? {
+        didSet {
+            guard let room, room != oldValue else { return }
+            view.callAsyncJavaScript("if (window.Corkboard && Corkboard.app) await Corkboard.app.call('room', x)", arguments: ["x": room.told], in: nil, in: .page, completionHandler: nil)
+        }
+    }
     private(set) var ready = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
     private var asked = false
@@ -170,11 +183,4 @@ final class Files: NSObject, WKURLSchemeHandler {
     }
 
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
-}
-
-extension Web {
-    /// How much of the top the clock takes, without the bar under it
-    func clock(_ height: CGFloat) {
-        view.evaluateJavaScript("document.documentElement.style.setProperty('--clock', '\(height)px')", completionHandler: nil)
-    }
 }

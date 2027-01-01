@@ -11,6 +11,12 @@ const soon = fn => { let due = 0; return () => { if (!due) due = setTimeout(() =
 const painted = () => new Promise(ok => { const t = setTimeout(ok, 160); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); ok(); })); });
 page.classList.add('app', 'ios');
 
+// ---------- what the bars cover ----------
+/* clock: the clock and the camera. top: those and the bar under them. low: the tabs, or the buttons under a board. The phone tells a page too
+   (env(safe-area-inset-top)), but not before a screen has come in, and by then the page should look the way it's going to stay. */
+const room = x => { for (const k of ['clock', 'top', 'low']) if (x && x[k] >= 0) page.style.setProperty('--' + k, x[k] + 'px'); };
+const roomy = tell('room').then(room);
+
 // ---------- light or dark ----------
 // The app keeps that choice, and the phone passes it on to every page. What was chosen before the app did moves over to it.
 try { const t = localStorage.getItem('corkboard-theme'); if (t) { localStorage.removeItem('corkboard-theme'); tell('look', {look: t}); } } catch (e) {}
@@ -32,7 +38,7 @@ function place() {
   const lb = at.match(new RegExp(`^leaderboard(?:-${ONE})?(?:-(\\d{4}-\\d\\d-\\d\\d))?$`));
   if (lb) return {at, screen: 'leaderboard', game: lb[1] || '', day: lb[2] || ''};
   if (at === 'account') return {at, screen: 'account'};
-  if (at === 'daily') return {at, id: 'days', kind: 'days', deep: 1, title: 'Every day'};
+  if (at === 'daily') return {at, id: 'days', kind: 'days', deep: 1, title: 'Daily'};
   const g = at.match(new RegExp(`^${ONE}(?:-(?:(\\d{1,3})|(daily)(?:-(\\d{4}-\\d\\d-\\d\\d))?))?$`));
   if (!g) return {at: '', id: 'today', kind: 'today', deep: 0, title: 'Today'};
   const [, game, n, daily, day] = g;
@@ -58,8 +64,9 @@ async function travel(to) {
   const from = spot && Date.now() - spot.when < 1500 ? spot.box : null;
   spot = null;
   if (to.screen) { quietly(shown.at); tell('screen', to); return; }
-  const how = await tell('go', {place: to, from});
+  const {how, ...bars} = await tell('go', {place: to, from}) || {};
   if (how === 'back') return;   // the app is on its way back to a page it still has, and asks for it with show()
+  room(bars);
   draw();
   await painted();
   settle({how: how || 'stay'});
@@ -74,13 +81,15 @@ addEventListener('click', e => {
 // What the site does itself when a block opens into a page
 try { Object.defineProperty(document, 'startViewTransition', {value: undefined, configurable: true}); } catch (e) {}
 
-// Tells the app about the page that's there now: its name, its colour, and what goes in the bars
+// Tells the app about the page that's there now: its name, its colour, and what goes in the bars. how: it has come onto another screen, which
+// knows nothing yet
 let said = '';
 function settle(more = {}) {
-  const p = place(), c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [0, 0, 0];
-  shown = {...p, ground: c.slice(0, 3).map(Number)};
+  const p = place();
+  shown = {...p, ground: RGB(getComputedStyle(document.body).backgroundColor)};
   page.dataset.kind = p.kind;
   const now = JSON.stringify(shown);
+  if (more.how) clock = row = '';
   if (now !== said || more.how) { said = now; tell('here', {place: shown, ...more}); }
   heading();
   sky();
@@ -99,29 +108,39 @@ function heading() {
   eye = new IntersectionObserver(([x]) => tell('named', {on: !x.isIntersecting && x.boundingClientRect.top < 200}), {rootMargin: `-${Math.round(bar)}px 0px 0px 0px`});
   eye.observe(h);
 }
-// The clock has to stay readable on whatever is behind it. Today has the games' colours up there, and a finished one is black
+// The clock has to stay readable on whatever is behind it, and so do the tabs. Today has the games' colours there, and a finished one is black
+const RGB = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number), isDark = c => c[0] * .299 + c[1] * .587 + c[2] * .114 < 110;
 let clock = '';
 function sky() {
   if (!shown) return;
-  let c = shown.ground;
+  let c = shown.ground, tabs = null;
   if (shown.kind === 'today') {
-    const b = [...document.querySelectorAll('.block')].filter(x => !x.hidden && x.getBoundingClientRect().bottom > 40 && x.getBoundingClientRect().top < 30).pop();
-    if (b) c = (getComputedStyle(b).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+    const all = [...document.querySelectorAll('.block')].filter(x => !x.hidden).map(x => [x, x.getBoundingClientRect()]), at = y => { const b = all.filter(([, r]) => r.top < y && r.bottom > y + 12).pop(); return b && RGB(getComputedStyle(b[0]).backgroundColor); };
+    c = at(28) || c;
+    tabs = at(innerHeight - 60);
   }
-  const dark = c[0] * .299 + c[1] * .587 + c[2] * .114 < 110, now = `${dark} ${c}`;
-  if (now !== clock) { clock = now; tell('sky', {dark, colour: c}); }
+  const x = {dark: isDark(c), tabs: tabs ? (isDark(tabs) ? 'dark' : 'light') : ''}, now = JSON.stringify(x);
+  if (now !== clock) { clock = now; tell('sky', x); }
 }
 let due = 0;
 addEventListener('scroll', () => { if (!due && shown && shown.kind === 'today') due = requestAnimationFrame(() => { due = 0; sky(); }); }, {passive: true});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (shown) setTimeout(() => settle(), 60); });
 
 // ---------- the buttons under a board ----------
-const ROW = '.rh-ctrl[data-ref], .kn-ctrl[data-ref], .gk-ctrl[data-ref]';
-let keys = [], row = '';
+/* The row that goes with what's on the page moves into the glass at the bottom, where the one that matters is always on the right. One that
+   wouldn't fit there stays on the page. */
+const ROWS = ['.rh-ctrl[data-ref], .kn-ctrl[data-ref], .gk-ctrl[data-ref]', '.mp-sorter .rh-ctrl', '.mp-foot > .mp-row', '.mp-after > .mp-row'];
+const main = /\b(go|rh-go|kn-go|gk-go)\b/, seen = b => getComputedStyle(b).display !== 'none', called = b => b.textContent.trim();
+let keys = [], row = '', lifted = null;
+const fits = (x, n) => { const all = [...x.children].filter(seen); return all.length > 0 && (!n || (all.length < 4 && all.every(b => b.matches('button, a')) && all.reduce((t, b) => t + (/^shuffle$/i.test(called(b)) ? 2 : called(b).length + 4), 0) < 42)); };
 function buttons() {
-  const on = [...document.querySelectorAll(ROW)].find(x => !x.hidden && x.closest('main:not([hidden])'));
-  keys = on ? [...on.children].filter(b => getComputedStyle(b).display !== 'none') : [];
-  const now = keys.map(b => ({id: b.dataset.act || (b.getAttribute('href') || '').replace(/^#/, '').replace(/-.*/, ''), label: b.textContent.trim(), on: !b.disabled, go: /\b(rh|kn|gk)-go\b/.test(b.className), busy: /-checking\b/.test(b.className)})), s = JSON.stringify(now);
+  let on = null;
+  if (shown.deep === 2) ROWS.some((q, n) => (on = [...document.querySelectorAll(q)].find(x => !x.closest('[hidden], dialog') && fits(x, n)) || null));
+  if (lifted && lifted !== on) lifted.classList.remove('lifted');
+  lifted = on;
+  if (on && !on.classList.contains('lifted')) on.classList.add('lifted');
+  keys = on ? [...on.children].filter(seen).sort((a, b) => main.test(a.className) - main.test(b.className)) : [];
+  const now = keys.map(b => ({id: b.dataset.act || (b.getAttribute('href') || '').replace(/^#/, '').replace(/-.*/, '') || called(b).toLowerCase(), label: called(b), on: !b.disabled, go: main.test(b.className), busy: /-checking\b/.test(b.className)})), s = JSON.stringify(now);
   if (s !== row) { row = s; tell('buttons', {row: now}); }
 }
 const changed = soon(() => { if (shown) buttons(); });
@@ -168,7 +187,7 @@ Dialog.close = function (...a) {
 function cardGone() { cardWatch.disconnect(); card = null; cardSaid = ''; }
 
 // ---------- shouting across the table ----------
-let shouts = '';
+let shouts = '[]';
 const mouth = soon(() => {
   const b = document.querySelector('.mp-mouth'), list = b && !b.hidden ? [...document.querySelectorAll('.mp-shouts .btn')].map(x => x.textContent) : [], s = JSON.stringify(list);
   if (s !== shouts) { shouts = s; tell('shouts', {list}); }
@@ -234,13 +253,14 @@ const cloud = () => site.cloud, GAME = {hoodwink: 'red-herring'}, real = s => GA
 const PREF = {sound: 'corkboard-sound', buzz: 'corkboard-buzz'};
 const who = () => { const s = cloud().state; return {ready: s.ready, user: !!s.user, guest: !!(s.user && s.user.guest), email: (s.user && s.user.email) || '', name: s.name || '', owner: s.owner}; };
 const does = {
+  room,
   // Going back to a page that was there before, and to where it was scrolled
   async show({at, y}) {
     quietly(at);
     if (card) cardGone();
     draw();
     scrollTo(0, y || 0);
-    settle();
+    settle({how: 'again'});
     await painted();
     scrollTo(0, y || 0);
   },
@@ -276,14 +296,13 @@ site.app = {async call(name, x = {}) { try { return {ok: (await does[name](x)) ?
 // ---------- ready ----------
 document.addEventListener('DOMContentLoaded', async () => {
   await restore().catch(() => {});
-  const main = document.querySelectorAll('main');
-  main.forEach(m => new MutationObserver(list => { changed(); if (list.some(x => x.type !== 'attributes' || x.attributeName === 'class')) passing(); if (FILE === 'multiplayer') { turns(); mouth(); } })
+  document.querySelectorAll('main').forEach(m => new MutationObserver(list => { changed(); if (list.some(x => x.type !== 'attributes' || x.attributeName === 'class')) passing(); if (FILE === 'multiplayer') { turns(); mouth(); } })
     .observe(m, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'hidden', 'class']}));
   const four = document.querySelector('.four');   // a game you've finished turns black
   if (four) new MutationObserver(soon(sky)).observe(four, {subtree: true, attributes: true, attributeFilter: ['class', 'hidden']});
   const menu = document.querySelector('.menu');
   if (menu) new MutationObserver(mouth).observe(menu, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
-  await Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 700))]);
+  await Promise.race([Promise.all([roomy, document.fonts ? document.fonts.ready : null]), new Promise(r => setTimeout(r, 700))]);
   settle({how: 'first'});
   if (cloud()) cloud().on(() => tell('who', who()));
   await painted();
