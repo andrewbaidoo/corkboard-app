@@ -12,6 +12,9 @@ final class Cover: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = Game.hoodwink.ink
+        isAccessibilityElement = true
+        accessibilityIdentifier = "opening"
+        accessibilityLabel = "Corkboard"
         cards.forEach(addSubview)
     }
 

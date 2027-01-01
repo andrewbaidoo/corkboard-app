@@ -148,22 +148,46 @@ extension Tabs: WebEar {
     /// Where the first version of the app kept its second copy of what you've played
     private static let copy = "CapacitorStorage.copy"
 
+    // MARK: opening
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard cover != nil else { return }
+        // Started by a link, the app can open on another tab than Today. The Leaderboard and the Account are there at once
+        if !((selectedViewController as? Stack)?.topViewController is Page) { uncover() }
+        if !games.started, games.screen?.viewIfLoaded?.window == nil { prepare(games) }
+    }
+
     private func began(_ web: Web) async {
-        guard web === games, let cover else { return }
+        if cover != nil, web.screen?.viewIfLoaded?.window != nil {
+            await web.seen()
+            uncover()
+        }
+        guard web === games || web === table else { return }
+        try? await Task.sleep(for: .seconds(1))
+        for other in [games, table] where !other.started { prepare(other) }
+    }
+
+    /// The opening screen goes once the first page is really there
+    private func uncover() {
+        guard let cover else { return }
         self.cover = nil
-        await web.seen()
+        cover.isUserInteractionEnabled = false
         UIView.animate(withDuration: 0.16) { cover.alpha = 0 } completion: { _ in cover.removeFromSuperview() }
         #if DEBUG
         try? Data().write(to: FileManager.default.temporaryDirectory.appendingPathComponent("ready"))   // for the scripts that take pictures
         #endif
-        // The multiplayer page gets ready behind this one, the size it's going to be, so that its tab opens at once
-        try? await Task.sleep(for: .seconds(1))
-        if table.screen == nil {
-            table.view.frame = view.bounds
-            table.room = room
-            view.window?.insertSubview(table.view, at: 0)
+    }
+
+    /// Gets a page ready behind everything else, the size it's going to be, so that its tab opens at once
+    private func prepare(_ web: Web) {
+        web.room = web.room ?? room
+        if web.screen == nil {
+            web.view.frame = view.bounds
+            web.view.accessibilityElementsHidden = true
+            view.window?.insertSubview(web.view, at: 0)
         }
-        table.load()
+        web.load()
     }
 
     /// The page wants to become another one. Say how: "push" for a screen over this one, "back" for one that's there already, or "stay". And

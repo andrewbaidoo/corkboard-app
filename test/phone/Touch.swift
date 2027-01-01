@@ -37,6 +37,7 @@ final class Touch: XCTestCase {
         app.launchArguments = (page.map { ["-page", $0] } ?? []) + (early.isEmpty ? [] : ["-early", early])
         app.launch()
         XCTAssert(there.waitForExistence(timeout: 120), "\(page ?? "the first page") didn’t open")
+        XCTAssert(app.descendants(matching: .any)["opening"].waitForNonExistence(timeout: 60), "the opening screen stays")
     }
 
     func wait(_ seconds: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
@@ -117,6 +118,7 @@ final class Touch: XCTestCase {
         XCTAssert(choice.waitForExistence(timeout: 30), "no menu")
         picture("menu under the icon")
         choice.tap()
+        XCTAssert(app.descendants(matching: .any)["opening"].waitForNonExistence(timeout: 120), "the opening screen stays")
         XCTAssert(words("Couldn’t reach Corkboard").waitForExistence(timeout: 120), "today’s knot didn’t open, or it doesn’t say what’s wrong")
         picture("today's knot without a connection")
         back.tap()

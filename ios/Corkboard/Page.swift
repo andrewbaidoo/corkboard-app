@@ -48,6 +48,7 @@ final class Page: UIViewController {
         guard web.view.superview !== view else { return }
         web.view.frame = view.bounds
         web.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        web.view.accessibilityElementsHidden = false
         view.insertSubview(web.view, at: 0)
         setContentScrollView(web.view.scrollView)
         scrolled(to: web.view.scrollView.contentOffset.y)
