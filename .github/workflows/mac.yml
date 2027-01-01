@@ -1,0 +1,23 @@
+# Which of GitHub's Macs are there right now, and what they have. Only for finding that out
+name: Mac
+
+on:
+  push:
+    branches: [glass]
+    paths: [.github/workflows/mac.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: ${{ matrix.on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [macos-15, macos-26, macos-latest, xcode-27, macos-15-intel]
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - run: sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; ls -d /Applications/Xcode*.app; xcodebuild -version; xcrun simctl list runtimes
