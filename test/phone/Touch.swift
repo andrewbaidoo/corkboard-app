@@ -25,8 +25,8 @@ final class Touch: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("touch \(name).png"))
     }
 
-    func start(_ page: String? = nil, script: String? = nil, more: [String] = [], until label: String) {
-        app.launchArguments = (page.map { ["-page", $0] } ?? []) + (script.map { ["-js", $0] } ?? []) + more
+    func start(_ page: String? = nil, script: String? = nil, until label: String) {
+        app.launchArguments = (page.map { ["-page", $0] } ?? []) + (script.map { ["-js", $0] } ?? [])
         app.launch()
         XCTAssert(the(label).waitForExistence(timeout: 120), "\(page ?? "the first page") didn’t open")
     }
@@ -107,19 +107,19 @@ final class Touch: XCTestCase {
 
     func testMenuUnderTheIcon() {
         app.terminate()
-        for game in ["Knot"] {
-            XCUIDevice.shared.press(.home)
-            let icon = home.icons["Corkboard"].firstMatch
-            for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft() }
-            icon.press(forDuration: 1.5)
-            let choice = home.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Today’s \(game)")).firstMatch
-            XCTAssert(choice.waitForExistence(timeout: 30), "no menu")
-            picture("menu under the icon")
-            choice.tap()
-            XCTAssert(the("\(game) of the day").waitForExistence(timeout: 120), "today’s \(game) didn’t open")
-            XCTAssert(words("Couldn’t reach Corkboard").waitForExistence(timeout: 60), "it doesn’t say what’s wrong")
-        }
-        picture("today's puzzle without a connection")
+        XCUIDevice.shared.press(.home)
+        let icon = home.icons["Corkboard"].firstMatch
+        for _ in 0..<4 where !(icon.exists && icon.isHittable) { home.swipeLeft() }
+        icon.press(forDuration: 1.5)
+        let choice = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Today’s Knot'")).firstMatch
+        XCTAssert(choice.waitForExistence(timeout: 30), "no menu")
+        picture("menu under the icon")
+        choice.tap()
+        XCTAssert(the("Knot of the day").waitForExistence(timeout: 120), "today’s knot didn’t open")
+        XCTAssert(words("Couldn’t reach Corkboard").waitForExistence(timeout: 60), "it doesn’t say what’s wrong")
+        picture("today's knot without a connection")
+        the("Back").tap()
+        XCTAssert(words("New puzzles in").waitForExistence(timeout: 30), "going back didn’t show today’s puzzles")
     }
 
     func testLeavingAndComingBack() {
@@ -147,7 +147,7 @@ final class Touch: XCTestCase {
     }
 
     func testSettingATrap() {
-        start("multiplayer/trap-solo", more: given["PICTURES"].map { ["-views", $0 + "/views.txt"] } ?? [], until: "Pick for me")
+        start("multiplayer/trap-solo", until: "Pick for me")
         let word = web.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "[A-Z’ -]{2,}.*"))
         for n in [0, 5] { word.element(boundBy: n).tap() }      // two different ones, even if each is in the list twice
         XCTAssert(the("2 of 4").waitForExistence(timeout: 20), "two words weren’t picked")
@@ -159,6 +159,7 @@ final class Touch: XCTestCase {
         picture("choosing the bait")
         the("Set the trap").tap()
         XCTAssert(the("Set the trap").waitForNonExistence(timeout: 30))
-        for n in 1...8 { picture("the trap is set \(n)"); usleep(700_000) }
+        XCTAssert(the("Your trap").waitForExistence(timeout: 30))
+        picture("the trap is set")
     }
 }
