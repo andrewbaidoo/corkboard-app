@@ -1,0 +1,194 @@
++ adb shell service check package
++ grep -q found
++ adb shell service check package
++ grep -q 'not found'
++ for n in 1 2 3 4
++ adb install -r corkboard-test.apk
+Performing Streamed Install
+Success
++ break
++ grep -m1 versionName
++ adb shell dumpsys package com.google.android.webview
+    versionName=133.0.6943.137
++ adb shell settings put system screen_off_timeout 600000
++ adb shell uptime
+ 03:48:43 up 1 min,  0 users,  load average: 14.20, 3.31, 1.10
++ adb logcat -c
++ adb shell am start -n games.corkboard.app/.MainActivity
+Starting: Intent { cmp=games.corkboard.app/.MainActivity }
++ shot 0-opening 1
++ sleep 1
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/0-opening.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ shot 1-today 8
++ sleep 8
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/1-today.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ visit corkboard://open#knot-1
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://open#knot-1'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://open/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 98
+Complete
++ shot 2-knot
++ sleep 3
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/2-knot.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ visit corkboard://open#hoodwink-1
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://open#hoodwink-1'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://open/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 68
+Complete
++ shot 3-hoodwink
++ sleep 3
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/3-hoodwink.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ visit corkboard://multiplayer
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://multiplayer'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://multiplayer/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 137
+Complete
++ shot 4-multiplayer 7
++ sleep 7
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/4-multiplayer.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ visit corkboard://multiplayer#hanging-by-a-thread-solo
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://multiplayer#hanging-by-a-thread-solo'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://multiplayer/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 119
+Complete
++ shot 5-hanging 7
++ sleep 7
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/5-hanging.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ adb shell input keyevent KEYCODE_BACK
++ sleep 1
++ adb shell input keyevent KEYCODE_BACK
++ shot 6-after-going-back 7
++ sleep 7
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/6-after-going-back.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ visit corkboard://open#account
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://open#account'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://open/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 49
+Complete
++ shot 7-account 5
++ sleep 5
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/7-account.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ adb shell cmd uimode night yes
+Night mode: yes
++ visit corkboard://open#
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://open#'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://open/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 50
+Complete
++ shot 8-today-dark 6
++ sleep 6
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/8-today-dark.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ adb shell cmd uimode night no
+Night mode: no
++ adb shell settings put secure show_ime_with_hard_keyboard 1
++ visit corkboard://open#account
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://open#account'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://open/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 210
+Complete
++ sleep 5
++ adb shell input tap 540 860
++ shot 9-account-keyboard 5
++ sleep 5
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/9-account-keyboard.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ adb shell input keyevent KEYCODE_BACK
++ visit corkboard://multiplayer#hanging-by-a-thread-solo
++ adb shell am start -W -a android.intent.action.VIEW -d ''\''corkboard://multiplayer#hanging-by-a-thread-solo'\''' games.corkboard.app
+Starting: Intent { act=android.intent.action.VIEW dat=corkboard://multiplayer/... pkg=games.corkboard.app }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: games.corkboard.app/.MainActivity
+TotalTime: 0
+WaitTime: 34
+Complete
++ sleep 5
++ adb shell input tap 790 773
++ shot 9-hanging-keyboard 4
++ sleep 4
++ adb exec-out screencap -p
+++ head -c 4 'pictures/with an older web view/9-hanging-keyboard.png'
+++ tail -c 3
++ '[' PNG = PNG ']'
++ for n in 1 2 3 4
++ adb wait-for-device
++ adb logcat -d -t 4000
+++ wc -l
++ '[' 4736 -gt 100 ']'
++ break
++ grep -iE 'Capacitor|chromium|AndroidRuntime|FATAL' 'pictures/with an older web view/all.txt'
++ tail -200
++ rm -f 'pictures/with an older web view/all.txt'
++ '[' -s 'pictures/with an older web view/log.txt' ']'
++ grep -q 'FATAL EXCEPTION' 'pictures/with an older web view/log.txt'
++ for n in 1 2 3
++ adb wait-for-device
++ adb shell pidof games.corkboard.app
++ echo 'Still running at the end'
+Still running at the end
++ exit 0

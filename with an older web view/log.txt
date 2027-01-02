@@ -1,0 +1,50 @@
+01-02 03:49:52.019  3716  4205 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@177b687
+01-02 03:49:53.642  2223  2368 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:49:55.883  3716  4205 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@121904
+01-02 03:49:58.332  2223  2223 V Capacitor/AppPlugin: Notifying listeners for event pause
+01-02 03:49:58.332  2223  2223 D Capacitor/AppPlugin: No listeners found for event pause
+01-02 03:49:58.332  2223  2223 D Capacitor: App paused
+01-02 03:49:58.332  2223  2223 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+01-02 03:49:58.349  2223  2223 D Capacitor/AppPlugin: Firing change: true
+01-02 03:49:58.349  2223  2223 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+01-02 03:49:58.349  2223  2223 D Capacitor/AppPlugin: No listeners found for event appStateChange
+01-02 03:49:58.349  2223  2223 V Capacitor/AppPlugin: Notifying listeners for event resume
+01-02 03:49:58.349  2223  2223 D Capacitor/AppPlugin: No listeners found for event resume
+01-02 03:49:58.349  2223  2223 D Capacitor: App resumed
+01-02 03:49:58.402  2223  2368 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:49:58.464  2223  2223 I Capacitor/Console: File:  - Line 323 - Msg: {"url":"corkboard://multiplayer#hanging-by-a-thread-solo"}
+01-02 03:49:58.724  2223  2368 D Capacitor: Handling local request: https://localhost/multiplayer.html#hanging-by-a-thread-solo
+01-02 03:49:59.022  2223  2223 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:49:59.022  2223  2223 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 119420183, pluginId: Preferences, methodName: set
+01-02 03:49:59.023  2223  2223 V Capacitor: callback: 119420183, pluginId: Preferences, methodName: set, methodData: {"key":"copy","value":"{\"red-herring-v1\":\"{\\\"current\\\":0,\\\"games\\\":{\\\"1\\\":{\\\"order\\\":[\\\"FOG\\\",\\\"HAIL\\\",\\\"KUMQUAT\\\",\\\"ORANGE\\\",\\\"SNOW\\\",\\\"TANGERINE\\\",\\\"KIDNEY\\\",\\\"SLEET\\\",\\\"LIME\\\",\\\"GRAPEFRUIT\\\",\\\"BAKED\\\",\\\"JELLY\\\",\\\"CORNER\\\",\\\"BROAD\\\",\\\"RUNNER\\\",\\\"RAIN\\\"],\\\"solved\\\":[],\\\"mistakes\\\":0,\\\"guesses\\\":[],\\\"wrong\\\":[],\\\"status\\\":\\\"play\\\"}}}\",\"corkboard-app\":\"1\",\"mp-me\":\"\\\"wxpmw4v2rdha\\\"\",\"knot-v1\":\"{\\\"current\\\":0,\\\"games\\\":{\\\"1\\\":{\\\"order\\\":[\\\"HERON\\\",\\\"BOGEY\\\",\\\"MAUVE\\\",\\\"EAGLE\\\",\\\"IRON\\\",\\\"PUTT\\\",\\\"WREN\\\",\\\"CANARY\\\",\\\"ZINC\\\",\\\"COPPER\\\",\\\"CRIMSON\\\",\\\"TIN\\\"],\\\"found\\\":[],\\\"mistakes\\\":0,\\\"guesses\\\":[],\\\"wrong\\\":[],\\\"status\\\":\\\"play\\\"}}}\",\"mp-solo-hanging-by-a-thread\":\"{\\\"head\\\":{\\\"game\\\":\\\"hanging-by-a-thread\\\",\\\"seed\\\":724370062,\\\"at\\\":1798861753429,\\\"phase\\\":\\\"play\\\",\\\"n\\\":0,\\\"t\\\":0,\\\"pts\\\":{\\\"a\\\":0,\\\"b\\\":0},\\\"best\\\":[],\\\"words\\\":[{\\\"w\\\":\\\"front\\\",\\\"by\\\":\\\"\\\"}],\\\"turn\\\":\\\"a\\\",\\\"start\\\":\\\"a\\\",\\\"snap\\\":null,\\\"ask\\\":null,\\\"refused\\\":null,\\\"span\\\":29000,\\\"full\\\":29000,\\\"end\\\":1798861782619,\\\"seenFirst\\\":[\\\"front\\\"]},\\\"seats\\\":{\\\"a\\\":{\\\"who\\\":\\\"wxpmw4v2rdha\\\",\\\"name\\\":\\\"You\\\",\\\"at\\\":1798861753429},\\\"b\\\":{\\\"who\\\":\\\"bot0\\\",\\\"name\\\":\\\"Corkboard\\\",\\\"bot\\\":true,\\\"at\\\":1798861753429}},\\\"claims\\\":{}}\"}"}
+01-02 03:49:59.069  2223  2368 D Capacitor: Handling local request: https://localhost/fonts/special-gothic-condensed-latin.woff2
+01-02 03:49:59.070  2223  2368 D Capacitor: Handling local request: https://localhost/fonts/special-gothic-latin.woff2
+01-02 03:49:59.072  2223  2368 D Capacitor: Handling local request: https://localhost/fonts/fonts.css?v=2
+01-02 03:49:59.074  2223  2370 D Capacitor: Handling local request: https://localhost/site/base.css?v=2
+01-02 03:49:59.075  2223  2368 D Capacitor: Handling local request: https://localhost/games/games.css?v=2
+01-02 03:49:59.076  2223  2368 D Capacitor: Handling local request: https://localhost/mp/mp.css?v=7
+01-02 03:49:59.076  2223  2368 D Capacitor: Handling local request: https://localhost/app/app.css
+01-02 03:49:59.080  2223  2368 D Capacitor: Handling local request: https://localhost/app/app.js
+01-02 03:49:59.080  2223  2369 D Capacitor: Handling local request: https://localhost/app/multiplayer.js
+01-02 03:49:59.138  2223  2223 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:49:59.139  2223  2223 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:49:59.139  2223  2223 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 57032056, pluginId: App, methodName: addListener
+01-02 03:49:59.140  2223  2223 V Capacitor: callback: 57032056, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+01-02 03:49:59.140  2223  2223 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 57032057, pluginId: App, methodName: addListener
+01-02 03:49:59.140  2223  2223 V Capacitor: callback: 57032057, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+01-02 03:49:59.350  2223  2368 D Capacitor: Handling local request: https://localhost/mp/links.js
+01-02 03:49:59.353  2223  2223 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:49:59.357  2223  2223 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 57032058, pluginId: SystemBars, methodName: setStyle
+01-02 03:49:59.357  2223  2223 V Capacitor: callback: 57032058, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+01-02 03:49:59.366  2223  2223 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 03:49:59.470  2223  2223 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:49:59.548  2223  2223 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 57032059, pluginId: SplashScreen, methodName: hide
+01-02 03:49:59.548  2223  2223 V Capacitor: callback: 57032059, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":160}
+01-02 03:49:59.702  2223  2223 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 03:49:59.717  2223  2368 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:50:05.257  2223  2368 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:50:07.239  4336  4388 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~e0vJ_33bZrd_xFgvanYf5Q==/com.google.android.webview-3TvSV7N1alFqBcYkHWO2aQ==/WebViewGoogle.apk): ok
+01-02 03:50:07.285  4336  4393 I chromium: [0102/035007.249719:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 03:50:07.288  4336  4393 I chromium: [0102/035007.288510:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 03:50:07.641   617   652 I ActivityManager: Start proc 4398:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 03:50:07.936  4398  4398 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

@@ -1,0 +1,57 @@
+01-02 03:52:04.120  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:04.168  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event pause
+01-02 03:52:04.168  3333  3333 D Capacitor/AppPlugin: No listeners found for event pause
+01-02 03:52:04.168  3333  3333 D Capacitor: App paused
+01-02 03:52:04.168  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+01-02 03:52:04.169  3333  3333 D Capacitor/AppPlugin: Firing change: true
+01-02 03:52:04.169  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+01-02 03:52:04.169  3333  3333 D Capacitor/AppPlugin: No listeners found for event appStateChange
+01-02 03:52:04.169  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event resume
+01-02 03:52:04.169  3333  3333 D Capacitor/AppPlugin: No listeners found for event resume
+01-02 03:52:04.169  3333  3333 D Capacitor: App resumed
+01-02 03:52:04.173  3333  3333 I Capacitor/Console: File:  - Line 323 - Msg: {"url":"corkboard://open#account"}
+01-02 03:52:04.185  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:11.373  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:13.876  1507  4279 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@17bd7e3
+01-02 03:52:16.645  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event pause
+01-02 03:52:16.645  3333  3333 D Capacitor/AppPlugin: No listeners found for event pause
+01-02 03:52:16.645  3333  3333 D Capacitor: App paused
+01-02 03:52:16.645  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+01-02 03:52:16.647  3333  3333 D Capacitor/AppPlugin: Firing change: true
+01-02 03:52:16.647  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+01-02 03:52:16.647  3333  3333 D Capacitor/AppPlugin: No listeners found for event appStateChange
+01-02 03:52:16.647  3333  3333 V Capacitor/AppPlugin: Notifying listeners for event resume
+01-02 03:52:16.647  3333  3333 D Capacitor/AppPlugin: No listeners found for event resume
+01-02 03:52:16.647  3333  3333 D Capacitor: App resumed
+01-02 03:52:16.650  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:16.656  3333  3333 I Capacitor/Console: File:  - Line 323 - Msg: {"url":"corkboard://multiplayer#hanging-by-a-thread-solo"}
+01-02 03:52:17.052  3333  3457 D Capacitor: Handling local request: https://localhost/multiplayer.html#hanging-by-a-thread-solo
+01-02 03:52:17.120  3333  3333 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:52:17.135  3333  3333 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 90797412, pluginId: Preferences, methodName: set
+01-02 03:52:17.135  3333  3333 V Capacitor: callback: 90797412, pluginId: Preferences, methodName: set, methodData: {"key":"copy","value":"{\"red-herring-v1\":\"{\\\"current\\\":0,\\\"games\\\":{\\\"1\\\":{\\\"order\\\":[\\\"FOG\\\",\\\"HAIL\\\",\\\"KUMQUAT\\\",\\\"ORANGE\\\",\\\"SNOW\\\",\\\"TANGERINE\\\",\\\"KIDNEY\\\",\\\"SLEET\\\",\\\"LIME\\\",\\\"GRAPEFRUIT\\\",\\\"BAKED\\\",\\\"JELLY\\\",\\\"CORNER\\\",\\\"BROAD\\\",\\\"RUNNER\\\",\\\"RAIN\\\"],\\\"solved\\\":[],\\\"mistakes\\\":0,\\\"guesses\\\":[],\\\"wrong\\\":[],\\\"status\\\":\\\"play\\\"}}}\",\"corkboard-app\":\"1\",\"mp-me\":\"\\\"5bf8gex2s36m\\\"\",\"knot-v1\":\"{\\\"current\\\":0,\\\"games\\\":{\\\"1\\\":{\\\"order\\\":[\\\"HERON\\\",\\\"BOGEY\\\",\\\"MAUVE\\\",\\\"EAGLE\\\",\\\"IRON\\\",\\\"PUTT\\\",\\\"WREN\\\",\\\"CANARY\\\",\\\"ZINC\\\",\\\"COPPER\\\",\\\"CRIMSON\\\",\\\"TIN\\\"],\\\"found\\\":[],\\\"mistakes\\\":0,\\\"guesses\\\":[],\\\"wrong\\\":[],\\\"status\\\":\\\"play\\\"}}}\",\"mp-solo-hanging-by-a-thread\":\"{\\\"head\\\":{\\\"game\\\":\\\"hanging-by-a-thread\\\",\\\"seed\\\":98180063,\\\"at\\\":1798861894187,\\\"phase\\\":\\\"play\\\",\\\"n\\\":0,\\\"t\\\":0,\\\"pts\\\":{\\\"a\\\":0,\\\"b\\\":0},\\\"best\\\":[],\\\"words\\\":[{\\\"w\\\":\\\"garden\\\",\\\"by\\\":\\\"\\\"}],\\\"turn\\\":\\\"a\\\",\\\"start\\\":\\\"a\\\",\\\"snap\\\":null,\\\"ask\\\":null,\\\"refused\\\":null,\\\"span\\\":29000,\\\"full\\\":29000,\\\"end\\\":1798861923462,\\\"seenFirst\\\":[\\\"garden\\\"]},\\\"seats\\\":{\\\"a\\\":{\\\"who\\\":\\\"5bf8gex2s36m\\\",\\\"name\\\":\\\"You\\\",\\\"at\\\":1798861894186},\\\"b\\\":{\\\"who\\\":\\\"bot0\\\",\\\"name\\\":\\\"Corkboard\\\",\\\"bot\\\":true,\\\"at\\\":1798861894187}},\\\"claims\\\":{}}\"}"}
+01-02 03:52:17.183  3333  3468 D Capacitor: Handling local request: https://localhost/fonts/special-gothic-condensed-latin.woff2
+01-02 03:52:17.184  3333  3459 D Capacitor: Handling local request: https://localhost/site/base.css?v=2
+01-02 03:52:17.185  3333  3469 D Capacitor: Handling local request: https://localhost/games/games.css?v=2
+01-02 03:52:17.194  3333  3458 D Capacitor: Handling local request: https://localhost/fonts/fonts.css?v=2
+01-02 03:52:17.195  3333  3469 D Capacitor: Handling local request: https://localhost/app/app.js
+01-02 03:52:17.195  3333  3457 D Capacitor: Handling local request: https://localhost/fonts/special-gothic-latin.woff2
+01-02 03:52:17.196  3333  3470 D Capacitor: Handling local request: https://localhost/mp/mp.css?v=7
+01-02 03:52:17.196  3333  3468 D Capacitor: Handling local request: https://localhost/app/app.css
+01-02 03:52:17.197  3333  3469 D Capacitor: Handling local request: https://localhost/app/multiplayer.js
+01-02 03:52:17.228  3333  3333 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:52:17.229  3333  3333 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:52:17.229  3333  3333 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 82686312, pluginId: App, methodName: addListener
+01-02 03:52:17.229  3333  3333 V Capacitor: callback: 82686312, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+01-02 03:52:17.229  3333  3333 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 82686313, pluginId: App, methodName: addListener
+01-02 03:52:17.229  3333  3333 V Capacitor: callback: 82686313, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+01-02 03:52:17.250  3333  3459 D Capacitor: Handling local request: https://localhost/mp/links.js
+01-02 03:52:17.255  3333  3333 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:52:17.255  3333  3333 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 82686314, pluginId: SystemBars, methodName: setStyle
+01-02 03:52:17.256  3333  3333 V Capacitor: callback: 82686314, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+01-02 03:52:17.262  3333  3333 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 03:52:17.336  3333  3333 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 03:52:17.445  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:17.472  3333  3457 D Capacitor: Handling local request: https://localhost/favicon.svg
+01-02 03:52:17.487  3333  3333 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 82686315, pluginId: SplashScreen, methodName: hide
+01-02 03:52:17.487  3333  3333 V Capacitor: callback: 82686315, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":160}
+01-02 03:52:18.414  3333  3333 I Capacitor/Console: File:  - Line 323 - Msg: undefined
