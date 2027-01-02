@@ -1,0 +1,743 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=38 build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CURRENT_PROJECT_VERSION = 38
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Corkboard' in project 'Corkboard' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 062092273656e0aa4700dfca12d9c411
+Build description path: /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/XCBuildData/062092273656e0aa4700dfca12d9c411.xcbuilddata
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products
+
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard-f4d5338d1f983f2d5e2c614ae32ada08-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard-f4d5338d1f983f2d5e2c614ae32ada08-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_const_extract_protocols.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftConstValuesFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.LinkFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-OutputFileMap.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_const_extract_protocols.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftConstValuesFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.LinkFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-OutputFileMap.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyStaticMetadataFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyMetadataFileList (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-non-framework-target-headers.hmap (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-x86_64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-arm64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-x86_64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-arm64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    write-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /bin/mkdir -p /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -install_name @rpath/Corkboard.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_dependency_info.dat -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -install_name @rpath/Corkboard.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_dependency_info.dat -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/__preview.dylib
+
+MkDir /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/unthinned (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /bin/mkdir -p /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /bin/mkdir -p /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets --compile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator --bundle-identifier games.corkboard.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/www /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/www (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/www /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app
+
+CreateUniversalBinary /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/__preview.dylib normal arm64\ x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/__preview.dylib
+
+CpResource /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/SpecialGothicCondensedOne-Regular.ttf /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Fonts/SpecialGothicCondensedOne-Regular.ttf (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Fonts/SpecialGothicCondensedOne-Regular.ttf /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app
+
+CompileStoryboard /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/LaunchScreen.storyboard (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module Corkboard --output-partial-info-plist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchScreen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --output-format human-readable-text /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/LaunchScreen.storyboard --compilation-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build
+
+CompileStoryboard /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/LaunchPad.storyboard (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module Corkboard --output-partial-info-plist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchPad-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --output-format human-readable-text /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/LaunchPad.storyboard --compilation-directory /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build
+
+CompileAssetCatalogVariant thinned /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets --compile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator
+2027-01-02 02:51:39.346 AssetCatalogSimulatorAgent[2448:11181] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+/* com.apple.actool.compilation-results */
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Corkboard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Corkboard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+LinkStoryboards (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module Corkboard --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --output-format human-readable-text --link /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchPad.storyboardc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchScreen.storyboardc
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdbool-APVDW0WWDXZB2SPDO1BSIRYE8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftShims-1Q3RSQST73H2TKO8LIBCN8A7S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/DeveloperToolsSupport-BO8TOQUP0KXP3KYIORFEVZUUO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ptrauth-1FNG8GYY32GELB74J5I0IQO7V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_float-PEYPH3NJ8XZBRT3AO0H1LPSC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_SwiftConcurrencyShims-XPDLYLVIOXTY2QZ1EI6HL5FR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stddef-6Y5YCLMLAVR8F4K3795KVSEW0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdarg-7SPNL6NFGQDMPM2H04EUT3DHJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_float-AQH1FXR06D3X1GIGFX4IYYC2A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/DeveloperToolsSupport-39X6CF7EXN5ZOHNODNISQ51D9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftShims-AWYBWL62DD4JFI09RVUM8VH1C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdbool-6UJETLZNT420P0CHVZ3NB7FM9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stddef-57U2PKWDYS19LGXQB5UMA8RVM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_AvailabilityInternal-7NSB9ZSNJ288OVNM7Q798LEYV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_AvailabilityInternal-QHIERKCIQSJNRYGOEZ1IYWNB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ptrauth-63HJMFLQPHG3GQ5NAHOOWCZM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdarg-8RMQVLAJMJGN0AH8Y2XC5JJSR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ptrcheck-3HE8GBZZGY3WXPP3AC91X2B6Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_SwiftConcurrencyShims-83GZM5USF97SDPLNTT17GCU3P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ptrcheck-BO5RN0EVI5GWFYV2TAEQCY78Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation1-5KCE8WJUNTEM7UFXHT0LEGOCA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation1-6KG7F9313U30K4B44J5ADO70Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation2-DMD9R28FB1OGG9UB99MFZ1HL7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_limits-1V0F62SV5HGD9HZKN21II1G1K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation2-62P654719Q5J6F652UGR4O77H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_limits-F3WMO89Q4L8N6PYSSOB7SAYF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_tgmath-USXPFK59FA39F0E06W47XLQ0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/sys_types-4DLDGRZHH5FSR8X170FIIZ300.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_tgmath-8USXAKTRDJWSKA7NXLMN7RJIG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdint-CYYYQDFFJPG30GWOLZ04V9SQ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/sys_types-3R7HRUCKVQZBBMNPAPJIIER8I.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdint-4K6G8SFOBKSB68ODAB84FBO2H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation3-AI6M1UE2HYDMQ2YZ3ENTAVXMR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdatomic-AY8ZXJKY0EPXHSMQL1T7SFJLM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_intrinsics-1R5YVJA89M64HOG1U7EDD72GN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_DarwinFoundation3-3YFW28JVWRZ5B2DCX92DWRUE5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_stdatomic-7M2JE9L21S2LVM10B6P9XFI6H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_intrinsics-BX2ZZ0TMG7ATSZB66UO9IO7CT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_inttypes-C8Q56JOKLAG9EVXKWHBQWHK4B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/simd-EK403OC7RC7F4EHUB9TRPR26S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Darwin-ESAYZAOZDWIJ3TP0CVPILS0SV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/simd-6T0AS0Q68BCK5AE0JWU4V1RCA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Spatial-42GZCLFLPGTJ8DXPSX2BUIW2E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ObjectiveC-8V5ETJLOZCL2V08APNJLGRDMB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Spatial-CH3QOEDLIHTNUIRDUYQGB94KA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os_object-2UNDOEQS5MKPJ8DDJ1H2V6LI9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/MachO-3NVZC96PRLOMWW8QNN8UGBIF8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os_workgroup-3RL38XCSK4YO9S4RM54X04UUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/_Builtin_inttypes-13NE16KSHKUKWCQF48F3OMSN7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Dispatch-35CI44E698ATP23TVU3KDGPRF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Darwin-BVCLUOHKK5B3W5W1PJDXK5L1S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreFoundation-3B8CUHXOOFG9CLXH17RTON7ZW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/XPC-4N2DVTAQKS40T1AMWSU8GUBYX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreGraphics-2XYCHM4INKDQEZAU49935G1GJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ObjectiveC-BO621M9W26UIWOUNCD195NNOA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os-3G533GAIB9RHP951HI52A8VLF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CFNetwork-5HUCLX2HA94W5ZK7CTJYJBIAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os_object-BKFZWM2EZ6INYQAGRB7S5M9X1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ImageIO-F4G2XKCBR1Q7MD5H685YTBYGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os_workgroup-9HAHVPN9H6NK0AAFP8ZRH8FT4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreText-AVFIS0BBQEVQAQJ561GUCC3OV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Security-BZUY4C8FTV3PKPGXTDYSTFFZZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/dnssd-5TFFVRPBWYDRMSEUPVTRWN11S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Dispatch-BHGJN5GH8ZYSK50H7IXCEEPTZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Foundation-3YWEVM98H5E2XVWIRBB9V1BM4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/MachO-4WVHVNDNBRV3QYH6UGELKKP4U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreFoundation-44DJJ9LUSJUWQG948ESE11EHG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/dnssd-8Q30WIS10UF9RUIP28ITQAJ0P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Security-97IPN86W53LFKBRDSTBBNODFG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreGraphics-DIZFMZV486MTLVQ1ULH00C5EU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/XPC-9D830UIEU6V2DKOMQUDFU2FPB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/DataDetection-41X7WSYUGU0UJ0PP5VOOCVS1R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Network-C50XCDON06ULYE7JRIMYBMXTM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UserNotifications-EGLJUD49FRJL5QGL9TUOXRNWY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/ImageIO-36XNLNOKPUDTHVIUNRASXXZAR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreText-4U12L03ZC4721UROXHV32R8G5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreData-BDDQ5UFG0X0BQL4MVL3W5LPH7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/OSLog-87S3Q2ZDV8MC6AMZEGLOKQRPL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UIUtilities-BG1V5BKD2DJHXQZSO8DU6AYIL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/IOSurface-DOO123ABFZLZTODQGB90LJNQG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/OpenGLES-ETVVH5CINDQ3T1BC10AXHD30Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreTransferable-DXHXS5EQHNIH43SMIU12ME0AE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Accessibility-E26MVEXKF78U4B4FVMV4UYVEC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/FileProvider-1E9DV4QKVS152SCD2AVZVHWGS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Symbols-92Z53VCYV2ZAYIR7DNGI69DOZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/os-EPB4191PRH1DN5IZWS2ME5VCL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Metal-4NHNWN74C4Y4EMUK9RRWX2S6P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UniformTypeIdentifiers-DI3ER9YQ5LU7CTTT4SANLQQ1P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CFNetwork-AJG8NDZ25DAPTNZEKVYMW1KXR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Foundation-1Q95NGQRZJVWZORTSJE15ASNT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreVideo-ANCDT0C47RZ38P7VDZUBK2JN3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreImage-ELB77H6NF68HI8QJHIIGXKJMW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/QuartzCore-ALIH3M90LTSISOGB0T15QVVKV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UIKit-CEFWB24JSSXQDRFD71H5MGAPK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftUICore-9CDLKQHRL41V7CPFD4D384HB4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Accessibility-3ZDLWZSI3KKJBOQC5HGRYH0TH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Symbols-H5ZRVXAPH5GDBMKI1039H6CI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Network-ADPS0E1NLFGKTXRD0I13W1YML.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/OSLog-DJAN1MANWA321QQLADD34PIDL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/DataDetection-6KLLR8UU9GVYJPQ8XPQHC5PVG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/OpenGLES-BTOWHE6679IVUYISYVT68A24Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/FileProvider-9UG2HNROVIV45E2B00TL5U5ZK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/IOSurface-D1JP32HOW2ENRO8C9YCR4LSNM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreTransferable-146G25E74A2NEDKUBZW5E2D8X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UniformTypeIdentifiers-37F796YNKLZU9A0BOGCXI6LE0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UIUtilities-1EUXQW4YIG5ONK1GI3OBVKQRM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreData-7RYZM3Z97V2ECK9TUXBJ3IEX6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Metal-1HBOPDQU7F5G6URW1SLC6D3SO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UserNotifications-9WX7W1RO173RKSQ78S0NOM2OB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/WebKit-F2EBNM0FKYIHPS1JAOU8I7V95.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftUI-72VJ5HWKUYQ2BJPNSUYP381N7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreVideo-936C0G3P2SJOYZ8G3CX5B42MG.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Corkboard (in target 'Corkboard' from project 'Corkboard')
+
+EmitSwiftModule normal x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Cover.swift,\ Deck.swift,\ Leaderboard.swift,\ Page.swift,\ Shade.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Cover.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Deck.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Leaderboard.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Page.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Shade.swift (in target 'Corkboard' from project 'Corkboard')
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Cover.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Deck.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Leaderboard.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Page.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Shade.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/QuartzCore-EA11YZEPIPVG7FDTN2ONB06HH.pcm
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Corkboard (in target 'Corkboard' from project 'Corkboard')
+
+SwiftDriver\ Compilation\ Requirements Corkboard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftUICore-9RN6KB76V10KWBY9TU44G9803.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/CoreImage-90SJRGW0RF60FMLC5ZH3VLF6.pcm
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftdoc (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftdoc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.abi.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.abi.json /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftsourceinfo (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftsourceinfo /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ Stack.swift,\ Tabs.swift,\ Web.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Stack.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Tabs.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Web.swift /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Stack.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Tabs.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Web.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+LinkAssetCatalog /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/AppIcon.icon /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Assets.xcassets (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app --plist-output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Assets.car (in target 'Corkboard' from project 'Corkboard')
+note: Emplaced /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/AppIcon60x60@2x.png (in target 'Corkboard' from project 'Corkboard')
+note: Emplaced /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/AppIcon76x76@2x~ipad.png (in target 'Corkboard' from project 'Corkboard')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/UIKit-8V3PCNB44L9H39N0G4R22RN89.pcm
+
+ProcessInfoPlistFile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Info.plist /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Info.plist (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-infoPlistUtility /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchPad-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/LaunchScreen-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/assetcatalog_generated_info.plist -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/WebKit-DJAVGD0X6HU969CV6M9HTU3LT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/SwiftUI-57ZNRCKA0GAC5E2JEICHEW2YY.pcm
+
+SwiftCompile normal x86_64 Compiling\ Account.swift,\ App.swift,\ Brand.swift,\ Buzz.swift,\ Card.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Account.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/App.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Brand.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Buzz.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Card.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Account.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/App.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Brand.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Buzz.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Card.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Corkboard (in target 'Corkboard' from project 'Corkboard')
+EmitSwiftModule normal arm64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Account.swift, App.swift, Brand.swift, Buzz.swift, Card.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftCompile normal arm64 Compiling\ Account.swift,\ App.swift,\ Brand.swift,\ Buzz.swift,\ Card.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Account.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/App.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Brand.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Buzz.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Card.swift (in target 'Corkboard' from project 'Corkboard')
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Account.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/App.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Brand.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Buzz.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Card.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Cover.swift, Deck.swift, Leaderboard.swift, Page.swift, Shade.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftCompile normal arm64 Compiling\ Cover.swift,\ Deck.swift,\ Leaderboard.swift,\ Page.swift,\ Shade.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Cover.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Deck.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Leaderboard.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Page.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Shade.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Cover.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Deck.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Leaderboard.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Page.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Shade.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Stack.swift, Tabs.swift, Web.swift, GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Corkboard (in target 'Corkboard' from project 'Corkboard')
+
+SwiftDriver\ Compilation Corkboard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements Corkboard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ Stack.swift,\ Tabs.swift,\ Web.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Stack.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Tabs.swift /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Web.swift /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Stack.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Tabs.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/ios/Corkboard/Web.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/Corkboard-Swift.h /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-Swift.h /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-Swift.h (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-Swift.h -arch x86_64 /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-Swift.h -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/Corkboard-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling Cover.swift, Deck.swift, Leaderboard.swift, Page.swift, Shade.swift (in target 'Corkboard' from project 'Corkboard')
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftdoc (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftdoc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.abi.json (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.abi.json /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftsourceinfo (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftsourceinfo /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard.debug.dylib normal x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.LinkFileList -install_name @rpath/Corkboard.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.swiftmodule @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling Account.swift, App.swift, Brand.swift, Buzz.swift, Card.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Stack.swift, Tabs.swift, Web.swift, GeneratedAssetSymbols.swift (in target 'Corkboard' from project 'Corkboard')
+
+SwiftDriver\ Compilation Corkboard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Corkboard -Onone -enforce-exclusivity\=checked @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-generated-files.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-own-target-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-project-headers.hmap -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-Swift.h -working-directory /Users/runner/work/corkboard-app/corkboard-app/ios -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-x86_64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    construct-stub-executor-link-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Corkboard' from project 'Corkboard')
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard.debug.dylib normal arm64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.LinkFileList -install_name @rpath/Corkboard.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.swiftmodule @/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard.debug.dylib
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard normal x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard.debug.dylib -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard
+
+CreateUniversalBinary /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard.debug.dylib normal arm64\ x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard.debug.dylib /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard.debug.dylib -output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-arm64.txt (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    construct-stub-executor-link-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Corkboard' from project 'Corkboard')
+
+Ld /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard normal arm64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -F/Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard.debug.dylib -o /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard
+
+CreateUniversalBinary /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard normal arm64\ x86_64 (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Binary/Corkboard /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Binary/Corkboard -output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard
+
+ExtractAppIntentsMetadata (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.gXuwyx/Metal.xctoolchain --module-name Corkboard --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 18.0 --bundle-identifier games.corkboard.app --output /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app --target-triple arm64-apple-ios18.0-simulator --target-triple x86_64-apple-ios18.0-simulator --binary-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard --dependency-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard_dependency_info.dat --dependency-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard_dependency_info.dat --stringsdata-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftFileList --source-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftFileList --metadata-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/arm64/Corkboard.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Objects-normal/x86_64/Corkboard.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 02:52:06.828 appintentsmetadataprocessor[3276:12850] Starting appintentsmetadataprocessor export
+2027-01-02 02:52:06.841 appintentsmetadataprocessor[3276:12850] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Corkboard.debug.dylib --scan-folder /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Frameworks --scan-folder /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/PlugIns --scan-folder /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/SystemExtensions --scan-folder /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.gXuwyx/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Info.plist --temp-dir-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/ssu --bundle-id games.corkboard.app --product-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app --extracted-metadata-path /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app/Metadata.appintents --metadata-file-list /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Intermediates.noindex/Corkboard.build/Debug-iphonesimulator/Corkboard.build/Corkboard.DependencyMetadataFileList --archive-ssu-assets
+2027-01-02 02:52:06.908 appintentsnltrainingprocessor[3292:12887] Parsing options for appintentsnltrainingprocessor
+2027-01-02 02:52:06.912 appintentsnltrainingprocessor[3292:12887] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app
+
+Validate /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    builtin-validationUtility /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app (in target 'Corkboard' from project 'Corkboard')
+    cd /Users/runner/work/corkboard-app/corkboard-app/ios
+    /usr/bin/touch -c /Users/runner/work/corkboard-app/corkboard-app/build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app
+
+** BUILD SUCCEEDED **
+
