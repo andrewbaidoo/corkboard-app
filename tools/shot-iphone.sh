@@ -2,10 +2,18 @@
 SERVER_JS=$(cat test/phone/server.js)
 # launch <arguments>: starts the app, and waits until its first page is there (Tabs.swift leaves a note)
 launch() {
-  local note; note="$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"
-  xcrun simctl terminate "$PHONE" $ID 2> /dev/null || true; rm -f "$note"
+  local note begun=$SECONDS gone up; note="$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"
+  xcrun simctl terminate "$PHONE" $ID 2> /dev/null || true; rm -f "$note"; gone=$((SECONDS - begun))
   xcrun simctl launch "$PHONE" $ID "$@" > /dev/null
-  for i in $(seq 1 ${WAIT:-300}); do [ -e "$note" ] && return; sleep 0.5; done; echo "the first page never came"; why
+  up=$((SECONDS - begun))
+  for i in $(seq 1 ${WAIT:-300}); do
+    if [ -e "$note" ]; then
+      [ $((SECONDS - begun)) -lt 25 ] || { echo "a slow start: gone after $gone s, started after $up s, there after $((SECONDS - begun)) s"; why; }
+      return
+    fi
+    sleep 0.5
+  done
+  echo "the first page never came"; why
 }
 # What the phone and the Mac have to say about that
 why() {

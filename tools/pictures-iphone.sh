@@ -19,7 +19,7 @@ looks() {
 xcrun simctl ui "$PHONE" appearance light; sleep 2
 looks 1-
 PRE="window.DONE = 1;" shot 1-done ""
-FOUND="const play = async (...all) => { for (const g of all) { tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2300); } };"
+FOUND="const play = async (...all) => { for (const g of all) { document.querySelectorAll('.rh-card[aria-pressed=true]').forEach(b => b.click()); tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2300); } };"
 shot 2-away hoodwink-daily "document.querySelector('.rh-toast').classList.remove = () => {}; $FOUND play('ROBIN WREN FINCH PAN')" 5
 shot 2-group hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE')" 9
 shot 2-rules knot-daily "tap('help')" 5

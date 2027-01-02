@@ -1,7 +1,6 @@
 #!/bin/bash
 # Checks that what you've played in the app's first version (commit e4e0407) is still there once this one is put over it. tools/move-iphone.sh <Corkboard.app> <folder>
 set -euo pipefail
-export WAIT=120
 APP=$1; mkdir -p "$2"; OUT=$(cd "$2" && pwd)
 ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
 git fetch -q --depth 1 origin e4e0407643458b96f47e17446bb3d0b35ed6c7fd

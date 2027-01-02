@@ -22,6 +22,7 @@
 		D2817CE3BE7A805E3C55E50B /* Web.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464090E2BF767565D3C376C4 /* Web.swift */; };
 		11BF29B976D852963F7BFF11 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4C6A05E743631CBF9AD94E63 /* AppIcon.icon */; };
 		BCE3023E26FD11CD9D131C6B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1A23992F7E867E00906397E /* Assets.xcassets */; };
+		4C0C49AD4779072C1962E834 /* LaunchPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2DD47BEAC96B25A4DD4C9C66 /* LaunchPad.storyboard */; };
 		B33A925DEE1687FEE47C5DEC /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */; };
 		63BF6D8B6E0F45F3709710D2 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 2C84B75B4B7F013F2B20DFAF /* www */; };
 		0DB162A4EFB723269FC99AFA /* SpecialGothicCondensedOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8AA13258561528DB8FF62390 /* SpecialGothicCondensedOne-Regular.ttf */; };
@@ -39,6 +40,7 @@
 		7672DC407722AE56108220A4 /* Cover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cover.swift; sourceTree = "<group>"; };
 		0E20B0C33DC50742664EC7F0 /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		5E32FCD812580D692B6BC6E2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2DD47BEAC96B25A4DD4C9C66 /* LaunchPad.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchPad.storyboard; sourceTree = "<group>"; };
 		D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		59148FEBF9ABED68130A59E1 /* Leaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leaderboard.swift; sourceTree = "<group>"; };
 		9A6AC940B40BC528034AD9DE /* Page.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Page.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 				7672DC407722AE56108220A4 /* Cover.swift */,
 				0E20B0C33DC50742664EC7F0 /* Deck.swift */,
 				5E32FCD812580D692B6BC6E2 /* Info.plist */,
+				2DD47BEAC96B25A4DD4C9C66 /* LaunchPad.storyboard */,
 				D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */,
 				59148FEBF9ABED68130A59E1 /* Leaderboard.swift */,
 				9A6AC940B40BC528034AD9DE /* Page.swift */,
@@ -163,6 +166,7 @@
 			files = (
 				11BF29B976D852963F7BFF11 /* AppIcon.icon in Resources */,
 				BCE3023E26FD11CD9D131C6B /* Assets.xcassets in Resources */,
+				4C0C49AD4779072C1962E834 /* LaunchPad.storyboard in Resources */,
 				B33A925DEE1687FEE47C5DEC /* LaunchScreen.storyboard in Resources */,
 				63BF6D8B6E0F45F3709710D2 /* www in Resources */,
 				0DB162A4EFB723269FC99AFA /* SpecialGothicCondensedOne-Regular.ttf in Resources */,

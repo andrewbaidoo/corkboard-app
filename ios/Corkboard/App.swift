@@ -3,9 +3,7 @@ import UIKit
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     static func main() {
-        #if !ONLY_B
         forgetFirstVersion()
-        #endif
         _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(AppDelegate.self))
     }
 
@@ -19,9 +17,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        #if !ONLY_C
         NotificationCenter.default.addObserver(self, selector: #selector(connected), name: UIScene.willConnectNotification, object: nil)
-        #endif
         return true
     }
 

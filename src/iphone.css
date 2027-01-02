@@ -58,17 +58,16 @@
 .app .set [data-prog]{font-size:15px}
 .app .squares{gap:3.5px}
 .app .squares i{border-radius:3px}
+/* On an iPad: the first one from edge to edge, with the tabs over it, and the others in a row under that */
 @media (min-width:700px){
-  .app .four{display:grid;grid-template-columns:1fr 1fr}
-  .app .block{--in:calc((100svh - var(--clock) - var(--low))/2);height:calc(var(--in) + var(--round))}
-  .app .block:nth-child(-n+2){height:calc(var(--clock) + var(--in) + var(--round));margin-top:0;--pad:calc(var(--clock) + 14px);border-radius:0}
-  .app .block:nth-child(n+3){--foot:calc(var(--low) + 26px);height:calc(var(--in) + var(--low));border-radius:0}
-  .app .block:nth-child(1) .b-st{margin-right:0}
-  .app .block:nth-child(2) .b-st{margin-right:64px}
-  .app .block:nth-child(3){border-top-right-radius:var(--round)}
-  .app .block:nth-child(4){border-top-left-radius:var(--round)}
-  .app .block .nm{font-size:min(28.4cqw,20svh)}
-  .app .block .nm.two{font-size:min(23cqw,15svh)}
+  .app .four{--high:calc((100svh - var(--top) - var(--low))*.44);display:grid;grid-template-columns:repeat(3,1fr)}
+  .app .block:first-child{grid-column:1/-1;--pad:calc(var(--top) + 4px);height:calc(var(--top) + var(--high) + var(--round))}
+  .app .block:first-child .b-st{margin-right:0}
+  .app .block:nth-child(n+2){--foot:calc(var(--low) + 24px);height:calc(100svh - var(--top) - var(--high));border-radius:var(--round) var(--round) 0 0}
+  .app .block:nth-child(2){border-bottom-left-radius:var(--round)}
+  .app .block:last-child{border-bottom-right-radius:var(--round)}
+  .app .block .nm,.app .block .nm.two{font-size:min(23.5cqw,13svh)}
+  .app .block:first-child .nm{font-size:min(28cqw,24svh)}
 }
 
 /* ---------- Every day ---------- */

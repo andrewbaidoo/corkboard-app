@@ -4,7 +4,7 @@ import UIKit
 /// In the dark the words on the tabs are white, and the glass lets a lot through. So what passes under the tabs gets darker there
 final class Shade: UIView {
     fileprivate static let above: CGFloat = 30   // how far over the tabs it starts
-    fileprivate static let steps: [(at: CGFloat, dark: CGFloat)] = [(0, 0), (0.14, 0.05), (0.28, 0.2), (0.42, 0.42), (0.56, 0.58), (1, 0.64)]
+    fileprivate static let steps: [(at: CGFloat, dark: CGFloat)] = [(0, 0), (0.14, 0.05), (0.28, 0.21), (0.42, 0.46), (0.56, 0.66), (1, 0.74)]
 
     override class var layerClass: AnyClass { CAGradientLayer.self }
 
