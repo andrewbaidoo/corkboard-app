@@ -1,0 +1,40 @@
+    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Booted) 
+1-today 00:49:26
+2-mode 00:49:46
+3-dark-today 00:50:07
+3-dark-hoodwink 00:50:36
+3-dark-ready 00:50:54
+3-dark-leaderboard 00:51:11
+3-dark-account 00:51:27
+3-dark-multiplayer 00:51:49
+3-dark-rules 00:54:08
+3-dark-done 00:54:25
+3-dark-result 00:55:13
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 05BCC3A7-30C8-4E5B-A599-D35D1D0639BB (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon-dark.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 05BCC3A7-30C8-4E5B-A599-D35D1D0639BB (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon.png
+1-today.png
+2-mode.png
+3-dark-account.png
+3-dark-done.png
+3-dark-hoodwink.png
+3-dark-leaderboard.png
+3-dark-multiplayer.png
+3-dark-ready.png
+3-dark-result.png
+3-dark-rules.png
+3-dark-today.png
+4-icon-dark.png
+4-icon.png
+5-icon-ClearDark.png
+5-icon-ClearLight.png
+5-icon-Dark.png
+5-icon-Default.png
+5-icon-TintedDark.png
+5-icon-TintedLight.png
+ictool.txt
+steps.txt
+grep: stdout: Broken pipe
