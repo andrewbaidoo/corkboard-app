@@ -1,0 +1,25 @@
+    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Booted) 
+1-today 03:41:31
+1-done 03:41:54
+2-scrolled 03:42:17
+3-dark-done 03:42:43
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2F48C3E4-3941-4EA9-8CF5-96F154910D5E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon-dark.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 2F48C3E4-3941-4EA9-8CF5-96F154910D5E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/corkboard-app/corkboard-app/results/4-icon.png
+1-done.png
+1-today.png
+2-scrolled.png
+3-dark-done.png
+4-icon-dark.png
+4-icon.png
+5-icon-ClearDark.png
+5-icon-ClearLight.png
+5-icon-Dark.png
+5-icon-Default.png
+5-icon-TintedDark.png
+5-icon-TintedLight.png
+ictool.txt
+steps.txt
