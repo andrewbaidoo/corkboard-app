@@ -1,0 +1,102 @@
+    iPhone 18 Pro (60A4A74A-640F-4600-ABC5-2D85354622DE) (Shutdown) 
+    iPhone 18 Pro Max (F009E434-8C1E-4D9B-B5D1-8995E032D0AB) (Shutdown) 
+    iPhone 17e (FEE5AA99-E41B-40E7-94AA-3E9AAFF2632B) (Shutdown) 
+    iPhone Air (B883A340-82CD-4A04-82B4-3E4F736D7CE5) (Shutdown) 
+    iPhone 17 (67A19394-84B0-410F-B0E3-A58B4380B622) (Shutdown) 
+    iPad Pro 13-inch (M5) (2A4C13B2-DA79-4D93-9813-EFC7026E7A8C) (Shutdown) 
+    iPad Pro 11-inch (M5) (AFB5081C-5C5C-4641-9D87-655A12D168E5) (Shutdown) 
+    iPad mini (A17 Pro) (CDBE4D77-F8A3-4133-BAB8-7768CD7A6AD9) (Shutdown) 
+    iPad Air 13-inch (M4) (3075A677-B56E-43FF-BBD6-C883013293CF) (Shutdown) 
+    iPad Air 11-inch (M4) (E4C979B6-7BA6-4BFA-AFC6-8AD2B0606964) (Shutdown) 
+    iPad (A16) (AF1AB73E-9A53-4501-B2F1-8FAF1E704E40) (Shutdown) 
+    iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9) (Shutdown) 
+    iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46) (Shutdown) 
+    iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Shutdown) 
+    iPhone 17e (E0512A00-C77B-4564-9BF2-EE24E6EBFC23) (Shutdown) 
+    iPhone Air (148FB4DA-67C9-427F-9871-08BCB3F2B4B4) (Shutdown) 
+    iPhone 17 (05C22DCA-6EC8-42A1-8643-809849D2E8EC) (Shutdown) 
+    iPad mini (A20 Pro) (4274A68D-72E4-4858-AC3B-3C501186BA69) (Shutdown) 
+    iPad Pro 13-inch (M5) (85A84C82-EE92-4D03-9047-DA9CD73E095D) (Shutdown) 
+    iPad Air 13-inch (M4) (D4F1CCB4-E658-404D-8AF3-1821603E8401) (Shutdown) 
+    iPad Air 11-inch (M4) (B2B45ECA-B121-42D8-86CA-3F787C0C0D54) (Shutdown) 
+    iPad (A16) (6B8BB7FC-886A-41FC-BC7D-EA9DDDEAA624) (Shutdown) 
+    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Shutdown) 
+    iPad Pro 11-inch (M5) (1EEB425B-5A57-400D-A945-61577C0AC32F) (Shutdown) 
+    iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46) (Booted) 
+a slow start: gone after 18 s, started after 19 s, there after 44 s
+clock 0.0, left 0.0, low 34.0, right 84.0, top 82.0
+a slow start: gone after 2 s, started after 4 s, there after 25 s
+6-1-today 02:42:50
+6-1-hoodwink 02:45:36
+a slow start: gone after 20 s, started after 27 s, there after 34 s
+6-1-puzzles 02:46:48
+6-1-leaderboard 02:47:42
+6-1-account 02:48:10
+6-1-multiplayer 02:48:30
+6-1-trap 02:48:47
+Set up a device IO operation.
+Usage: simctl io <device> <operation> <arguments>
+
+Common arguments:
+	    --display    Specifies which display to record. Accepts:
+	                 - Screen ID (eg: "1") 
+	                 - Screen name (eg: "Internal-1")
+	                 - Screen device name (eg: "primary")
+	                 - Screen UUID (eg: "D5293DAA-4D8C-453E-B049-969FE81936A0")
+	                 - Port UUID (eg: "D5293DAA-4D8C-453E-B049-969FE81936A0"
+	                 - Alias (for compatibility): "internal" or "external"
+	                 If a value matches more than one screen, simctl prefers the powered one.
+	                 Use 'simctl io <device> enumerate' to list available screens and their IDs.
+
+	                 If a single default display cannot be determined, screenshot, recordVideo and
+	                 screenConfig will require --display to be passed in.
+
+Supported operations:
+	enumerate [--poll]
+	    Lists all available IO ports and descriptor states.
+	    --poll       Poll after enumeration.
+
+	poll
+	    Polls all available IO ports for events.
+
+	recordVideo [--codec=<codec>] [--display=<display>] [--mask=<policy>] [--force] <file or url>
+	    Records the display to a QuickTime movie at the specified file or url.
+	    --codec      Specifies the codec type: "h264" or "hevc". Default is "hevc".
+
+	    --mask       For non-rectangular displays, handle the mask by policy:
+	                 ignored: The mask is ignored and the unmasked framebuffer is saved.
+	                 alpha: Not supported, but retained for compatibility; the mask is rendered black.
+	                 black: The mask is rendered black.
+
+	    --force      Force the output file to be written to, even if the file already exists.
+
+	simctl writes 'Recording started' to stderr once the first video frame has been processed. Look for this
+	if you want to wait for the recording to start.
+	Send SIGINT (Control + C) to stop recording. simctl exits once the in-flight frames are processed
+	and the video file is finalized.
+
+	screenshot [--type=<type>] [--display=<display>] [--mask=<policy>] <file or url>
+	    Saves a screenshot as a PNG to the specified file or url(use "-" for stdout).
+	    --type       Can be "png", "tiff", "bmp", "gif", "jpeg". Default is png.
+
+	    --mask       For non-rectangular displays, handle the mask by policy:
+	                 ignored: The mask is ignored and the unmasked framebuffer is saved.
+	                 alpha: The mask is used as premultiplied alpha.
+	                 black: The mask is rendered black.
+
+	screenConfig [--display=<display>] <subcommand> [arguments]
+	    Manage device screen configuration.
+
+	    power <on|off>
+	        Set the power state of a screen.
+
+	    geometry <width>x<height>[@<scale>]
+	        Change the geometry of a screen.
+	        The width and height must be compatible with the screen's current mode.
+	        If @<scale> is specified, a mode with that scale factor will be selected.
+
+Example:
+	Save a screenshot of the booted device to screenshot.png:
+	simctl io booted screenshot screenshot.png
+
+
