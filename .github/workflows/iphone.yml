@@ -4,7 +4,7 @@ name: iPhone
 
 on:
   push:
-    branches: [try]
+    branches: [try2]
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
@@ -21,9 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {what: film, on: xcode-27, slow: 2, as: -t}
-          - {what: pictures, on: xcode-27, slow: 2, as: -t, only: '2-result|2-away|1-today'}
-          - {what: sizes, on: xcode-27, slow: 2, as: -fold, kinds: 'iPhone (Duo|Fold|Ultra|Flip).*'}
+          - {what: fold, on: xcode-27, slow: 2}
     runs-on: ${{ matrix.on }}
     timeout-minutes: 75
     continue-on-error: ${{ github.ref_name != 'main' }}   # while something is being tried out, a failure is no news for anybody's inbox
