@@ -1,0 +1,12 @@
+{
+ "pages": {
+  "Default/KXk_aNxGD18FM3q6OFb1jP3oQ31BoR1H0paF7VOZm0E/KXk_aNxGD18FM3q6OFb1jP3oQ31BoR1H0paF7VOZm0E/LocalStorage/localstorage.sqlite3": {
+   "corkboard-app": "1",
+   "corkboard-sound": "0",
+   "corkboard-theme": "dark",
+   "knot-v1": "{\"current\":0,\"games\":{\"1\":{\"order\":[\"HERON\",\"BOGEY\",\"MAUVE\",\"EAGLE\",\"IRON\",\"PUTT\",\"WREN\",\"CANARY\",\"ZINC\",\"COPPER\",\"CRIMSON\",\"TIN\"],\"found\":[],\"mistakes\":1,\"guesses\":[[\"HERON\",\"BOGEY\",\"MAUVE\",\"EAGLE\"]],\"wrong\":[\"BOGEY|EAGLE|HERON|MAUVE\"],\"status\":\"play\"}}}",
+   "sb-jeyvkqwwvushwuhtwcqo-auth-token": "{\"access_token\":\"made.up.x\",\"refresh_token\":\"y\",\"expires_at\":4102444800,\"token_type\":\"bearer\",\"user\":{\"id\":\"z\",\"email\":\"sam@example.com\",\"is_anonymous\":false}}"
+  }
+ },
+ "app": {}
+}
