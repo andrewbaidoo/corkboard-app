@@ -107,6 +107,7 @@ struct LeaderboardScreen: View {
             .frame(maxWidth: .infinity)
         }
         .background(ground.ignoresSafeArea())
+        .shade()
         .animation(.smooth(duration: 0.35), value: standings.game)
         .refreshable { await standings.load() }
         .task(id: standings.wanted) { await standings.load() }

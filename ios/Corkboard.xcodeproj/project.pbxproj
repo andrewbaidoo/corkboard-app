@@ -16,6 +16,7 @@
 		9703DD0D9AE6DA4FB4CF3BB4 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E20B0C33DC50742664EC7F0 /* Deck.swift */; };
 		27656B88A0B0FFEC5BD9C42B /* Leaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59148FEBF9ABED68130A59E1 /* Leaderboard.swift */; };
 		D996572C4C57ED6F71BD5215 /* Page.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6AC940B40BC528034AD9DE /* Page.swift */; };
+		86ADBA4EAE3E210A6EA84BFB /* Shade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40EBACAB44EB45686685133B /* Shade.swift */; };
 		1AD2CB72A8B95883066F45F8 /* Stack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699BABE28CFF0FC450435444 /* Stack.swift */; };
 		D453B953E0D15A7233ED1893 /* Tabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39A30B71CC9A817669841BA4 /* Tabs.swift */; };
 		D2817CE3BE7A805E3C55E50B /* Web.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464090E2BF767565D3C376C4 /* Web.swift */; };
@@ -41,6 +42,7 @@
 		D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		59148FEBF9ABED68130A59E1 /* Leaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leaderboard.swift; sourceTree = "<group>"; };
 		9A6AC940B40BC528034AD9DE /* Page.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Page.swift; sourceTree = "<group>"; };
+		40EBACAB44EB45686685133B /* Shade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shade.swift; sourceTree = "<group>"; };
 		699BABE28CFF0FC450435444 /* Stack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stack.swift; sourceTree = "<group>"; };
 		39A30B71CC9A817669841BA4 /* Tabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tabs.swift; sourceTree = "<group>"; };
 		464090E2BF767565D3C376C4 /* Web.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Web.swift; sourceTree = "<group>"; };
@@ -83,6 +85,7 @@
 				D69A612B11F3185CD7C13368 /* LaunchScreen.storyboard */,
 				59148FEBF9ABED68130A59E1 /* Leaderboard.swift */,
 				9A6AC940B40BC528034AD9DE /* Page.swift */,
+				40EBACAB44EB45686685133B /* Shade.swift */,
 				699BABE28CFF0FC450435444 /* Stack.swift */,
 				39A30B71CC9A817669841BA4 /* Tabs.swift */,
 				464090E2BF767565D3C376C4 /* Web.swift */,
@@ -182,6 +185,7 @@
 				9703DD0D9AE6DA4FB4CF3BB4 /* Deck.swift in Sources */,
 				27656B88A0B0FFEC5BD9C42B /* Leaderboard.swift in Sources */,
 				D996572C4C57ED6F71BD5215 /* Page.swift in Sources */,
+				86ADBA4EAE3E210A6EA84BFB /* Shade.swift in Sources */,
 				1AD2CB72A8B95883066F45F8 /* Stack.swift in Sources */,
 				D453B953E0D15A7233ED1893 /* Tabs.swift in Sources */,
 				D2817CE3BE7A805E3C55E50B /* Web.swift in Sources */,

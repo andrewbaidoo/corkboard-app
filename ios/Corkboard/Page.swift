@@ -33,10 +33,9 @@ final class Page: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         navigationItem.backButtonDisplayMode = .minimal
-        if place.deep == 2 { buildDeck() }
+        if place.deep == 2 { buildDeck() } else { Shade.put(on: view) }
         dress()
         if web.screen == nil { take() }
-        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (page: Page, _: UITraitCollection) in page.scrolled(to: page.web.view.scrollView.contentOffset.y) }
     }
 
     // MARK: the page comes and goes
@@ -164,10 +163,10 @@ final class Page: UIViewController {
     }
 
     /// At rest nothing blurs under the bars. Once the page moves, what goes under them does. Today keeps its colours clear: its cards see to the
-    /// clock themselves (src/iphone.css). In the dark the white words on the tabs do need the phone's own shade behind them
+    /// clock themselves (src/iphone.css)
     func scrolled(to y: CGFloat) {
         guard #available(iOS 26.0, *) else { return }
-        let scroll = web.view.scrollView, rest = y < 4, today = place.kind == "today", clear = rest && today && traitCollection.userInterfaceStyle != .dark
+        let scroll = web.view.scrollView, rest = y < 4, today = place.kind == "today", clear = rest && today
         if scroll.topEdgeEffect.isHidden != (rest || today) { scroll.topEdgeEffect.isHidden = rest || today }
         if scroll.bottomEdgeEffect.isHidden != clear { scroll.bottomEdgeEffect.isHidden = clear }
     }

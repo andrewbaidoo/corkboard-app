@@ -37,8 +37,6 @@
 .app .block:last-child{--foot:calc(var(--low) + 21px);height:calc(var(--in) + var(--low) + 6px);border-radius:var(--round) var(--round) 54px 54px}
 .app .block.done{--face:light-dark(#000,#0c0c0c);background:var(--face);box-shadow:0 -1px 0 rgb(255 255 255/.22)}
 .app .block:first-child.done{box-shadow:none}
-/* In the dark the words on the tabs are white, so the last card gets darker under them */
-.app .block:last-child:not(.done){background:linear-gradient(var(--face) calc(100% - var(--low) - 30px),light-dark(var(--face),color-mix(in oklab,var(--face) 48%,#000)) calc(100% - var(--low) + 34px))}
 /* Once you've played, how it went is what you want to read */
 .app .block.done .b-say{display:none}
 .app .block.done .b-st{max-width:none;margin:0;text-align:left}

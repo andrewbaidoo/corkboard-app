@@ -148,6 +148,7 @@ struct AccountScreen: View {
         .listSectionSpacing(26)
         .contentMargins(.top, 0, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
+        .shade()
         .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 64 } action: { _, now in withAnimation(.easeOut(duration: 0.2)) { under = now } }
         .toolbar { ToolbarItem(placement: .principal) { Text("Account").font(.headline).opacity(under ? 1 : 0) } }
         .navigationBarTitleDisplayMode(.inline)

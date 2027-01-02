@@ -15,9 +15,10 @@ why() {
   cp ~/Library/Logs/DiagnosticReports/Corkboard*.ips "$OUT/" 2> /dev/null || true
 }
 # shot <name> <page> [a script for the page, once it's there] [how long to wait]. SLOW=3 for a Mac that needs three times as long
-# PRE="window.DONE = 1;" shot … for something the made-up server should know
+# PRE="window.DONE = 1;" shot … for something the made-up server should know. ONLY=dark (a pattern) for some of the pictures
 SLOW=${SLOW:-1}
 shot() {
+  [[ "$1" =~ ${ONLY:-.} ]] || return 0
   local js="${PRE:-} $SERVER_JS" then="${3:-}"
   if [ -n "$then" ]; then js="$js
 (() => { const want = '$2', wait = ms => new Promise(r => setTimeout(r, ms * $SLOW)), tap = (...w) => w.forEach(x => { const b = [...document.querySelectorAll('button, a')].find(y => (y.dataset.w || y.dataset.act || y.textContent.trim()) === x); if (b) b.click(); else console.log('no', x); });
