@@ -1,0 +1,68 @@
+Timestamp               Ty Process[PID:TID]
+2027-01-02 02:14:48.674 Df splashboardd[3468:3e9c] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) <compose failure [shared UUID]>
+2027-01-02 02:14:48.705 Df splashboardd[3468:3e9c] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:14:48.707 Df splashboardd[3468:3e9c] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:14:48.722 Df splashboardd[3468:3e6b] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:14:48.722 Df splashboardd[3468:3e6b] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:14:48.732 Df splashboardd[3468:3e6b] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2027-01-02 02:14:48.804 Df splashboardd[3468:3e9d] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:14:48.838 Df splashboardd[3468:3e9c] [com.apple.SplashBoard:DaemonLifecycle] Warm-up complete after 42.782s
+2027-01-02 02:14:48.842 Df splashboardd[3468:3e9c] [com.apple.SplashBoard:Capture] Running image request from <BSAuditToken: 0x10207c800; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 2320; ASID: 100014; PIDVersion: 4976> for games.corkboard.app
+2027-01-02 02:14:49.068 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.068 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.073 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.095 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.095 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.104 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.106 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.111 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.111 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.111 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.111 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.112 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.112 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.115 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.115 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.115 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.115 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.135 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.135 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.136 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.140 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.144 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.158 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.181 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.186 Df splashboardd[3468:3e6b] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:14:49.187 Df splashboardd[3468:3e6b] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:14:49.191 Df splashboardd[3468:3e6b] [com.apple.UIKit:HomeAffordanceObservation] <compose failure [shared UUID]>
+2027-01-02 02:14:49.191 Df splashboardd[3468:3e6b] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:14:49.197 Df splashboardd[3468:3e6b] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:14:49.222 Df splashboardd[3468:3e6b] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:14:49.222 Df splashboardd[3468:3e6b] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:14:49.222 Df splashboardd[3468:3e6b] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:14:49.229 Df splashboardd[3468:3e6b] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:14:49.307 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] Updating window to <XBLaunchStateRequest: 0x1021187e0; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 02:14:49.307 Df splashboardd[3468:3e6b] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:14:49.333 Df splashboardd[3468:3e6b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:14:49.401 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] Updated window
+2027-01-02 02:14:49.402 Df splashboardd[3468:3e6b] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:14:49.428 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] [games.corkboard.app] launch image generation completed after 0.584s
+2027-01-02 02:14:49.906 Df splashboardd[3468:3e6b] [com.apple.Accessibility:AXCommon] <compose failure [shared UUID]>
+2027-01-02 02:14:52.581 Df SpringBoard[2320:3e67] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x10c81c1c0; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 02:14:52.588 Df SpringBoard[2320:3e68] [com.apple.SplashBoard:Capture] Asynchronously generating image data for request: <XBLaunchStateRequest: 0x10c81cb60; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 02:14:52.708 Df SpringBoard[2320:3e68] [com.apple.SplashBoard:Capture] Validating resource LaunchScreen.storyboardc in NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Bundle/Application/631855E4-C5D8-40D8-A050-774B4CDEC109/Corkboard.app> (not yet loaded)
+2027-01-02 02:14:52.982 Df SpringBoard[2320:2ec9] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x114297a80> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x11b474a80; …F44E2645E781> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/630DA9A9-D2BC-4F98-BB67-C4E8FD65669C/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/6F38BF24-36FD-4BB6-AD24-F44E2645E781@3x.ktx
+2027-01-02 02:14:53.086 Df SpringBoard[2320:3e68] [com.apple.SplashBoard:Capture] Validated resource in 0.356275s
+2027-01-02 02:14:53.086 Df SpringBoard[2320:3e68] [com.apple.SplashBoard:Capture] Validated OK
+2027-01-02 02:14:53.106 Df splashboardd[3468:3e9d] [com.apple.SplashBoard:Capture] Running image request from <BSAuditToken: 0x10207c800; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 2320; ASID: 100014; PIDVersion: 4976> for games.corkboard.app
+2027-01-02 02:14:53.106 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] Updating window to <XBLaunchStateRequest: 0x1022cc1c0; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 02:14:53.460 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] Updated window
+2027-01-02 02:14:53.461 Df splashboardd[3468:3e6b] [com.apple.SplashBoard:Capture] [games.corkboard.app] launch image generation completed after 0.354s
+2027-01-02 02:14:55.309 Df SpringBoard[2320:3e67] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x114297a80> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x11b474700; …1D3E976F9480> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/630DA9A9-D2BC-4F98-BB67-C4E8FD65669C/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/A6A08857-9569-4293-8CAD-1D3E976F9480@3x.ktx
+2027-01-02 02:14:55.309 Df SpringBoard[2320:2e61] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x10c81cb60; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 02:15:16.261 Df splashboardd[3468:3e9b] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:15:55.558 Df splashboardd[3468:3e9c] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:19:13.479 Df SpringBoard[2320:2ee0] [com.apple.SplashBoard:SnapshotReaper] <XBApplicationSnapshotManifestImpl: 0x114297a80> [games.corkboard.app] Reaping invalid snapshot <XBApplicationSnapshot: 0x122969180; …B381F907F136> [games.corkboard.app]
+ invalidReason: expired. expirationDate: 2027-01-02 02:19:03 +0000; how long ago (seconds): 10.224149
+2027-01-02 02:19:13.480 Df SpringBoard[2320:2ee0] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x114297a80> [games.corkboard.app] Deleting snapshot <XBApplicationSnapshot: 0x122969180; …B381F907F136> [games.corkboard.app] for reason: _contentType: SceneContent(0)
+2027-01-02 02:19:25.518 Df log[7908:0] [com.apple.log:] log run noninteractively, parent: 2315 (launchd_sim), args: 'log' 'show' '--last' '5m' '--style' 'compact' '--predicate' 'process == "splashboardd" OR subsystem CONTAINS[c] "splashboard" OR eventMessage CONTAINS[c] "LaunchScreen" OR eventMessage CONTAINS[
