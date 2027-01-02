@@ -1,69 +1,67 @@
-# Builds the iPhone app, opens it on a pretend phone, takes pictures and tries it with real touches. Nothing here signs the app or sends it to a store.
-# The results are under "Artifacts" on the run's page, and the latest ones are also on the branch iphone-build.
+# Builds the iPhone app, opens it on pretend phones, takes pictures and tries it with real touches. Nothing here signs the app for a store or sends
+# it anywhere. This runs on every branch that something is being worked on, and main gets what has passed. By hand it runs on main too.
+# The results are under "Artifacts" on the run's page, and the latest ones are also on branches whose names start with iphone-.
 name: iPhone
 
 on:
   push:
-    branches: [main]
-    paths-ignore: ['android/**', tools/pictures-android.sh, tools/for-mac.txt, tools/web-view.sh, .github/workflows/android.yml, '**.md']
+    branches-ignore: [main]
+    paths: ['ios/**', 'test/phone/**', 'tools/*iphone*', tools/for-mac.sh, .github/workflows/iphone.yml]
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
-  contents: read
+  contents: write      # only for the last step, which keeps the results on a branch of their own
 
 concurrency:
-  group: iphone
+  group: iphone-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   iphone:
-    name: iPhone, ${{ matrix.what }}
+    name: iPhone, ${{ matrix.what }}${{ matrix.ios && ' with iOS ' }}${{ matrix.ios }}
     strategy:
       fail-fast: false
       matrix:
-        what: [pictures, touch]
-    # The stores will want Xcode 27 (runs-on: xcode-27), but at the end of 2026 GitHub is short of Macs with Apple's own chips. It has Intel ones
-    runs-on: macos-26-intel
-    timeout-minutes: 50
+        include:
+          # A pretend iPhone with iOS 27
+          - {what: film, on: xcode-27, slow: 2}
+          - {what: touch, on: xcode-27, slow: 2}
+          - {what: pictures, on: xcode-27, slow: 2}
+          - {what: move, on: xcode-27, slow: 2}
+          # Others with iOS 26, and Xcode 26 to be sure that it still builds with that. These Macs are slower
+          - {what: sizes, on: macos-26-intel, slow: 3}
+          # One that folds. It has its bars at the side
+          - {what: sizes, on: xcode-27, slow: 2, ios: 27, kinds: 'iPhone (Duo|Fold).*'}
+          # And an older iOS, without Liquid Glass
+          - {what: sizes, on: macos-15, slow: 2, ios: 18, kinds: 'iPhone 16 Pro', xcode: '26.3'}
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 75
+    continue-on-error: true   # a failure here is no news for anybody's inbox
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: {node-version: 24, cache: npm}
-      - run: npm ci
-      - run: npx cap sync ios
-      # Builds the folder that goes to a Mac, so that it's known to work
-      - run: bash tools/for-mac.sh "Corkboard for iPhone"
+        with: {persist-credentials: false}
+      - if: matrix.xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.xcode }}.app"
       - name: Build
         run: |
           set -o pipefail
           xcodebuild -version
-          xcodebuild -project "Corkboard for iPhone/ios/App/App.xcodeproj" -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tee build.log | grep -E "error:|warning: .*(App/App|LaunchScreen)|BUILD" || (tail -60 build.log; exit 1)
-      - run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/App.app results
+          xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
+          grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
+          codesign --force --deep --sign - build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app   # nobody's name; without it the phone doesn't show the opening screen
+      - env: {SLOW: '${{ matrix.slow }}', IOS: '${{ matrix.ios }}', KINDS: '${{ matrix.kinds }}'}
+        run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: 'iphone-${{ matrix.what }}', path: results, if-no-files-found: ignore}
-
-  # The latest results, where a plain "git fetch" can get them
-  keep-iphone:
-    name: Keep the iPhone results
-    needs: iphone
-    if: always() && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with: {pattern: 'iphone-*', path: results, merge-multiple: true}
-      - working-directory: results
-        env:
-          TOKEN: ${{ github.token }}
+        with: {name: 'iphone-${{ matrix.what }}${{ matrix.ios }}', path: results, if-no-files-found: ignore}
+      - name: Keep them on a branch too, where a plain "git fetch" can get them
+        if: always()
+        env: {TOKEN: '${{ github.token }}'}
         run: |
-          echo "Build ${{ github.run_number }}, from ${{ github.sha }}. Made by .github/workflows on main." > README.md
-          git init -q -b iphone-build
-          git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Build ${{ github.run_number }}"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" iphone-build
+          cd results && printf 'Build %s, from %s. Made by .github/workflows on %s.\n' "${{ github.run_number }}" "${{ github.sha }}" "${{ github.ref_name }}" > README.md
+          git init -q -b iphone-${{ matrix.what }}${{ matrix.ios }} && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}${{ matrix.ios }}

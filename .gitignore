@@ -2,18 +2,17 @@ node_modules/
 __pycache__/
 *.log
 .DS_Store
-# Made by tools/for-mac.sh
+# Made by tools/for-mac.sh, and by Xcode
 Corkboard for iPhone/
+xcuserdata/
+ios/build/
+build/
 # Made by "npx cap sync"
 android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
 android/app/src/main/res/xml/config.xml
 android/capacitor-cordova-android-plugins/
-ios/App/App/public/
-ios/App/App/capacitor.config.json
-ios/App/App/config.xml
-ios/App/CapApp-SPM/symlinks/
 # Never in here: what signs the app
 *.jks
 *.keystore

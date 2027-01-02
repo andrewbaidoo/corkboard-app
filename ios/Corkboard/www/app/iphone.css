@@ -1,0 +1,177 @@
+/* The site's pages inside the iPhone app, where the tabs, the bars, the buttons under a board and the cards are the phone's own glass.
+   IDEA    everything here lies under the glass: colour runs to every edge of the screen, and nothing on a page looks like glass itself
+   SHAPE   round, as the phone is. Tiles 18px, cards 34px, buttons all the way round
+   TYPE    the phone's own font for what you read. Special Gothic Condensed stays for titles, names and the words on tiles
+   --top and --low: what the bars cover, and --left and --right on a phone that has them there. --clock: only the clock. The app says how much (room() in src/iphone.js), and until then the phone.
+   data-kind on <html>: today, days, game, list, mode, match or text (src/iphone.js) */
+.app{--top:env(safe-area-inset-top,0px);--low:env(safe-area-inset-bottom,0px);--clock:calc(var(--top) - 54px);--left:0px;--right:0px;--sat:var(--top);--sab:var(--low);
+  --r:18px;--round:34px;--edge:20px;--bar:0px;
+  --text:-apple-system,system-ui,"Special Gothic",sans-serif;
+  --quiet:light-dark(rgb(0 0 0/.07),rgb(255 255 255/.13))}
+.app body{padding:0 var(--right) 0 var(--left);font-weight:500;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;letter-spacing:-.01em}
+.app :is(input,textarea){-webkit-user-select:text;user-select:text}
+.app :is(.bar,.foot,.pm-away){display:none}
+.app h1,.app h2,.app h3{letter-spacing:0}
+.app[data-kind] main{padding-top:calc(max(var(--top),14px) + 4px);padding-bottom:calc(var(--low) + 28px)}
+
+/* Buttons on a page: a quiet fill, and black for the one that matters */
+.app :is(.btn,.rh-btn,.kn-btn,.gk-btn){min-height:50px;padding:0 22px;border:0;border-radius:25px;background:var(--quiet);letter-spacing:-.01em}
+.app[data-game] :is(.btn,.rh-btn,.kn-btn,.gk-btn),.app .d-band .btn{background:light-dark(rgb(0 0 0/.1),rgb(255 255 255/.15))}
+.app :is(.btn.go,.rh-btn.rh-go,.kn-btn.kn-go,.gk-btn.gk-go):not(:disabled){background:var(--solid);color:var(--solid-fg)}
+.app :is(.pg-row,.mp-front,.mp-code,.mp-sign) input,.app .mp-tell input{min-height:50px;height:50px;padding:0 18px;border:0;border-radius:25px;background:var(--quiet);font-size:17px;font-weight:500}
+.app[data-game] :is(.mp-front,.mp-code,.mp-sign) input{background:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.15))}
+.app input:focus-visible{outline:2.5px solid var(--fg);outline-offset:0}
+
+/* ---------- Today ---------- */
+/* Four cards of colour, each laid over the last as in a wallet. The first runs up behind the clock and the last down behind the tabs */
+.app[data-kind=today]{overscroll-behavior-y:none}
+.app[data-kind=today] main{padding-top:0}
+.app .four{display:block;margin:0 calc(-1*var(--right)) 0 calc(-1*var(--left))}
+.app .block{--face:var(--game);--pad:17px;--foot:calc(var(--round) + 15px);--in:calc((100svh - var(--clock) - var(--low) - 6px)/4);height:calc(var(--in) + var(--round));min-height:calc(132px + var(--round));margin-top:calc(-1*var(--round));padding:var(--pad) calc(22px + var(--right)) 0 calc(22px + var(--left));border-radius:var(--round) var(--round) 0 0;gap:0;justify-content:flex-start;overflow:clip;isolation:isolate}
+.app .block .b-top{margin:var(--pad) 0 auto}
+.app .block .nm{margin:12px 0 var(--foot)}
+/* As a card goes up, its words slip away under a band of its own colour, so that the clock stays readable. The band waits above the card's
+   edge, where it can't be seen, until that edge has gone off the screen */
+.app .block::before{content:"";flex:none;position:sticky;top:0;z-index:1;--high:calc(var(--clock) + 6px);height:var(--high);margin:calc(-1*(var(--pad) + var(--high))) calc(-22px - var(--right)) 0 calc(-22px - var(--left));background:linear-gradient(var(--face) calc(100% - 6px),transparent)}
+.app .block:first-child{height:calc(var(--clock) + var(--in) + var(--round));margin-top:0;--pad:calc(max(var(--clock),14px) + 7px);border-radius:0}
+.app .block:last-child{--foot:calc(var(--low) + 21px);height:calc(var(--in) + var(--low) + 6px);border-radius:var(--round) var(--round) 54px 54px}
+.app .block.done{--face:light-dark(#000,#0c0c0c);background:var(--face);box-shadow:0 -1px 0 rgb(255 255 255/.22)}
+.app .block:first-child.done{box-shadow:none}
+/* In the light the words on the tabs are black. So the last one is black down to the tabs, and keeps its own colour under them */
+@media (max-width:699px){.app .block:last-child.done::after{content:"";position:absolute;inset:0 0 calc(var(--low) + 5px);z-index:-1;border-radius:var(--round);box-shadow:0 0 0 160px light-dark(var(--game),transparent)}}
+/* Once you've played, how it went is what you want to read */
+.app .block.done .b-say{display:none}
+.app .block.done .b-st{max-width:none;margin:0;text-align:left}
+.app .b-top{font-size:15px;line-height:1.3;letter-spacing:-.012em}
+.app .b-say{max-width:28ch}
+/* Room for the button the app puts in the corner */
+.app .block:first-child .b-st{margin-right:max(0px,56px - var(--right))}
+.app .block .nm{font-size:min(25.6cqw,calc(var(--in)*.56))}
+.app .block .nm.two{font-size:min(16.1cqw,calc(var(--in)*.56))}
+.app .when{justify-content:center;padding:26px var(--edge) 4px;color:var(--soft);font-size:15px}
+.app .when a{display:none}
+.app .more{padding:34px 12px 0}
+.app .more h2{padding:0 10px 14px;font-size:46px}
+.app .sets{display:grid;gap:8px;border:0}
+.app .set{gap:7px 16px;padding:17px 20px 18px;border:0;border-radius:28px;background:var(--quiet);transition:scale .3s var(--spring-press)}
+.app .set:is(:active,.down){scale:.975}
+.app .set>b{font-size:31px}
+.app .set [data-play]{text-decoration:none;font-weight:600;font-size:15px}
+.app .set [data-prog]{font-size:15px}
+.app .squares{gap:3.5px}
+.app .squares i{border-radius:3px}
+/* On an iPad: the first one from edge to edge, with the tabs over it, and the others in a row under that */
+@media (min-width:700px){
+  .app .four{--high:calc((100svh - var(--top) - var(--low))*.44);display:grid;grid-template-columns:repeat(3,1fr)}
+  .app .block:first-child{grid-column:1/-1;--pad:calc(var(--top) + 4px);height:calc(var(--top) + var(--high) + var(--round))}
+  .app .block:first-child .b-st{margin-right:0}
+  .app .block:nth-child(n+2){--foot:calc(var(--low) + 24px);height:calc(100svh - var(--top) - var(--high));border-radius:var(--round) var(--round) 0 0}
+  /* In the light the words on the tabs are black, so up there it keeps its own colour once it's finished */
+  .app .block:first-child.done{background:light-dark(var(--game),var(--face))}
+  .app .block:first-child.done::before{background:linear-gradient(light-dark(var(--game),var(--face)) calc(100% - 6px),transparent)}
+  .app .block:first-child.done::after{content:"";position:absolute;inset:calc(var(--top) - 9px) 0 0;z-index:-1;border-radius:var(--round) var(--round) 0 0;background:light-dark(#000,transparent)}
+  .app .block:nth-child(2){border-bottom-left-radius:var(--round)}
+  .app .block:last-child{border-bottom-right-radius:var(--round)}
+  .app .block .nm,.app .block .nm.two{font-size:min(23.5cqw,13svh)}
+  .app .block:first-child .nm{font-size:min(28cqw,24svh)}
+}
+
+/* ---------- Every day ---------- */
+.app .pg{padding:0 12px}
+.app .pg-title{margin:2px 8px 10px;font-size:64px}
+.app .pg-lede{margin:0 8px;font-size:17px}
+.app .d-bands{display:grid;gap:10px;margin:22px 0 0}
+.app .d-band{gap:20px;padding:20px 20px 22px;border-radius:var(--round)}
+.app .t-game{font-size:46px}
+.app .d-now .btn{background:#000!important;color:#fff!important}
+.app .pds{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px}
+.app :is(.rh-file,.kn-file,.gk-file,.pd){height:50px;border-radius:16px;font-size:25px}
+.app .d-past p{font-size:15px}
+.app .d-end{margin:24px 8px 0!important;color:var(--soft);font-size:15px}
+
+/* ---------- a game ---------- */
+/* The name, the board and the mistakes. Which puzzle it is and the rules are in the bar at the top, and the buttons in glass at the bottom */
+.app .gamev :is(.rh,.kn,.gk){--h:clamp(56px,calc((100svh - var(--top) - var(--low) - 216px)/4),112px)}
+.app .gamev .tn{--h:clamp(66px,calc((100svh - var(--top) - var(--low) - 216px)/3),124px)}
+.app[data-kind=game] main{padding-bottom:var(--low)}
+.app .gamev :is(.rh-wrap,.kn-wrap,.gk-wrap){display:flex;flex-direction:column;min-height:calc(100svh - var(--top) - var(--low) - 4px);padding:0 14px}
+.app :is(.rh-nav,.kn-nav,.gk-nav,.rh-help,.kn-help,.gk-help){display:none}
+.app :is(.rh-top,.kn-top,.gk-top){margin:0 4px 8px}
+/* Today's has no line under its name */
+.app :is(.rh-top,.kn-top,.gk-top):has(+[hidden]){margin-bottom:16px}
+.app .play .nm{font-size:min(20vw,78px)}
+.app .play .nm.two{font-size:min(76px,calc((100vw - 40px)/6.8))}
+.app :is(.rh-lede,.kn-lede,.gk-lede){margin:0 4px 12px;font-size:16px;line-height:1.35}
+.app :is(.rh-board,.kn-board,.gk-board){gap:7px}
+.app .tn-board{gap:11px}
+.app :is(.rh-card,.kn-card,.gk-card){border-radius:var(--r)}
+.app :is(.rh-band,.kn-band,.gk-band){border-radius:24px;padding-inline:20px}
+.app :is(.rh-deck,.kn-deck,.gk-deck){flex-direction:row;justify-content:center;margin:18px 0 12px}
+.app .gamev :is(.rh-deck,.kn-deck,.gk-deck){margin-block:auto;padding-block:12px}
+.app :is(.rh-mist,.kn-mist,.gk-mist){font-size:16px}
+.app :is(.rh-pins,.kn-pins,.gk-pins){gap:6px}
+.app :is(.rh-pins,.kn-pins,.gk-pins) i{width:13px;height:13px}
+.app :is(.rh-ctrl,.kn-ctrl,.gk-ctrl)[data-ref],.app .lifted,.app :is(.rh-toast,.kn-toast,.gk-toast){display:none!important}
+.app :is(.rh-lede,.kn-lede,.gk-lede):has(+*>:is(.rh-show,.kn-show,.gk-show)){opacity:1}
+/* The glass it's said in comes down over the name, which makes way for it */
+.app :is(.rh-title,.kn-title,.gk-title){transition:opacity .2s}
+.app :is(.rh-wrap,.kn-wrap,.gk-wrap):has(:is(.rh-show,.kn-show,.gk-show)) :is(.rh-title,.kn-title,.gk-title){opacity:0}
+.app :is(.rh-stamp,.kn-stamp,.gk-stamp)>div{border-radius:30px}
+.app :is(.rh-wait,.kn-wait,.gk-wait){border-radius:28px;background:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.13))}
+.app .kn-badge{top:12px;right:12px}
+.app .tn-no{left:13px;bottom:11px}
+.app .rs-card[data-n]::after{top:10px;left:13px}
+
+/* ---------- Multiplayer ---------- */
+.app .mp-h1,.app .mp-front h1{margin:2px 0 10px;font-size:64px}
+.app .mp-front h1{font-size:clamp(50px,15.5vw,64px)}
+.app .mp-say{font-size:17px;line-height:1.38;color:var(--soft)}
+.app[data-game] .mp-say{color:inherit}
+.app .mp-list{gap:10px;margin:28px -8px 0}
+.app .mp-block{min-height:158px;gap:14px 20px;padding:20px 22px 19px;border-radius:var(--round)}
+.app .mp-block:is(:active,.down){scale:.975}
+.app .mp-block{transition:scale .3s var(--spring-press)}
+.app .mp-block span{font-size:15.5px;font-weight:500;line-height:1.3}
+.app .mp-block b{font-size:clamp(40px,12.4vw,52px)}
+.app .mp-block small{font-size:14px}
+.app .mp-code{margin-top:28px}
+.app .mp-code label,.app .mp-name label{font-size:15px}
+.app .mp-how{margin-top:34px}
+.app :is(.mp-how,.mp-side,.mp-yours) h2{font-size:34px}
+.app .mp-front>.mp-row{gap:10px}
+.app .mp-note{padding:12px 18px 13px;border-radius:22px}
+.app .mp-games{gap:7px;margin-inline:-6px}
+.app .mp-games li{border-radius:24px;padding-right:18px}
+.app .mp-games a{padding-left:20px;min-height:58px}
+.app .mp-head{margin:2px 0 12px}
+.app[data-kind=match] .mp-title{display:none}
+.app .mp-side,.app .mp-taken-big .mp-got{border-radius:28px}
+.app .mp-people li{border-radius:20px;padding-right:15px}
+.app .mp-group{padding:0}
+.app .mp-foot{bottom:0;margin-inline:calc(-1*var(--edge));padding:26px var(--edge) calc(var(--low) + 12px);background:linear-gradient(transparent,var(--bg) 24px)}
+.app .mp-clash[aria-pressed=true]{outline-offset:-8px}
+.app .mp-pick small{font-size:12px}
+.app :is(.mp-word,.mp-next){border-radius:26px}
+.app .mp-cord{margin-inline:6px}
+.app .mp-chain li{border-radius:14px}
+.app .mp-four>span{border-radius:14px}
+.app .mp-sq{border-radius:10px}
+.app .mp-lanes li{border-radius:20px;padding-inline:13px}
+.app .mp-qr{border-radius:22px;box-shadow:none;overflow:hidden}
+.app .mp-games4 .mp-block{min-height:120px}
+.app .mp-shade i{border-radius:var(--r)}
+.app .mp-real :is(.rh-wrap,.kn-wrap,.gk-wrap){padding:0}
+.app .mp-real :is(.rh,.kn,.gk){--h:clamp(56px,calc((100svh - var(--top) - var(--low) - 330px)/4),96px)}
+/* Things that stay put while the page moves */
+.app .mp-heard{top:calc(var(--top) + 6px);right:14px}
+.app .mp-shouts,.app .mp-mouth{position:absolute!important;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.app .mp-lost{bottom:calc(var(--low) + 14px);border-radius:24px}
+/* Cards that stay the page's own, because they change while you look */
+.app dialog.mp-card{border-radius:38px;padding:28px 26px 26px;max-height:calc(100svh - var(--clock) - var(--low) - 24px)}
+.app dialog.mp-card .btn{min-height:50px;background:rgb(255 255 255/.16)}
+.app dialog.mp-card .btn.go{background:#fff}
+.app dialog.mp-card input{background:rgb(255 255 255/.14)}
+
+/* ---------- Privacy ---------- */
+.app[data-kind=text] main{padding-inline:20px}
+.app[data-kind=text] :is(h1){margin:2px 0 14px;font-size:64px}

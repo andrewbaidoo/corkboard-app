@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Card</title>
+<!-- What's in the cards that come up over a game: the rules, the list of puzzles and the result. The card itself is the phone's own glass,
+     with its own buttons, so this page has no background. src/iphone.js sends what goes in it -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site/base.css">
+<link rel="stylesheet" href="../games/games.css">
+<link rel="stylesheet" href="iphone.css">
+<style>
+:root,:root[data-game]{--bg:transparent;--tile:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.12))}
+html,body{background:none!important;overflow-x:hidden}
+.app body{display:block;min-height:0}
+#card{padding:30px calc(24px + env(safe-area-inset-right,0px)) calc(var(--low) + 22px) calc(24px + env(safe-area-inset-left,0px))}
+#card :is(.rh-sheet,.kn-sheet,.gk-sheet){padding:0}
+#card :is(.rh-dialog,.kn-dialog,.gk-dialog) h2{margin:0 52px 12px 0;font-size:54px;line-height:.92;text-wrap:balance}
+#card :is(.rh-sheet,.kn-sheet,.gk-sheet)>p{margin:0 0 13px;font-size:17px;line-height:1.38}
+#card :is(.rh-sheet,.kn-sheet,.gk-sheet)>.rh-small,#card :is(.rh-sheet,.kn-sheet,.gk-sheet)>:is(.kn-small:not(.kn-ring),.gk-small){font-size:15px}
+#card ul{padding-left:20px}
+#card li::marker{color:var(--soft)}
+#card .rh-ex,#card .gk-band{border-radius:20px;padding:13px 18px 14px}
+#card :is(.rh-note,.kn-note,.gk-note){margin:16px 0 0!important;padding:13px 18px 14px;border-radius:20px}
+#card :is(.rh-rows,.kn-rows,.gk-rows){gap:6px;margin:20px 0 4px}
+#card :is(.rh-rows,.kn-rows,.gk-rows) div{gap:6px}
+#card :is(.rh-rows,.kn-rows,.gk-rows) i{width:38px;height:38px;border-radius:11px}
+#card .gk-rows i.rs-swap{width:26px}
+#card :is(.rh-files,.kn-files,.gk-files){grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:14px 0 18px}
+#card :is(.rh-file,.kn-file,.gk-file){height:54px;border-radius:17px;background:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.13))}
+#card :is(.rh-file,.kn-file,.gk-file).won{background:var(--solid)}
+#card :is(.rh-file,.kn-file,.gk-file).lost{background:none;box-shadow:inset 0 0 0 2px var(--fg)}
+#card :is(.rh-file,.kn-file,.gk-file).cur{outline:3px solid var(--fg);outline-offset:2.5px}
+#card :is(.rh-key,.kn-key,.gk-key) i{border-radius:5px}
+#card .rh-scale i:first-child{border-radius:8px 0 0 8px}
+#card .rh-scale i:last-child{border-radius:0 8px 8px 0}
+#card :is(.kn-rc,.kn-rk,.kn-rmid){border-radius:16px}
+#card .kn-rk{background:light-dark(#fff,#222)}
+#card .tn-chain li::before{border-radius:9px}
+#card .rs-sum{gap:7px}
+/* The result fills in once the card is up: the title first, then a row at a time */
+@media (prefers-reduced-motion:no-preference){
+  .new h2{animation:in .5s .18s var(--spring-press) backwards}
+  .new :is(.rh-rows,.kn-rows,.gk-rows) i{animation:in .42s var(--spring-press) backwards;animation-delay:calc(.34s + var(--n)*.07s + var(--c)*.02s)}
+  @keyframes in{from{scale:0;opacity:0}}
+}
+</style>
+<script src="card.js"></script>
+</head>
+<body><div id="card"></div></body>
+</html>

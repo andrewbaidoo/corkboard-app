@@ -4,7 +4,6 @@
   "webDir": "www",
   "loggingBehavior": "debug",
   "server": {"errorPath": "app/old.html"},
-  "ios": {"contentInset": "never", "preferredContentMode": "mobile"},
   "android": {"minWebViewVersion": 123},
   "plugins": {
     "SplashScreen": {"launchAutoHide": false, "showSpinner": false},

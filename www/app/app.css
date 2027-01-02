@@ -1,5 +1,5 @@
-/* How the site's pages change inside the app. app.js puts these classes on <html>:
-   app         always, with ios or android
+/* How the site's pages change inside the Android app. app.js puts these classes on <html>:
+   app         always, with android
    tab         one of the four pages at the bottom of the screen: no header, only the clock above it
    under       a page under one of them: a way back at the top, and the tabs still there
    deep        in a game: a way back, and the tabs make room for the board
@@ -10,7 +10,7 @@
 .app body{padding:var(--sat) var(--sar) var(--tabs) var(--sal);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .app :is(input,textarea){-webkit-user-select:text;user-select:text}
 /* What scrolls goes under the clock, so the clock has a strip of its own */
-.app body::before{content:"";position:fixed;inset:0 0 auto;z-index:25;height:var(--sat);background:var(--strip);transform:translateY(var(--slid,0px))}
+.app body::before{content:"";position:fixed;inset:0 0 auto;z-index:25;height:var(--sat);background:var(--strip)}
 
 /* The header is only the way back, and whatever a match puts beside it */
 .app.tab .bar{display:none}
@@ -56,7 +56,7 @@
 /* Things the site pins to the edges of the window keep clear of the clock and the tabs */
 .app dialog{max-height:calc(100svh - var(--sat) - var(--sab) - 24px)}
 .app .mp-lost{bottom:calc(18px + var(--tabs))}
-.app .mp-heard{top:calc(var(--sat) + var(--bar) + 4px + var(--slid,0px))}
+.app .mp-heard{top:calc(var(--sat) + var(--bar) + 4px)}
 .app .mp-foot{padding-bottom:calc(14px + var(--sab));margin-bottom:calc(-1 * var(--sab))}
 .app main{padding-bottom:28px}
 .app .home,.app .gamev{padding-bottom:0}

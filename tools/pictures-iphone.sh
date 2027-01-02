@@ -1,44 +1,47 @@
 #!/bin/bash
-# Opens the app on a pretend iPhone and takes a picture of a few pages. tools/pictures-iphone.sh <App.app> <folder>
-# Only pages that need nothing from the server, so that a test never counts as a player.
+# Opens the app on a pretend iPhone and takes pictures. tools/pictures-iphone.sh <Corkboard.app> <folder>
 set -eu
-APP=$1; OUT=$2; mkdir -p "$OUT"
-ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
-exec > >(tee "$OUT/steps.txt") 2>&1; set -x
+APP=$1; OUT=$2; mkdir -p "$OUT"; ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+exec > >(tee "$OUT/steps.txt") 2>&1
 . tools/start-iphone.sh
+xcrun simctl list devices | grep "$PHONE"
 xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
-# Some of GitHub's Macs are slow, so this waits for the page to be there
-shot() {
-  local n NOW="${TMPDIR:-/tmp}/now.bmp"
-  for n in $(seq 1 20); do
-    sleep 3; xcrun simctl io "$PHONE" screenshot --type=bmp "$NOW" 2> /dev/null || continue
-    python3 tools/there.py "$NOW" && break
-  done
-  sleep "${2:-3}"; xcrun simctl io "$PHONE" screenshot "$OUT/$1.png" 2> /dev/null
-}
-# A link would make the phone ask first whether to open it, so the app starts again on each page
-visit() { xcrun simctl terminate "$PHONE" $ID || true; xcrun simctl launch "$PHONE" $ID -page "$1" ${2:+-js "$2"}; }
 xcrun simctl install "$PHONE" "$APP"
-xcrun simctl launch "$PHONE" $ID
-shot 1-today
-visit "knot-1"; shot 2-knot
-visit "hoodwink-1"; shot 3-hoodwink
-visit "multiplayer/"; shot 4-multiplayer
-visit "multiplayer/hanging-by-a-thread-solo"; shot 5-hanging
-visit "account"; shot 6-account
-xcrun simctl ui "$PHONE" appearance dark; visit "daily"; shot 7-daily-dark
-xcrun simctl terminate "$PHONE" $ID; xcrun simctl launch "$PHONE" $ID; shot 8-today-dark
-# Scrolled, with the light look on a dark phone: nothing of the phone's own may show behind the clock, and the keyboard has to be light too
-visit "daily" "document.documentElement.dataset.theme = 'light'; scrollTo(0, 300)"; shot 9-scrolled 15
-visit "account" "document.documentElement.dataset.theme = 'light'; document.querySelector('#acEmail').focus()"; shot 9-keyboard 15
-# A film of six words in a row against Corkboard: the keyboard has to stay where it is all the time
-visit "multiplayer/hanging-by-a-thread-solo" "$(cat tools/words.js)"
-python3 - "$PHONE" "$OUT/words.mp4" <<'PY'
-import signal, subprocess, sys, time
-film = subprocess.Popen(['xcrun', 'simctl', 'io', sys.argv[1], 'recordVideo', '--codec', 'h264', '--force', sys.argv[2]])
-time.sleep(45); film.send_signal(signal.SIGINT)
-try: film.wait(40)
-except subprocess.TimeoutExpired: film.kill(); print('The film had to be stopped')
-PY
-xcrun simctl io "$PHONE" screenshot "$OUT/9-words.png"
-xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" && echo "Still running at the end"
+. tools/shot-iphone.sh
+looks() {
+  shot $1today ""
+  shot $1hoodwink hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN')"
+  shot $1ready hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN', 'SLEET')"
+  shot $1leaderboard leaderboard
+  shot $1account account
+  shot $1multiplayer multiplayer/
+}
+xcrun simctl ui "$PHONE" appearance light; sleep 2
+looks 1-
+PRE="window.DONE = 1;" shot 1-done ""
+FOUND="const play = async (...all) => { for (const g of all) { document.querySelectorAll('.rh-card[aria-pressed=true]').forEach(b => b.click()); tap(...g.split(' ')); await wait(400); tap('submit'); await wait(2300); } };"
+shot 2-away hoodwink-daily "document.querySelector('.rh-toast').classList.remove = () => {}; $FOUND play('ROBIN WREN FINCH PAN')" 5
+shot 2-group hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE')" 9
+shot 2-rules knot-daily "tap('help')" 5
+shot 2-puzzles hoodwink-1 "tap('files')" 5
+shot 2-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH PAN', 'ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 24
+shot 2-days daily
+shot 2-needle thread-the-needle-1
+shot 2-stitch running-stitch-daily "tap('SECOND', 'MINUTE')"
+shot 2-mode multiplayer/tongue-tied
+shot 2-trap multiplayer/trap-solo
+shot 2-hanging multiplayer/hanging-by-a-thread-solo "" 6
+shot 2-scrolled "" "scrollTo(0, 420)"
+xcrun simctl ui "$PHONE" appearance dark; sleep 2
+looks 3-dark-
+shot 3-dark-rules hoodwink-1 "tap('help')" 5
+PRE="window.DONE = 1;" shot 3-dark-done ""
+shot 3-dark-result hoodwink-daily "$FOUND play('ROBIN WREN FINCH CROW', 'PAN CHEESE FISH SPONGE', 'JUPITER MARS VENUS SATURN', 'OAK ELM ASH PINE')" 20
+xcrun simctl terminate "$PHONE" $ID; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon-dark.png"
+xcrun simctl ui "$PHONE" appearance light; sleep 2; xcrun simctl io "$PHONE" screenshot "$OUT/4-icon.png"
+# The icon by itself, in the ways a phone can show it
+TOOL="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+"$TOOL" --help > "$OUT/ictool.txt" 2>&1 || true
+for r in Default Dark TintedLight TintedDark ClearLight ClearDark; do "$TOOL" ios/Corkboard/AppIcon.icon --export-image --output-file "$OUT/5-icon-$r.png" --platform iOS --rendition $r --width 512 --height 512 --scale 1 >> "$OUT/ictool.txt" 2>&1 || true; done
+ls "$OUT"
+xcrun simctl spawn "$PHONE" log show --last 15m --style compact --predicate 'process == "Corkboard"' 2> /dev/null | grep -iE "error|fault|exception|constraint" | grep -v "nw_\|boringssl\|CFNetwork\|NSURLSession" | head -60 > "$OUT/log.txt" || true
