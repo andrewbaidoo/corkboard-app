@@ -3,6 +3,8 @@ import UIKit
 /// What's there while the first page gets ready: its four cards, where it's about to put them (.block in src/iphone.css). The phone's own
 /// opening screen (LaunchScreen.storyboard) shows the same
 final class Cover: UIView {
+    /// How far down the tabs at the top of an iPad come
+    var top: CGFloat = 0 { didSet { if top != oldValue { setNeedsLayout() } } }
     private let cards = Game.allCases.map { game in
         let card = UIView()
         card.backgroundColor = game.ink
@@ -27,13 +29,17 @@ final class Cover: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        let covered = window?.safeAreaInsets ?? .zero, clock = covered.top, low = covered.bottom + 49, round: CGFloat = 34, wide = bounds.width >= 700
-        let high = wide ? (bounds.height - clock - low) / 2 : (bounds.height - clock - low - 6) / 4
+        let covered = window?.safeAreaInsets ?? .zero, high = bounds.height
         for (n, card) in cards.enumerated() {
-            let row = wide ? n / 2 : n, top = row == 0 ? 0 : clock + high * CGFloat(row)
-            card.frame = CGRect(x: wide && n % 2 == 1 ? bounds.midX : 0, y: top, width: wide ? bounds.width / 2 : bounds.width, height: bounds.height - top)
-            card.layer.cornerRadius = row == 0 ? 0 : round
-            card.layer.maskedCorners = wide ? (n == 2 ? .layerMaxXMinYCorner : .layerMinXMinYCorner) : [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+            card.layer.cornerRadius = n == 0 ? 0 : 34
+            card.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+            if bounds.width >= 700 {
+                let under = top + (high - top - covered.bottom) * 0.44, wide = bounds.width / 3
+                card.frame = n == 0 ? bounds : CGRect(x: wide * CGFloat(n - 1), y: under, width: wide, height: high - under)
+            } else {
+                let row = (high - covered.top - covered.bottom - 49 - 6) / 4, y = n == 0 ? 0 : covered.top + row * CGFloat(n)
+                card.frame = CGRect(x: 0, y: y, width: bounds.width, height: high - y)
+            }
         }
     }
 }

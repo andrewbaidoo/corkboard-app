@@ -12,6 +12,8 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
     private lazy var me = Stack(UIHostingController(rootView: AccountScreen(me: account, privacy: { [weak self] in self?.privacy() }, send: { [weak self] in self?.send($0) })))
     private let card = Card()
     private var cover: Cover?
+    private var wanted: (web: Web, at: String)?   // the page that the app was opened for
+    private var bound = false                     // and it's on its way there
 
     init() {
         account = Account(games)
@@ -35,9 +37,12 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         cover = first
     }
 
-    override func viewSafeAreaInsetsDidChange() {
-        super.viewSafeAreaInsetsDidChange()
-        cover?.setNeedsLayout()
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard let cover else { return }
+        if view.subviews.last !== cover { view.bringSubviewToFront(cover) }
+        cover.top = room?.top ?? 0
+        cover.setNeedsLayout()
     }
 
     override var childForStatusBarStyle: UIViewController? { selectedViewController }
@@ -58,7 +63,8 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         if page.hasPrefix("leaderboard") { selectedViewController = board; return }
         let other = page.hasPrefix("multiplayer"), at = other ? String(page.dropFirst(12)) : page
         selectedViewController = other ? others : today
-        (other ? table : games).tell("visit", ["at": at])
+        let web = other ? table : games
+        if cover == nil { web.tell("visit", ["at": at]) } else if !at.isEmpty { wanted = (web, at) }
     }
 
     /// Our own links (corkboard://open#knot-daily, corkboard://multiplayer#trap-blue-teapot) and those to corkboard.games
@@ -161,6 +167,12 @@ extension Tabs: WebEar {
     private func began(_ web: Web) async {
         if cover != nil, web.screen?.viewIfLoaded?.window != nil {
             await web.seen()
+            if let it = wanted, it.web === web {   // opened for a page: then that's the first one to see
+                wanted = nil
+                bound = true
+                web.tell("visit", ["at": it.at])
+                for _ in 0..<60 where bound { try? await Task.sleep(for: .seconds(0.05)) }   // arrived() sees to the rest. But never for ever
+            }
             uncover()
         }
         guard web === games || web === table else { return }
@@ -172,6 +184,7 @@ extension Tabs: WebEar {
     private func uncover() {
         guard let cover else { return }
         self.cover = nil
+        if let it = wanted { wanted = nil; it.web.tell("visit", ["at": it.at]) }
         cover.isUserInteractionEnabled = false
         UIView.animate(withDuration: 0.16) { cover.alpha = 0 } completion: { _ in cover.removeFromSuperview() }
         #if DEBUG
@@ -212,7 +225,11 @@ extension Tabs: WebEar {
 
     private func arrived(_ x: [String: Any], _ web: Web) async {
         guard let place = try? Web.read(x["place"], as: Place.self), let screen = web.screen else { return }
-        guard x["how"] as? String == "push", let stack = screen.navigationController else { return screen.become(place) }
+        guard x["how"] as? String == "push", let stack = screen.navigationController else {
+            screen.become(place)
+            if x["how"] as? String == "stay" { bound = false }
+            return
+        }
         // The new screen hears what the page says from now on. The page itself comes along once it's really drawn
         let next = Page(web, place)
         web.screen = next
@@ -226,7 +243,11 @@ extension Tabs: WebEar {
             how.interactiveDismissShouldBegin = { $0.willBegin && $0.velocity.dx > abs($0.velocity.dy) }
             next.preferredTransition = .zoom(options: how) { [weak screen] _ in screen?.door }
         }
-        stack.pushViewController(next, animated: true)
+        stack.pushViewController(next, animated: cover == nil)
+        if bound {
+            await web.seen()
+            bound = false
+        }
     }
 
     private func go(to x: [String: Any], from web: Web) {
