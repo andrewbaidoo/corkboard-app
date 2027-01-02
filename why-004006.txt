@@ -1,0 +1,610 @@
+35888	0	UIKitApplication:games.corkboard.app[509d][rb-legacy]
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-02 00:36:17.728 Df SpringBoard[26598:153d2] [com.apple.UserNotifications:Settings] [games.corkboard.app] Foreground app will not request ephemeral notifications isAppClip: NO wantsEphemeral notifications: NO
+2027-01-02 00:36:18.499 Df SpringBoard[26598:1657a] [com.apple.KeyboardArbiter:Handle] RX games.corkboard.app(32914) startArbitration
+    expectedState:(null)
+    focusContext:<contextID:3962038238 sceneID:games.corkboard.app-default>
+    hostingPIDs:() usingFence:Y withSuppression:0
+2027-01-02 00:36:18.504 Df SpringBoard[26598:1657a] [com.apple.KeyboardArbiter:Events] set focusRequestedHandle:<games.corkboard.app focus:<contextID:3962038238 sceneID:games.corkboard.app-default> run:Y hosting:() level:0 active:N wantedState:Disabled #suppr:0 iavHeight:0 onScreen:N>
+2027-01-02 00:36:18.555 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:18.825 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] gen:2 handling new keyboard arbiter request pid: 32914 sceneIdentity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 00:36:18.825 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] arbiter: arbiter requested pid 32914 / com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 00:36:18.825 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using arbiter suggested pid 32914 + scene: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 00:36:18.826 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:18.826 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <pid: 32914; sceneIdentity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:18.827 Df SpringBoard[26598:1683a] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:18.840 Df SpringBoard[26598:1409c] [com.apple.runningboard:monitor] Received state update for 32925 (xpcservice<com.apple.WebKit.Networking([app<games.corkboard.app((null))>:32914])>{vt hash: 114736818}[uuid:6D648292-AA87-4342-95E5-19802D4732E5]{definition:com.apple.WebKit.Networking[extension][client]}, running-suspended-NotVisible
+2027-01-02 00:36:18.873 Df SpringBoard[26598:13fde] [com.apple.runningboard:monitor] Received state update for 32926 (xpcservice<com.apple.WebKit.WebContent([app<games.corkboard.app((null))>:32914])>{vt hash: 71395982}[uuid:8D6FDF8B-29C7-4137-AD6E-394882DABDDC]{definition:com.apple.WebKit.WebContent[extension][client]}, running-active-NotVisible
+2027-01-02 00:36:18.874 Df SpringBoard[26598:13fde] [com.apple.runningboard:monitor] Received state update for 32925 (xpcservice<com.apple.WebKit.Networking([app<games.corkboard.app((null))>:32914])>{vt hash: 114736818}[uuid:6D648292-AA87-4342-95E5-19802D4732E5]{definition:com.apple.WebKit.Networking[extension][client]}, running-active-NotVisible
+2027-01-02 00:36:18.875 Df SpringBoard[26598:13fde] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, running-active-NotVisible
+2027-01-02 00:36:19.073 Df SpringBoard[26598:1683a] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:20.837 Df SpringBoard[26598:16411] [com.apple.SplashBoard:SnapshotReaper] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] Reaping invalid snapshot <XBApplicationSnapshot: 0x119864770; …99A2726311F9> [games.corkboard.app]
+ invalidReason: expired. expirationDate: 0001-01-01 00:00:00 +0000; how long ago (seconds): 63934619780.837654
+2027-01-02 00:36:20.838 Df SpringBoard[26598:16411] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] Deleting snapshot <XBApplicationSnapshot: 0x119864770; …99A2726311F9> [games.corkboard.app] for reason: _contentType: GeneratedDefault(1)
+2027-01-02 00:36:20.840 Df SpringBoard[26598:16411] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] We don't have any snapshots, so we're clearing our manifest data.
+2027-01-02 00:36:20.840 Df SpringBoard[26598:16411] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] games.corkboard.app application state changed to <RBSProcessState| task:running-active debug:none endowmentNamespace:[
+	com.apple.frontboard.visibility
+	]>
+2027-01-02 00:36:23.902 E  SpringBoard[26598:1680c] [com.apple.UIKit:KeyboardArbiter] [<_UIKeyboardArbiterClientHandle: 0x600003a03260; [app<games.corkboard.app((null))>:32914] <<UIKBArbiterClientFocusContext: 0x6000003db7a0; contextID = ec27e7de; sceneIdentity = com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default >>; hosting PIDs {(
+)}; level 0.000000; active NO [wants NO]; suppression 0; iav 0.000000; on screen NO; isAcquiringFocus: YES>] Acquiring focus timer elapsed, clearing acquiring focus state
+2027-01-02 00:36:24.405 Df SpringBoard[26598:16999] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, running-active-Visible
+2027-01-02 00:36:25.458 Df SpringBoard[26598:16971] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:25.481 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:25.481 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:25.485 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:25.485 Df SpringBoard[26598:16999] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:25.485 Df SpringBoard[26598:16a26] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:25.677 Df SpringBoard[26598:16a26] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:26.535 Df SpringBoard[26598:16971] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:26.541 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:26.541 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:26.545 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:26.546 Df SpringBoard[26598:13c19] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:28.145 Df SpringBoard[26598:13fde] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:28.150 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:28.150 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:28.151 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:28.153 Df SpringBoard[26598:16971] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:29.341 Df SpringBoard[26598:13fde] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:30.182 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:30.182 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:30.183 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:30.184 Df SpringBoard[26598:16971] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:32.820 Df SpringBoard[26598:1409c] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] We don't have any snapshots, so we're clearing our manifest data.
+2027-01-02 00:36:35.277 E  SpringBoard[26598:13c19] [com.apple.UIKit:KeyboardArbiter] [<_UIKeyboardArbiterClientHandle: 0x600003a03260; [app<games.corkboard.app((null))>:32914] <<UIKBArbiterClientFocusContext: 0x6000003db7a0; contextID = ec27e7de; sceneIdentity = com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default >>; hosting PIDs {(
+)}; level 0.000000; active NO [wants NO]; suppression 0; iav 0.000000; on screen NO; isAcquiringFocus: YES>] Acquiring focus timer elapsed, clearing acquiring focus state
+2027-01-02 00:36:35.556 Df SpringBoard[26598:1683a] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:35.561 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:35.561 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:35.562 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:35.562 Df SpringBoard[26598:1683a] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:36.221 Df SpringBoard[26598:16411] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] Ignore becoming foreground for application without push registration
+2027-01-02 00:36:36.380 Df SpringBoard[26598:1409c] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:37.716 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Workspace] Received trusted open application request for "com.apple.iMessageAppsViewService" from <FBApplicationProcess: 0x119859240; app<games.corkboard.app>:32914(v103B4)>.
+2027-01-02 00:36:37.723 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [SwitcherOrientation] outSwitcherOrientation: portrait (1), outElementsOrientations: {
+    "sceneID:games.corkboard.app-default" = 1;
+}
+2027-01-02 00:36:38.560 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:38.560 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:38.560 Df SpringBoard[26598:1680c] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:38.561 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:38.562 Df SpringBoard[26598:16971] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:38.606 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Workspace] Received trusted open application request for "com.apple.iMessageAppsViewService" from <FBApplicationProcess: 0x119859240; app<games.corkboard.app>:32914(v103B4)>.
+2027-01-02 00:36:38.610 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [SwitcherOrientation] outSwitcherOrientation: portrait (1), outElementsOrientations: {
+    "sceneID:games.corkboard.app-default" = 1;
+}
+2027-01-02 00:36:41.010 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:41.011 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:41.011 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:41.012 Df SpringBoard[26598:1683a] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:41.020 Df SpringBoard[26598:16999] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:46.083 E  SpringBoard[26598:13c1a] [com.apple.UIKit:KeyboardArbiter] [<_UIKeyboardArbiterClientHandle: 0x600003a03260; [app<games.corkboard.app((null))>:32914] <<UIKBArbiterClientFocusContext: 0x6000003db7a0; contextID = ec27e7de; sceneIdentity = com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default >>; hosting PIDs {(
+)}; level 0.000000; active NO [wants NO]; suppression 0; iav 0.000000; on screen NO; isAcquiringFocus: YES>] Acquiring focus timer elapsed, clearing acquiring focus state
+2027-01-02 00:36:46.886 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [SwitcherOrientation] outSwitcherOrientation: portrait (1), outElementsOrientations: {
+    "sceneID:games.corkboard.app-default" = 1;
+}
+2027-01-02 00:36:48.846 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:48.847 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:48.848 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:48.849 Df SpringBoard[26598:13c19] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:48.850 Df SpringBoard[26598:1680c] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:49.969 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:49.969 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:49.970 Df SpringBoard[26598:1680c] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:36:49.972 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:49.973 Df SpringBoard[26598:1680c] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:55.053 E  SpringBoard[26598:1680c] [com.apple.UIKit:KeyboardArbiter] [<_UIKeyboardArbiterClientHandle: 0x600003a03260; [app<games.corkboard.app((null))>:32914] <<UIKBArbiterClientFocusContext: 0x6000003db7a0; contextID = ec27e7de; sceneIdentity = com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default >>; hosting PIDs {(
+)}; level 0.000000; active NO [wants NO]; suppression 0; iav 0.000000; on screen NO; isAcquiringFocus: YES>] Acquiring focus timer elapsed, clearing acquiring focus state
+2027-01-02 00:36:58.346 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:58.347 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:58.348 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:32914>
+2027-01-02 00:36:58.348 Df SpringBoard[26598:14086] [com.apple.KeyboardArbiter:Events] set currentFocus PID:32914 sceneIdentity:games.corkboard.app-default
+2027-01-02 00:36:58.349 Df SpringBoard[26598:1680c] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:37:03.396 E  SpringBoard[26598:14086] [com.apple.UIKit:KeyboardArbiter] [<_UIKeyboardArbiterClientHandle: 0x600003a03260; [app<games.corkboard.app((null))>:32914] <<UIKBArbiterClientFocusContext: 0x6000003db7a0; contextID = ec27e7de; sceneIdentity = com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default >>; hosting PIDs {(
+)}; level 0.000000; active NO [wants NO]; suppression 0; iav 0.000000; on screen NO; isAcquiringFocus: YES>] Acquiring focus timer elapsed, clearing acquiring focus state
+2027-01-02 00:37:10.878 Df SpringBoard[26598:16a26] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, running-active-Visible
+2027-01-02 00:37:10.890 Df SpringBoard[26598:16a26] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, running-active-Visible
+2027-01-02 00:37:25.815 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [SwitcherOrientation] outSwitcherOrientation: portrait (1), outElementsOrientations: {
+    "sceneID:games.corkboard.app-default" = 1;
+}
+2027-01-02 00:38:10.979 Df SpringBoard[26598:11ba2] [com.apple.UIKit:SceneDeactivation] [sceneID:games.corkboard.app-default] Setting deactivation reasons to: 'systemAnimation' for reason: updateAllScenesForBand - Assertion added.
+2027-01-02 00:38:11.235 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] Removing parent scene.
+2027-01-02 00:38:11.262 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:ZStack] Resolved Stack (update(Switcher)) [
+    Highest: ⬇ ,
+    SystemAperture: ⬇ ,
+    BannerItems: ⬇ ,
+    HUD: ⬇ ,
+    TransientOverlayPresentation: ⬇ ,
+    CoverSheet: ⬇ ,
+    Switcher: ownsHomeGesture; FGActive; suppressedBundles: games.corkboard.app->Preferences; suppressedScenes: 1->1,
+    HomeScreen: BG
+]
+2027-01-02 00:38:11.271 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [com.apple.springboard] removing scene: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid: 32914 for reason: didRemoveExternalForegroundApplicationSceneHandle
+2027-01-02 00:38:11.274 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] _removeSceneFromRecents didRemoveExternalForegroundApplicationSceneHandle pid:32914 scene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default now:<empty>
+2027-01-02 00:38:11.337 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x119a3d940; type: MainTransition; transitionID: BF470E1E-FC7E-49D9-8520-4705BC41DFFB; phase: Prepare; animated: YES; fromAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:38:11.393 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x119a3d940; type: MainTransition; transitionID: BF470E1E-FC7E-49D9-8520-4705BC41DFFB; phase: Animate; animated: YES; fromAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:38:11.826 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] rules: (scene setting) REMOVED keyboardFocus environment from scene: sceneID:games.corkboard.app-default
+2027-01-02 00:38:12.304 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x103df5850; type: MainTransition; transitionID: BF470E1E-FC7E-49D9-8520-4705BC41DFFB; phase: Complete; animated: YES; fromAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:38:12.809 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:StatusBarish] Verify background audio activity for games.corkboard.app, Recording: 0
+2027-01-02 00:38:22.619 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:Common] [FBSystemService] Request received from CoreSimulatorBr.26629 to terminate application games.corkboard.app: "Termination requested by simulator host"
+2027-01-02 00:38:22.620 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] SpringBoard requested termination ("Termination requested by simulator host")
+2027-01-02 00:38:22.620 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Now flagged as pending exit for reason: explicit kill request from client
+2027-01-02 00:38:22.620 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Received termination request: <FBSProcessTerminationRequest: 0x600001797440; label: "Termination requested by simulator host"; exceptionCode: "Force Quit (0xFBFBFBFB)"; reportType: (none); explanation: "Termination requested by simulator host">
+2027-01-02 00:38:22.620 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Executing termination request: <FBSProcessTerminationRequest: 0x600001796d00; label: "Termination requested by simulator host"; exceptionCode: "Force Quit (0xFBFBFBFB)"; reportType: (none); explanation: "Termination requested by simulator host">
+2027-01-02 00:38:22.958 Df SpringBoard[26598:1409c] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:32914] Workspace connection invalidated.
+2027-01-02 00:38:22.959 Df SpringBoard[26598:13c19] [com.apple.KeyboardArbiter:Handle] games.corkboard.app(32914) lostConnection (invalidation)
+2027-01-02 00:38:22.965 Df SpringBoard[26598:13c19] [com.apple.KeyboardArbiter:Handle] RX games.corkboard.app(32914) setWindowContextID:0 windowState:Disabled level:0.0
+    focusContext:(null)
+2027-01-02 00:38:23.162 Df SpringBoard[26598:17944] [com.apple.runningboard:monitor] Received state update for 32926 (xpcservice<com.apple.WebKit.WebContent([app<games.corkboard.app((null))>:32914])>{vt hash: 71395982}[uuid:8D6FDF8B-29C7-4137-AD6E-394882DABDDC]{definition:com.apple.WebKit.WebContent[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.163 Df SpringBoard[26598:17944] [com.apple.runningboard:monitor] Received state update for 32926 (xpcservice<com.apple.WebKit.WebContent([app<games.corkboard.app((null))>:32914])>{vt hash: 71395982}[uuid:8D6FDF8B-29C7-4137-AD6E-394882DABDDC]{definition:com.apple.WebKit.WebContent[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.174 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32925 (xpcservice<com.apple.WebKit.Networking([app<games.corkboard.app((null))>:32914])>{vt hash: 114736818}[uuid:6D648292-AA87-4342-95E5-19802D4732E5]{definition:com.apple.WebKit.Networking[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.174 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32925 (xpcservice<com.apple.WebKit.Networking([app<games.corkboard.app((null))>:32914])>{vt hash: 114736818}[uuid:6D648292-AA87-4342-95E5-19802D4732E5]{definition:com.apple.WebKit.Networking[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.203 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.204 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32927 (xpcservice<com.apple.WebKit.GPU([app<games.corkboard.app((null))>:32914])>{vt hash: 223737757}[uuid:4EBB75A0-4554-408A-84B9-37E03B76B3F1]{definition:com.apple.WebKit.GPU[extension][client]}, none-NotVisible
+2027-01-02 00:38:23.304 Df SpringBoard[26598:16a26] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:32914] Workspace assertion invalidated: <NSError: 0x600000e39b00; domain: RBSAssertionErrorDomain; code: 1; "Assertions were invalidated, count = 3.
+26601-26598-710: invalidation reason: 1
+26601-26598-665: invalidation reason: 1
+26601-26598-666: invalidation reason: 1">
+2027-01-02 00:38:23.305 Df SpringBoard[26598:16a26] [com.apple.runningboard:process] Calling process death completion block for handle [app<games.corkboard.app((null))>:32914]
+2027-01-02 00:38:23.305 Df SpringBoard[26598:16a26] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Process exited: <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:frontboard(10) code:force-quit(0xfbfbfbfb)>>.
+2027-01-02 00:38:23.305 Df SpringBoard[26598:16a26] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Setting process task state to: Not Running
+2027-01-02 00:38:23.305 Df SpringBoard[26598:16a26] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:32914] Setting process visibility to: Unknown
+2027-01-02 00:38:23.305 Df SpringBoard[26598:17944] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:32914] Invalidating workspace.
+2027-01-02 00:38:23.306 Df SpringBoard[26598:17944] [com.apple.FrontBoard:ProcessWorkspace] Removing source registration for processHandle: [app<games.corkboard.app((null))>:32914]
+2027-01-02 00:38:23.306 Df SpringBoard[26598:17944] [com.apple.FrontBoard:ProcessScene] [0x6000037ad800:(FBSceneManager):sceneID:games.corkboard.app-default] Invalidated for connection: 0x600000c26d00.
+2027-01-02 00:38:23.306 Df SpringBoard[26598:17944] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x119859240; app<games.corkboard.app>:32914(v103B4)>
+2027-01-02 00:38:23.307 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 32914 (app<games.corkboard.app((null))>, none-NotVisible
+2027-01-02 00:38:23.307 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Workspace] Process exited: <FBApplicationProcess: 0x119859240; app<games.corkboard.app>:32914(v103B4)> -> <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:frontboard(10) code:force-quit(0xfbfbfbfb)>>
+2027-01-02 00:38:23.308 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Application process state changed for games.corkboard.app: (null)
+2027-01-02 00:38:23.312 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] Invalidating scene: (FBSceneManager):sceneID:games.corkboard.app-default
+2027-01-02 00:38:23.312 Df SpringBoard[26598:11ba2] [com.apple.UIKit:SceneDeactivation] No longer tracking: <FBScene: 0x600003eb4300; FBSceneManager:sceneID:games.corkboard.app-default>
+2027-01-02 00:38:23.312 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] scene content state changed: notReady
+2027-01-02 00:38:23.312 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default][1] Scene invalidated.
+2027-01-02 00:38:23.312 E  SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] Ignoring update for invalidated scene: (FBSceneManager):sceneID:games.corkboard.app-default
+2027-01-02 00:38:23.313 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppProtection] <BSCompoundAssertion:0x60000172fbc0> (SBApplicationAppProtectionAssistant: 0x60000170c300 - games.corkboard.app) invalidate acq:0x6000003e0c20 count:1
+2027-01-02 00:38:23.313 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppProtection] Informing <APSystemAppOutlet: 0x600000d15260> that <APApplication: games.corkboard.app> will become background as far as we know
+2027-01-02 00:38:23.313 Df SpringBoard[26598:11ba2] [com.apple.appprotection:framework] All scenes dismissed for <APApplication: games.corkboard.app>
+2027-01-02 00:38:23.316 Df SpringBoard[26598:11ba2] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x6000018e0f40> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationScene: 0x600000cbb210> Tracking scene: <FBScene: 0x600003eb4300; (null):sceneID:games.corkboard.app-default>
+2027-01-02 00:38:23.328 Df SpringBoard[26598:16f15] [com.apple.appprotection:framework] told auth provider games.corkboard.app was dimissed. result:true err:(null)
+2027-01-02 00:38:23.337 Df SpringBoard[26598:16f15] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] games.corkboard.app application state changed to <RBSProcessState| task:none debug:none>
+2027-01-02 00:38:23.339 Df SpringBoard[26598:16f15] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] Ignore becoming background for application without push registration
+2027-01-02 00:38:36.067 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] termination assertion acquired for games.corkboard.app
+2027-01-02 00:38:36.067 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] 0x60000351dd90-SBApplicationIcon Data source did change: <SBApplication: 0x600003d5d3b0; games.corkboard.app> {
+} (SBApplication)
+2027-01-02 00:38:36.218 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] termination assertion released for games.corkboard.app
+2027-01-02 00:38:36.218 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] 0x60000351dd90-SBApplicationIcon Data source did change: <SBApplication: 0x600003d5d3b0; games.corkboard.app> {
+} (SBApplication)
+2027-01-02 00:38:36.307 Df SpringBoard[26598:11ba2] [com.apple.launchservices:progress] Got progress <NSProgress: games.corkboard.app phase=InstallingPlaceholder; state=Waiting; finalPhase=Installing; fractionCompleted=0.000000> for app games.corkboard.app,
+2027-01-02 00:38:36.310 Df SpringBoard[26598:16a26] [com.apple.frontboard.ApplicationLibrary:default] Ignoring install did change unknown placeholder games.corkboard.app
+2027-01-02 00:38:36.319 Df SpringBoard[26598:13c19] [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x6000037c3300> games.corkboard.app file:///Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/3E912E07-9A28-404F-BADE-DD5BD260F4A7/com.apple.mobileinstallation.placeholder/ <games.corkboard.app <placeholder >:1>"
+)
+2027-01-02 00:38:36.319 Df SpringBoard[26598:13c19] [com.apple.frontboard.ApplicationLibrary:observer] -[FBSApplicationLibrary applicationInstallsDidStart:] games.corkboard.app
+2027-01-02 00:38:36.369 Df SpringBoard[26598:13c19] [com.apple.frontboard.ApplicationLibrary:default] Added placeholder: <SBApplicationPlaceholderProxy: 0x600002d66e00; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>
+2027-01-02 00:38:36.379 Df SpringBoard[26598:11ba2] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] App placeholder proxies added: (
+    "<SBApplicationPlaceholderProxy: 0x600002d66e00; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>"
+), currentlyKnownExistingPlaceholders: {
+}
+2027-01-02 00:38:36.380 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:0:1:1:Placeholder add BEGIN
+2027-01-02 00:38:36.385 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] <<SBLeafIcon:0x60000351dd90 [games.corkboard.app]>> Changing active data source: <SBApplicationIcon: 0x60000351dd90; nodeID: games.corkboard.app; bundleID: games.corkboard.app>
+2027-01-02 00:38:36.385 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] <<SBLeafIcon:0x60000351dd90 [games.corkboard.app]>> Changing from data souce: games.corkboard.app to data source:games.corkboard.app.
+2027-01-02 00:38:36.386 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:1:3:1:Created icon for placeholder.
+2027-01-02 00:38:36.392 Df SpringBoard[26598:11ba2] [com.apple.installcoordination:framework] +[IXAppInstallCoordinator removabilityForAppWithIdentity:error:]: Returning locally read removability, PossibleAndAllowed, for identity:[games.corkboard.app/Invalid/[system-defined]]
+2027-01-02 00:38:36.392 Df SpringBoard[26598:11ba2] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] Placeholders added: (
+    "<SBApplicationPlaceholder: 0x600000cebf00; bundleIdentifier: games.corkboard.app; displayName: Corkboard; progress: 0%; state: Waiting; canPromote?: YES; canCancel?: YES>"
+), modified: (
+), removed: (null)
+2027-01-02 00:38:36.394 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:2:3:1:Reloading icon image.
+2027-01-02 00:38:36.396 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:2:3:1:Reloading icon image.
+2027-01-02 00:38:36.500 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] termination assertion acquired for games.corkboard.app
+2027-01-02 00:38:36.532 Df SpringBoard[26598:18216] [com.apple.launchservices:appinstallation] LaunchServices observer: MetadataUpdate (
+    "games.corkboard.app"
+)
+2027-01-02 00:38:36.685 Df SpringBoard[26598:18216] [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
+    "<LSApplicationProxy: 0x6000037cedc0> games.corkboard.app file:///Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/3E912E07-9A28-404F-BADE-DD5BD260F4A7/com.apple.mobileinstallation.placeholder/ <games.corkboard.app <placeholder >:1>"
+)
+2027-01-02 00:38:36.711 Df SpringBoard[26598:18216] [com.apple.frontboard.ApplicationLibrary:observer] -[FBSApplicationLibrary applicationInstallsDidStart:] games.corkboard.app
+2027-01-02 00:38:36.712 Df SpringBoard[26598:18216] [com.apple.launchservices:appinstallation] LaunchServices observer: Will install (
+    "<LSApplicationProxy: 0x6000037cb600> games.corkboard.app file:///Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/3E912E07-9A28-404F-BADE-DD5BD260F4A7/App.app/ <games.corkboard.app <installed >:0>"
+)
+2027-01-02 00:38:36.714 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:2:3:1:Reloading icon image.
+2027-01-02 00:38:36.716 Df SpringBoard[26598:18216] [com.apple.frontboard.ApplicationLibrary:observer] -[FBSApplicationLibrary applicationsWillInstall:] games.corkboard.app
+2027-01-02 00:38:38.257 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] termination assertion released for games.corkboard.app
+2027-01-02 00:38:38.315 Df SpringBoard[26598:11ba2] [com.apple.launchservices:progress] Unpublishing progress block called for app games.corkboard.app
+2027-01-02 00:38:38.316 Df SpringBoard[26598:18225] [com.apple.launchservices:progress] #LSInstallProgressList remove subscriber: <_NSProgressSubscriber: 0x600000de2be0> publishingString: games.corkboard.app
+2027-01-02 00:38:38.325 Df SpringBoard[26598:16f15] [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
+    "<LSApplicationProxy: 0x6000037c3300> games.corkboard.app file:///Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/45EDF088-9E6D-4C75-8E7E-FEFDBBEEAA11/Corkboard.app/ <games.corkboard.app <installed >:0>"
+)
+2027-01-02 00:38:38.462 Df SpringBoard[26598:16f15] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x6000037a8e40> games.corkboard.app file:///Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Bundle/Application/45EDF088-9E6D-4C75-8E7E-FEFDBBEEAA11/Corkboard.app/ <games.corkboard.app <installed >:0>
+2027-01-02 00:38:38.463 Df SpringBoard[26598:16f15] [com.apple.frontboard.ApplicationLibrary:observer] -[FBSApplicationLibrary applicationsDidInstall:] games.corkboard.app
+2027-01-02 00:38:38.464 Df SpringBoard[26598:16f15] [com.apple.frontboard.ApplicationLibrary:default] Removed placeholder: <SBApplicationPlaceholderProxy: 0x600002d66e00; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>
+2027-01-02 00:38:38.464 Df SpringBoard[26598:16f15] [com.apple.frontboard.ApplicationLibrary:default] Regenerating application games.corkboard.app due to bundle path mismatch
+2027-01-02 00:38:38.465 Df SpringBoard[26598:16f15] [com.apple.frontboard.ApplicationLibrary:default] Removed application: <SBApplicationInfo: 0x103ea4630; games.corkboard.app (Corkboard)>
+2027-01-02 00:38:38.467 Df SpringBoard[26598:16f15] [com.apple.frontboard.ApplicationLibrary:default] Added application: <SBApplicationInfo: 0x119a4f8f0; games.corkboard.app (Corkboard)>
+2027-01-02 00:38:38.468 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:FileManifest] Applications were replaced. Updating launch images for: (
+    "games.corkboard.app"
+)
+2027-01-02 00:38:38.470 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:FileManifest] [games.corkboard.app] Group games.corkboard.app - {DEFAULT GROUP} deleting container with no valid snapshots: /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/CD37470E-F5CD-4F21-A08B-F846D2E15201/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}
+2027-01-02 00:38:38.471 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] group isn't valid. removing from snapshotGroupsByID and will be culled later: <XBApplicationSnapshotGroup: 0x600000373e40; identifier: games.corkboard.app - {DEFAULT GROUP}>
+2027-01-02 00:38:38.471 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:FileManifest] games.corkboard.app Manifest is empty; purging everything at /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/CD37470E-F5CD-4F21-A08B-F846D2E15201/Library/SplashBoard/Snapshots
+2027-01-02 00:38:38.480 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:Capture] Processing launch request <XBLaunchStateRequest: 0x600002983e90> for app: games.corkboard.app.
+2027-01-02 00:38:38.481 Df SpringBoard[26598:16f15] [com.apple.SplashBoard:Capture] Processing launch request <XBLaunchStateRequest: 0x600002982680> for app: games.corkboard.app.
+2027-01-02 00:38:38.481 Df SpringBoard[26598:13c19] [com.apple.SplashBoard:Capture] Asynchronously generating image data for request: <XBLaunchStateRequest: 0x600002983e90; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 00:38:38.645 Df SpringBoard[26598:1820c] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x600002983e90; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 00:38:38.646 Df SpringBoard[26598:13c19] [com.apple.SplashBoard:Capture] Asynchronously generating image data for request: <XBLaunchStateRequest: 0x600002982680; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 00:38:38.647 Df SpringBoard[26598:1822c] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x119f26300; …076E998B533B> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/CD37470E-F5CD-4F21-A08B-F846D2E15201/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/AC760B46-1AED-4506-87AF-076E998B533B@3x.ktx
+2027-01-02 00:38:38.700 Df SpringBoard[26598:18225] [com.apple.UserNotifications:DataProviderFactory] [games.corkboard.app] Application installed using default data provider
+2027-01-02 00:38:38.702 Df SpringBoard[26598:18225] [com.apple.UserNotifications:Settings] Getting sectionInfos for section identifiers: {(
+    "games.corkboard.app"
+)}
+2027-01-02 00:38:38.703 Df SpringBoard[26598:16a26] [com.apple.UserNotifications:Settings] [{(
+    "games.corkboard.app"
+)}] Got section infos [ hasResult: 1 ]
+2027-01-02 00:38:38.812 Df SpringBoard[26598:16a26] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x600002982680; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {402, 874}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 00:38:38.813 Df SpringBoard[26598:1822c] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x600002c24b00> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x103da5b50; …5437E9E3DCFC> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2/data/Containers/Data/Application/CD37470E-F5CD-4F21-A08B-F846D2E15201/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/03DF6481-07E9-46D0-9B17-5437E9E3DCFC@3x.ktx
+2027-01-02 00:38:40.598 Df SpringBoard[26598:18225] [com.apple.FrontBoard:Common] [FBSystemService] Request received from CoreSimulatorBr.26629 to terminate application games.corkboard.app: "Termination requested by simulator host"
+2027-01-02 00:38:41.463 Df SpringBoard[26598:18225] [com.apple.FrontBoard:Common] [FBSystemService][0x91b3] Received request to open "games.corkboard.app" from CoreSimulatorBr:26629.
+2027-01-02 00:38:41.463 Df SpringBoard[26598:18225] [com.apple.FrontBoard:Common] [FBSystemService][0x91b3] Activation request for games.corkboard.app contained LSCacheGUID D8FB6533-C5E0-4911-B1FC-96B6DB8B8B87 and LSSequenceNumber 716.
+2027-01-02 00:38:41.464 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Common] [FBSystemService][0x91b3] Activation request for games.corkboard.app will wait 10.00s for app availability, with retry every 2.00s.
+2027-01-02 00:38:41.464 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Common] [FBSystemService][0x91b3] Attempting activation of games.corkboard.app with {UUID: D8FB6533-C5E0-4911-B1FC-96B6DB8B8B87, Sequence: 716} vs {UUID: D8FB6533-C5E0-4911-B1FC-96B6DB8B8B87, Sequence: 716}
+2027-01-02 00:38:41.464 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Workspace] Received trusted open application request for "games.corkboard.app" from <FBProcess: 0x103cc16b0; osservice<com.apple.CoreSimulator.bridge>:26629(vD225)>.
+2027-01-02 00:39:06.506 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] <SBFullScreenSwitcherLiveContentOverlayCoordinator: 0x600002d09680> Removing SwitcherScene overlay for: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>, animated: NO
+2027-01-02 00:39:06.561 Df SpringBoard[26598:11ba2] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] App placeholder proxies installed: (
+    "<SBApplicationPlaceholderProxy: 0x600002d66e00; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>"
+)
+2027-01-02 00:39:06.561 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:4:1:1:Placeholder remove BEGIN
+2027-01-02 00:39:06.561 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Widgets] handleRemovedDataSource:<SBApplication: 0x600003d5d3b0; games.corkboard.app> {
+} ofIcon:<SBApplicationIcon: 0x60000351dd90; nodeID: games.corkboard.app; bundleID: games.corkboard.app>
+2027-01-02 00:39:06.562 Df SpringBoard[26598:11ba2] [com.apple.appinstallation:TransactionLog] games.corkboard.app/Unknown Persona:10:11:3:1:Application replaced
+2027-01-02 00:39:06.568 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Installed apps did change.
+Added: {(
+)}
+Removed: {(
+)}
+Replaced: {(
+    "games.corkboard.app"
+)}
+Updated: (null)
+2027-01-02 00:39:06.575 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Widgets] handleRemovedDataSource:<SBApplicationPlaceholder: 0x600000cebf00; bundleIdentifier: games.corkboard.app; displayName: Corkboard; progress: 100%; state: Finished> ofIcon:<SBApplicationIcon: 0x60000351dd90; nodeID: games.corkboard.app; bundleID: games.corkboard.app>
+2027-01-02 00:39:06.576 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] <<SBLeafIcon:0x60000351dd90 [games.corkboard.app]>> Changing active data source: <SBApplicationIcon: 0x60000351dd90; nodeID: games.corkboard.app; bundleID: games.corkboard.app>
+2027-01-02 00:39:06.577 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] <<SBLeafIcon:0x60000351dd90 [games.corkboard.app]>> Changing from data souce: games.corkboard.app to data source:games.corkboard.app.
+2027-01-02 00:39:06.577 Df SpringBoard[26598:11ba2] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] Placeholders added: (null), modified: (null), removed: (
+    "<SBApplicationPlaceholder: 0x600000cebf00; bundleIdentifier: games.corkboard.app; displayName: Corkboard; progress: 100%; state: Finished>"
+)
+2027-01-02 00:39:06.800 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Executing request: <SBMainWorkspaceTransitionRequest: 0x600003302e40; eventLabel: OpenApplication(sceneID:games.corkboard.app-default)ForRequester(CoreSimulatorBr.26629); display: Main; source: FBSystemService>
+2027-01-02 00:39:06.804 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Common] [FBWorkspaceEvent] Executing: <FBWorkspaceEvent: 0x600000413f40; OpenApplication(sceneID:games.corkboard.app-default)ForRequester(CoreSimulatorBr.26629)>
+2027-01-02 00:39:06.816 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [SwitcherOrientation] outSwitcherOrientation: portrait (1), outElementsOrientations: {
+    "sceneID:games.corkboard.app-default" = 1;
+}
+2027-01-02 00:39:06.821 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Transaction] Running <SBAppToAppWorkspaceTransaction: 0x103d7a5d0> for transition request:
+<SBMainWorkspaceTransitionRequest: 0x600003302e40; eventLabel: OpenApplication(sceneID:games.corkboard.app-default)ForRequester(CoreSimulatorBr.26629); display: Main; source: FBSystemService> {
+    applicationContext = <SBWorkspaceApplicationSceneTransitionContext: 0x119a2edc0; background: NO> entities = {
+        SBLayoutRolePrimary = <SBDeviceApplicationSceneEntity: 0x600002244f00; ID: sceneID:games.corkboard.app-default; layoutRole: primary>;
+    };
+}
+2027-01-02 00:39:06.824 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Generating initialization context on main thread for: games.corkboard.app
+2027-01-02 00:39:06.825 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] Asked to bootstrap a new process with identity: app<games.corkboard.app((null))>
+2027-01-02 00:39:06.825 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] Creating process (sync=true) with identity: app<games.corkboard.app((null))>
+2027-01-02 00:39:06.826 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:ProcessWorkspace] Created <FBWorkspace: 0x600003050cf0; <FBApplicationProcess: 0x103e8fcf0; app<games.corkboard.app>:<invalid>>>
+2027-01-02 00:39:06.826 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] Bootstrapping app<games.corkboard.app> with intent foreground-interactive
+2027-01-02 00:39:07.052 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] <SBFullScreenSwitcherLiveContentOverlayCoordinator: 0x600002d09680> Adding SwitcherScene overlay for: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>, animated: YES
+2027-01-02 00:39:07.159 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:ZStack] _updatePreferences <Switcher>: {
+    associatedSceneIdentifiersToSuppressInSystemAperture: (
+        sceneID:games.corkboard.app-default
+    );
+    associatedBundleIdentifiersToSuppressInSystemAperture: (
+        games.corkboard.app
+    );
+}
+2027-01-02 00:39:07.159 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:SystemApertureController] Invalidating promoted elements with coversheet suppression NO liquid detection suppression NO proximity reader suppression NO system chrome suppression NO bundleIDs {(
+    "games.corkboard.app"
+)} sceneIds {(
+    "sceneID:games.corkboard.app-default"
+)}
+2027-01-02 00:39:07.159 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:ZStack] Resolved Stack (update(Switcher)) [
+    Highest: ⬇ ,
+    SystemAperture: ⬇ ,
+    BannerItems: ⬇ ,
+    HUD: ⬇ ,
+    TransientOverlayPresentation: ⬇ ,
+    CoverSheet: ⬇ ,
+    Switcher: ownsHomeGesture; FGActive; suppressedBundles: Preferences->games.corkboard.app; suppressedScenes: 1->1,
+    HomeScreen: BG
+]
+2027-01-02 00:39:07.161 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:TraitsArbiter] [DeviceSceneHandle] Did set interfaceOrientation[1] on scene with identifier[sceneID:games.corkboard.app-default]
+2027-01-02 00:39:07.161 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:ContinuitySession] modifying scene setting userInterfaceStyle to Light displayIdentity: Main forSceneManagers: Main <SBDeviceApplicationSceneHandle: 0x103efe230; sceneID: sceneID:games.corkboard.app-default; scenePointer: 0x0>
+2027-01-02 00:39:07.161 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] No capture application found for the games.corkboard.app, launchCameraCapture: NO, isCaptureApplication: NO
+2027-01-02 00:39:07.168 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBSceneReadySwitcherModifierEvent: 0x600000e61860; type: SceneReady; appLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main> {
+    configuration = full;
+    environment = main;
+    centerConfiguration = undefined;
+    preferredDisplayOrdinal = 0;
+    continuousExposeIdentifier = games.corkboard.app;
+    layoutItems = {
+        primary = <SBDisplayItem: 0x60000180cc40; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>;
+    }
+}>
+2027-01-02 00:39:07.170 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Process] Asked to bootstrap a new process with identity: app<games.corkboard.app((null))>
+2027-01-02 00:39:07.170 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Process] Did not create a new process: A pending process for app<games.corkboard.app((null))> already exists.
+2027-01-02 00:39:08.191 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:35888] Bootstrap success!
+2027-01-02 00:39:08.196 Df SpringBoard[26598:18b43] [com.apple.runningboard:process] Hit the server for a process handle 72ae53f00008c30 that resolved to: [app<games.corkboard.app((null))>:35888]
+2027-01-02 00:39:08.196 Df SpringBoard[26598:18b36] [com.apple.runningboard:process] Hit the server for a process handle 72ae53f00008c30 that resolved to: [app<games.corkboard.app((null))>:35888]
+2027-01-02 00:39:08.197 Df SpringBoard[26598:18b43] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:08.197 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:35888] Setting process task state to: Running
+2027-01-02 00:39:08.197 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:35888] Setting process visibility to: Foreground
+2027-01-02 00:39:08.197 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Registering event dispatcher after bootstrap
+2027-01-02 00:39:08.198 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Initial launch state: FV-Focal[100].
+2027-01-02 00:39:08.198 Df SpringBoard[26598:18b36] [com.apple.runningboard:process] Starting death monitoring for handle [app<games.corkboard.app((null))>:35888]
+2027-01-02 00:39:08.199 Df SpringBoard[26598:18b36] [com.apple.FrontBoard:Process] Adding: <FBApplicationProcess: 0x103e8fcf0; app<games.corkboard.app>:35888(v11B64)>
+2027-01-02 00:39:08.282 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 00:39:08.285 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Initialized with connection: 0x600000e5adc0.
+2027-01-02 00:39:08.286 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Registered new scene: <FBUIApplicationWorkspaceScene: 0x6000037c2d00; (FBSceneManager):sceneID:games.corkboard.app-default> (fromRemnant = 0)
+2027-01-02 00:39:08.286 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default][1] Scene activated.
+2027-01-02 00:39:08.286 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Workspace interruption policy did change: reconnect
+2027-01-02 00:39:08.300 Df SpringBoard[26598:11ba2] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001791fc0> Created with presentation environment: <0x600000ea1890:<_UISceneKeyboardProxyLayerForwardingPresentationScene: 0x600000ea1890> Tracking scene: <FBScene: 0x600003ebee00; FBSceneManager:sceneID:games.corkboard.app-default>>
+2027-01-02 00:39:08.302 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppProtection] <BSCompoundAssertion:0x60000172fbc0> (SBApplicationAppProtectionAssistant: 0x60000170c300 - games.corkboard.app) acquire for reason:NULL scene acq:0x60000036f360 count:1
+2027-01-02 00:39:08.305 Df SpringBoard[26598:16f15] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:08.309 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppProtection] Informing <APSystemAppOutlet: 0x600000d15260> that <APApplication: games.corkboard.app> will become foreground visible
+2027-01-02 00:39:08.310 Df SpringBoard[26598:11ba2] [com.apple.appprotection:framework] scene will become FG visible for <APApplication: games.corkboard.app>
+2027-01-02 00:39:08.313 Df SpringBoard[26598:11ba2] [com.apple.appprotection:framework] auth result for <APApplication: games.corkboard.app>: true (null)
+2027-01-02 00:39:08.319 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [com.apple.springboard] didAddExternalForegroundApplicationSceneHandle pid:35888 scene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default now:<recentPIDs: [35888]; recentSceneIdentityTokensByPID: {35888: [com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default]}>
+2027-01-02 00:39:08.321 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] didAddExternalForegroundApplicationSceneHandle pid:35888 scene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default now:<recentPIDs: [35888]; recentSceneIdentityTokensByPID: {35888: [com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default]}>
+2027-01-02 00:39:08.324 Df SpringBoard[26598:11ba2] [com.apple.UIKit:SceneDeactivation] Now tracking: <FBScene: 0x600003ebee00; FBSceneManager:sceneID:games.corkboard.app-default>
+2027-01-02 00:39:08.328 Df SpringBoard[26598:11ba2] [com.apple.UIKit:SceneDeactivation] [sceneID:games.corkboard.app-default] Setting deactivation reasons to: 'systemAnimation' for reason: scene settings update - settings are eligible for deactivation reasons.
+2027-01-02 00:39:08.332 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] scene content state changed: preparing
+2027-01-02 00:39:08.346 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Scene lifecycle state did change: Foreground
+2027-01-02 00:39:08.347 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Scene state did change: FV-Focal[100].
+2027-01-02 00:39:08.359 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Workspace state did change: XX-None[0] --> FV-Focal[100] (assertion acquired).
+2027-01-02 00:39:08.366 Df SpringBoard[26598:18b36] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:08.516 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x119921f80; type: MainTransition; transitionID: CA6F9668-8D35-428A-862B-CF44A91D118C; phase: Prepare; animated: YES; fromAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; fromAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:39:08.534 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x119921f80; type: MainTransition; transitionID: CA6F9668-8D35-428A-862B-CF44A91D118C; phase: Animate; animated: YES; fromAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; fromAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:39:08.554 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Application process state changed for games.corkboard.app: <SBApplicationProcessState: 0x6000003f37a0; pid: 35888; taskState: Running; visibility: Foreground>
+2027-01-02 00:39:08.558 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Icon] 0x60000351dd90-SBApplicationIcon Data source did change: <SBApplication: 0x600003d34870; games.corkboard.app> {
+    processState = <SBApplicationProcessState: 0x6000003f37a0; pid: 35888; taskState: Running; visibility: Foreground>;
+} (SBApplication)
+2027-01-02 00:39:08.563 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 00:39:08.945 Df SpringBoard[26598:11ba2] [com.apple.UIKit:SceneDeactivation] [sceneID:games.corkboard.app-default] Setting deactivation reasons to: '(none)' for reason: updateAllScenesForBand - Assertion removed.
+2027-01-02 00:39:09.303 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x103c38d20; type: MainTransition; transitionID: CA6F9668-8D35-428A-862B-CF44A91D118C; phase: Complete; animated: YES; fromAppLayout: <SBAppLayout: 0x600002d68280; primary: com.apple.Preferences:default; environment: main>; toAppLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main>; fromAppLayoutWantsExclusiveForeground: YES; pendingTermination: {(
+)}; morphingPIPLayoutRole: undefined; previousDesktopItems: {(
+)}>
+2027-01-02 00:39:10.038 Df SpringBoard[26598:1822b] [com.apple.UserNotifications:Settings] [games.corkboard.app] Foreground app will not request ephemeral notifications isAppClip: NO wantsEphemeral notifications: NO
+2027-01-02 00:39:10.040 Df SpringBoard[26598:1822c] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] games.corkboard.app application state changed to <RBSProcessState| task:running-active debug:none endowmentNamespace:[
+	com.apple.frontboard.visibility
+	]>
+2027-01-02 00:39:10.042 Df SpringBoard[26598:1822c] [com.apple.UserNotifications:RemoteNotifications] [games.corkboard.app] Ignore becoming foreground for application without push registration
+2027-01-02 00:39:10.495 Df Corkboard[35888:18b7c] [com.apple.xpc:connection] [0x10cd04db0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2027-01-02 00:39:10.508 A  Corkboard[35888:18b7d] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2027-01-02 00:39:10.509 Df Corkboard[35888:18b7c] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2027-01-02 00:39:10.509 Df Corkboard[35888:18b7c] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2027-01-02 00:39:10.510 Df Corkboard[35888:18b7c] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002104230>
+2027-01-02 00:39:10.511 Df Corkboard[35888:18b7c] [com.apple.runningboard:connection] Initializing connection
+2027-01-02 00:39:10.511 Df Corkboard[35888:18b7c] [com.apple.runningboard:process] Removing all cached process handles
+2027-01-02 00:39:10.511 Df Corkboard[35888:18b7e] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2027-01-02 00:39:10.512 Df Corkboard[35888:18b7c] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2027-01-02 00:39:10.513 Df Corkboard[35888:18b7c] [com.apple.xpc:connection] [0x10cd04c80] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2027-01-02 00:39:10.515 A  Corkboard[35888:18b7f] (RunningBoardServices) didChangeInheritances
+2027-01-02 00:39:10.518 Df Corkboard[35888:18b7e] [com.apple.runningboard:connection] Handshake succeeded
+2027-01-02 00:39:10.518 Df Corkboard[35888:18b7e] [com.apple.runningboard:connection] Identity resolved as app<games.corkboard.app((null))>
+2027-01-02 00:39:10.519 Df Corkboard[35888:18b7c] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002104230>
+2027-01-02 00:39:10.520 Df Corkboard[35888:18b7c] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001701a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1871 (elapsed = 0).
+2027-01-02 00:39:10.520 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2027-01-02 00:39:10.532 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2027-01-02 00:39:10.533 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2027-01-02 00:39:10.534 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2027-01-02 00:39:10.534 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2027-01-02 00:39:10.538 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2027-01-02 00:39:10.539 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2027-01-02 00:39:10.539 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2027-01-02 00:39:10.540 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2027-01-02 00:39:10.541 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2027-01-02 00:39:10.541 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2027-01-02 00:39:10.542 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2027-01-02 00:39:10.543 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2027-01-02 00:39:10.543 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2027-01-02 00:39:10.543 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2027-01-02 00:39:10.544 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2027-01-02 00:39:10.545 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2027-01-02 00:39:10.546 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2027-01-02 00:39:10.548 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2027-01-02 00:39:10.549 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2027-01-02 00:39:10.550 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2027-01-02 00:39:10.550 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2027-01-02 00:39:10.551 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2027-01-02 00:39:10.551 Df Corkboard[35888:18b7c] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2027-01-02 00:39:10.643 Df Corkboard[35888:18b4f] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-02 00:39:10.644 Df Corkboard[35888:18b7c] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-02 00:39:10.645 Df Corkboard[35888:18b7c] [com.apple.xpc:connection] [0x10cc07700] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-02 00:39:10.650 Df SpringBoard[26598:16f15] [com.apple.SpringBoard:Common] Fetching initialization context for: games.corkboard.app
+2027-01-02 00:39:10.650 Df SpringBoard[26598:16f15] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 00:39:10.650 Df SpringBoard[26598:16f15] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 00:39:10.663 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2027-01-02 00:39:10.664 Df Corkboard[35888:18b4f] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2027-01-02 00:39:10.665 Df Corkboard[35888:18b4f] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2027-01-02 00:39:10.666 Df Corkboard[35888:18b4f] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2027-01-02 00:39:10.669 Df Corkboard[35888:18b4f] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000210920; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2027-01-02 00:39:10.670 Df Corkboard[35888:18b4f] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008090 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2027-01-02 00:39:10.670 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Connection established.
+2027-01-02 00:39:10.670 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] created proxy of <BSXPCServiceConnectionProxy<FBSWorkspaceServiceServerInterface>: 0x600002a45960>
+2027-01-02 00:39:10.670 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:Process] [app<games.corkboard.app>:35888] Connection to remote process established!
+2027-01-02 00:39:10.671 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Sending scene action [Logical Activate][0x3085] to process 0x103e8fcf0 (watchdog: 597.53s)
+2027-01-02 00:39:10.671 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Sending scene create.
+2027-01-02 00:39:10.672 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Application process state changed for games.corkboard.app: <SBApplicationProcessState: 0x6000003f6000; pid: 35888; taskState: Running; visibility: Foreground>
+2027-01-02 00:39:10.673 Df Corkboard[35888:18b4f] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003008090 com.apple.frontboard.systemappservices> sent handshake
+2027-01-02 00:39:10.673 Df Corkboard[35888:18b7e] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2027-01-02 00:39:10.674 Df SpringBoard[26598:16f15] [com.apple.FrontBoard:ProcessWorkspace] received incoming handshake : process=<FBApplicationProcess: 0x103e8fcf0; app<games.corkboard.app>:35888(v11B64); taskState: Running; visibility: Foreground> remote=<BSAuditToken: 0x6000018e0c00; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 35888; ASID: 100016; PIDVersion: 72548> remnants=0
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025a340-com.apple.SpringBoard.SceneWorkspace.PrototypeTools] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000252660-com.apple.SpringBoard.SceneWorkspace.DruidUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000255800-com.apple.SpringBoard.SceneWorkspace.FullKeyboardAccessUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x6000002588a0-com.apple.SpringBoard.SceneWorkspace.SiriHUD] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025a7e0-com.apple.SpringBoard.SceneWorkspace.AudioHUD] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.674 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x6000002598a0-com.apple.SpringBoard.SceneWorkspace.PerfPowerHUD] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000243e20-com.apple.SpringBoard.SceneWorkspace.InputUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025a6c0-com.apple.SpringBoard.SceneWorkspace.GlitchHUD] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000252b20-com.apple.SpringBoard.SceneWorkspace.AssistiveTouchUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000243ca0-com.apple.SpringBoard.SceneWorkspace.OverlayUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025a6e0-com.apple.SpringBoard.SceneWorkspace.VoiceControlUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025b7a0-com.apple.SpringBoard.SceneWorkspace.EyedropperUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025aa20-com.apple.SpringBoard.SceneWorkspace.InternalPerfPowerHUD] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df Corkboard[35888:18b7e] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x60000025a140-com.apple.SpringBoard.SceneWorkspace.Moments] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x600000252c80-com.apple.SpringBoard.SceneWorkspace.AccessibilityUIServerUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.675 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] SceneWorkspaceDelegate[0x6000002559c0-com.apple.SpringBoard.SceneWorkspace.LiveTranscriptionUI] client did connect with handshake: <FBSceneClientHandshake:0x600000406fe0; [app<games.corkboard.app((null))>:35888] remnants=0>
+2027-01-02 00:39:10.683 Df Corkboard[35888:18b4f] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000209f40>
+2027-01-02 00:39:10.692 Df Corkboard[35888:18b7e] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2027-01-02 00:39:10.693 Df Corkboard[35888:18b7e] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2027-01-02 00:39:10.693 Df Corkboard[35888:18b7e] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2027-01-02 00:39:10.698 Df Corkboard[35888:18b4f] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10cd0aab0> for initial
+2027-01-02 00:39:10.699 Df Corkboard[35888:18b4f] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10cd0aab0> for CADisplay KVO
+2027-01-02 00:39:10.702 Df Corkboard[35888:18b4f] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2027-01-02 00:39:10.703 Df Corkboard[35888:18b4f] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2027-01-02 00:39:10.762 Df Corkboard[35888:18b4f] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-02 00:39:10.893 Df Corkboard[35888:18b4f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-02 00:39:10.900 Df Corkboard[35888:18b4f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-02 00:39:10.905 Df Corkboard[35888:18b4f] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-02 00:39:10.934 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2027-01-02 00:39:10.977 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2027-01-02 00:39:11.005 Df Corkboard[35888:18b4f] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2027-01-02 00:39:11.005 Df Corkboard[35888:18b4f] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2027-01-02 00:39:11.005 Df Corkboard[35888:18b4f] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2027-01-02 00:39:11.062 Df SpringBoard[26598:16f15] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:11.142 Df Corkboard[35888:18b4f] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2027-01-02 00:39:11.145 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2027-01-02 00:39:11.146 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.148 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.149 Df Corkboard[35888:18b4f] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002911ea0>; with scene: <UIWindowScene: 0x10c909bf0>
+2027-01-02 00:39:11.149 Df Corkboard[35888:18b4f] [com.apple.BacklightServices:scenes] 0x600000c12100 setDelegate:<0x600000c12880 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:games.corkboard.app-default
+2027-01-02 00:39:11.150 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.150 Df Corkboard[35888:18b4f] [com.apple.UIKit:EventDeferring] [0x600002911f80] Initialized with scene: <UIWindowScene: 0x10c909bf0>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000218f60>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2027-01-02 00:39:11.151 Df Corkboard[35888:18b4f] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-02 00:39:11.151 Df Corkboard[35888:18b4f] [com.apple.xpc:connection] [0x10cc07bc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-02 00:39:11.154 Df Corkboard[35888:18b7c] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2027-01-02 00:39:11.154 Df Corkboard[35888:18b4f] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610660; process scope; status: none> was:none
+2027-01-02 00:39:11.156 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-02 00:39:11.157 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.158 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.161 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.164 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.165 Df Corkboard[35888:18b4f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 3BC95366-119C-481E-BE9B-8BD6881B4491
+2027-01-02 00:39:11.165 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2027-01-02 00:39:11.165 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2027-01-02 00:39:11.166 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2027-01-02 00:39:11.166 Df Corkboard[35888:18b4f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2027-01-02 00:39:11.167 Df Corkboard[35888:18b7c] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2027-01-02 00:39:11.168 Df Corkboard[35888:18b7c] [com.apple.xpc:session] [0x600002105680] Session created.
+2027-01-02 00:39:11.168 Df Corkboard[35888:18b7c] [com.apple.xpc:session] [0x600002105680] Session created from connection [0x10ca08360]
+2027-01-02 00:39:11.168 Df Corkboard[35888:18b7c] [com.apple.xpc:connection] [0x10ca08360] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2027-01-02 00:39:11.168 Df Corkboard[35888:18b7c] [com.apple.xpc:session] [0x600002105680] Session activated
+2027-01-02 00:39:11.168 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.172 Df SpringBoard[26598:18b2c] [com.apple.FrontBoard:ProcessScene] [0x6000037c2d00:(FBSceneManager):sceneID:games.corkboard.app-default] Scene action [Logical Activate][0x3085] completed with success: 1
+2027-01-02 00:39:11.173 Df Corkboard[35888:18b4f] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [B8AE3426-899E-4DB1-9B2E-5F1059EE7701] (reporting strategy default)>
+2027-01-02 00:39:11.173 Df Corkboard[35888:18b4f] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [C5919BCD-FD1D-4BDF-9586-F5AB1079EF13] (reporting strategy default)>
+2027-01-02 00:39:11.173 Df Corkboard[35888:18b4f] [com.apple.network:activity] Set activity <nw_activity 50:1 [B8AE3426-899E-4DB1-9B2E-5F1059EE7701] (reporting strategy default)> as the global parent
+2027-01-02 00:39:11.173 Df Corkboard[35888:18b4f] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2027-01-02 00:39:11.173 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] scene content state changed: ready
+2027-01-02 00:39:11.174 Df Corkboard[35888:18b4f] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001701a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1871 (elapsed = 0), _expireHandler: (null)
+2027-01-02 00:39:11.174 Df Corkboard[35888:18b4f] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002104230> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001701a80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1871 (elapsed = 0))
+2027-01-02 00:39:11.174 Df Corkboard[35888:18b4f] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002104230> for task identifier: 1
+2027-01-02 00:39:11.176 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] Setting parent scene: (FBSceneManager):com.apple.springboard
+2027-01-02 00:39:11.176 Df Corkboard[35888:18b4f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 3BC95366-119C-481E-BE9B-8BD6881B4491
+2027-01-02 00:39:11.177 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] propagating 5 settings from (FBSceneManager):com.apple.springboard
+2027-01-02 00:39:11.180 A  Corkboard[35888:18b7c] (RunningBoardServices) didChangeInheritances
+2027-01-02 00:39:11.181 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.182 Df SpringBoard[26598:16f15] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:11.183 Df Corkboard[35888:18b4f] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c909bf0> (3BC95366-119C-481E-BE9B-8BD6881B4491)
+2027-01-02 00:39:11.183 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] Removing parent scene.
+2027-01-02 00:39:11.183 Df Corkboard[35888:18b4f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 3BC95366-119C-481E-BE9B-8BD6881B4491
+2027-01-02 00:39:11.184 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2027-01-02 00:39:11.184 Df Corkboard[35888:18b4f] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2027-01-02 00:39:11.184 Df Corkboard[35888:18b4f] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2027-01-02 00:39:11.186 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] Setting parent scene: (FBSceneManager):com.apple.springboard
+2027-01-02 00:39:11.186 Df Corkboard[35888:18b4f] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-02 00:39:11.187 Df SpringBoard[26598:11ba2] [com.apple.FrontBoard:Scene] [(FBSceneManager):sceneID:games.corkboard.app-default] propagating 5 settings from (FBSceneManager):com.apple.springboard
+2027-01-02 00:39:11.189 Df Corkboard[35888:18b4f] [com.apple.xpc:connection] [0x10cd0b7c0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2027-01-02 00:39:11.190 A  Corkboard[35888:18b7c] (RunningBoardServices) didChangeInheritances
+2027-01-02 00:39:11.194 Df SpringBoard[26598:16f15] [com.apple.KeyboardArbiter:Handle] RX games.corkboard.app(35888) startArbitration
+    expectedState:(null)
+    focusContext:(null)
+    hostingPIDs:() usingFence:Y withSuppression:0
+2027-01-02 00:39:11.197 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:AppSwitcher] [Main (EmbeddedDisplay)] dispatch event:
+<SBSceneReadySwitcherModifierEvent: 0x600000db4630; type: SceneReady; appLayout: <SBAppLayout: 0x600002c67300; primary: games.corkboard.app:default; environment: main> {
+    configuration = full;
+    environment = main;
+    centerConfiguration = undefined;
+    preferredDisplayOrdinal = 0;
+    continuousExposeIdentifier = games.corkboard.app;
+    layoutItems = {
+        primary = <SBDisplayItem: 0x60000180cc40; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>;
+    }
+}>
+2027-01-02 00:39:11.197 Df Corkboard[35888:18b4f] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2027-01-02 00:39:11.198 Df SpringBoard[26598:16f15] [com.apple.KeyboardArbiter:Events] set focusRequestedHandle:<games.corkboard.app focus:(null) run:Y hosting:() level:0 active:N wantedState:Disabled #suppr:0 iavHeight:0 onScreen:N>
+2027-01-02 00:39:11.200 Df SpringBoard[26598:1822c] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:11.236 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:Common] Front display did change: <SBApplication: 0x600003d34870; games.corkboard.app>
+2027-01-02 00:39:11.259 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2027-01-02 00:39:11.259 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for non-key-window scene responder: <(null): 0x0; > force:Y
+2027-01-02 00:39:11.259 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <(null): 0x0; >, automaticKeyboard: 0, force: 1
+2027-01-02 00:39:11.259 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
+2027-01-02 00:39:11.259 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
+2027-01-02 00:39:11.260 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 0, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
+2027-01-02 00:39:11.260 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2027-01-02 00:39:11.261 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
+2027-01-02 00:39:11.261 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
+2027-01-02 00:39:11.261 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x60000370c840>; (empty)>
+2027-01-02 00:39:11.262 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2027-01-02 00:39:11.263 Df Corkboard[35888:18b4f] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2027-01-02 00:39:11.311 Df SpringBoard[26598:16f15] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:11.375 A  Corkboard[35888:18b7e] (RunningBoardServices) didChangeInheritances
+2027-01-02 00:39:11.377 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.377 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.377 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [com.apple.springboard] coalition says I have focus; enforcing policy: {
+    keyboardFocusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>;
+    selectionPolicy: KeyboardArbiter;
+    shouldSuppressRemoteDeferring: 0;
+}
+2027-01-02 00:39:11.377 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] rules: (keyboardFocus) outbound target changed from:<com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.apple.Preferences-default pid:34158> to <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.377 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] rules: (keyboardFocus) defer (<com.apple.frontboard.systemappservices/FBSceneManager:com.apple.springboard pid:26598>) -> <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.380 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] new enforced policy: {
+    keyboardFocusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>;
+    selectionPolicy: KeyboardArbiter;
+    shouldSuppressRemoteDeferring: 0;
+}
+2027-01-02 00:39:11.381 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.388 Df Corkboard[35888:18b7c] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610660; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; status: target> was:none
+2027-01-02 00:39:11.395 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10c909bf0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 00:39:11.396 Df Corkboard[35888:18b4f] [com.apple.UIKit:EventDeferring] [0x600002911f80] Scene target of event deferring environments did update: scene: 0x10c909bf0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-02 00:39:11.396 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10c909bf0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 00:39:11.397 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c06c40: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2027-01-02 00:39:11.398 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-02 00:39:11.398 Df Corkboard[35888:18b4f] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10c909bf0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10c909bf0: Window scene became target of keyboard environment
+2027-01-02 00:39:11.418 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] using MRU target <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.419 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] informing scene controller 'com.apple.springboard' of focusTarget: <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.420 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] [coordinator] keyboard arbiter suggested <nothing> and we replied <com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default pid:35888>
+2027-01-02 00:39:11.437 Df Corkboard[35888:18b4f] [com.apple.network:activity] <nw_activity 50:1 [B8AE3426-899E-4DB1-9B2E-5F1059EE7701] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4613ms
+2027-01-02 00:39:11.437 Df Corkboard[35888:18b4f] [com.apple.network:activity] <nw_activity 50:2 [C5919BCD-FD1D-4BDF-9586-F5AB1079EF13] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4613ms
+2027-01-02 00:39:11.437 Df Corkboard[35888:18b4f] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [B8AE3426-899E-4DB1-9B2E-5F1059EE7701] (global parent) (reporting strategy default) complete (reason success)>
+2027-01-02 00:39:11.437 Df Corkboard[35888:18b4f] [com.apple.network:activity] Unset the global parent activity
+2027-01-02 00:39:11.437 Df Corkboard[35888:18b4f] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2027-01-02 00:39:11.456 Df SpringBoard[26598:11ba2] [com.apple.SpringBoard:KeyboardFocus] rules: (scene setting) ADDED keyboardFocus environment to scene: sceneID:games.corkboard.app-default
+2027-01-02 00:39:11.469 Df Corkboard[35888:18b4f] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:games.corkboard.app-default  persistentID: 3BC95366-119C-481E-BE9B-8BD6881B4491
+2027-01-02 00:39:11.555 Df SpringBoard[26598:13c19] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
+2027-01-02 00:39:11.712 Df SpringBoard[26598:13c19] [com.apple.FrontBoard:ProcessWorkspace] [app<games.corkboard.app>:35888] Dropping launch assertion.
+2027-01-02 00:39:11.815 A  Corkboard[35888:18b7c] (RunningBoardServices) didChangeInheritances
+2027-01-02 00:39:11.816 Df SpringBoard[26598:18b2c] [com.apple.runningboard:monitor] Received state update for 35888 (app<games.corkboard.app((null))>, running-active-Visible
