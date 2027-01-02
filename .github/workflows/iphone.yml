@@ -4,8 +4,7 @@ name: iPhone
 
 on:
   push:
-    branches: [main, glass]
-    paths: ['ios/**', 'test/phone/**', 'tools/*iphone*', tools/for-mac.sh, .github/workflows/iphone.yml]
+    branches: [try]
   workflow_dispatch: {}      # and by hand, from the Actions tab
 
 permissions:
@@ -17,45 +16,43 @@ concurrency:
 
 jobs:
   iphone:
-    name: iPhone, ${{ matrix.what }}${{ matrix.ios && ' with iOS ' }}${{ matrix.ios }}
+    name: iPhone, ${{ matrix.as }} ${{ matrix.what }}${{ matrix.ios && ' with iOS ' }}${{ matrix.ios }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # A pretend iPhone with iOS 27
-          - {what: film, on: xcode-27, slow: 2}
-          - {what: touch, on: xcode-27, slow: 2}
-          - {what: pictures, on: xcode-27, slow: 2}
-          # Others with iOS 26, and Xcode 26 to be sure that it still builds with that. These Macs are slower, and there are more of them
-          - {what: sizes, on: macos-26-intel, slow: 3}
-          - {what: move, on: macos-26-intel, slow: 3}
-          # And an older iOS, without Liquid Glass
-          - {what: sizes, on: macos-15, slow: 2, ios: 18, kinds: 'iPhone 16 Pro'}
+          - {what: move, on: xcode-27, slow: 2, ios: 27, as: -a}
+          - {what: move, on: xcode-27, slow: 2, ios: 27, as: -b, extra: PRODUCT_MODULE_NAME=App}
+          - {what: move, on: macos-26-intel, slow: 3, ios: 26, as: -c}
+          - {what: move, on: macos-26-intel, slow: 3, ios: 26, as: -d, extra: PRODUCT_MODULE_NAME=App}
     runs-on: ${{ matrix.on }}
     timeout-minutes: 75
     continue-on-error: ${{ github.ref_name != 'main' }}   # while something is being tried out, a failure is no news for anybody's inbox
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
+      - if: matrix.xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.xcode }}.app"
       - name: Build
         run: |
           set -o pipefail
           xcodebuild -version
           xcodebuild -project ios/Corkboard.xcodeproj -scheme Corkboard -configuration Debug -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO ${{ matrix.extra }} CURRENT_PROJECT_VERSION=${{ github.run_number }} build > build.log 2>&1 || { grep -E "error:|warning:|fatal" build.log | sort -u | head -60; tail -25 build.log; exit 1; }
           grep -E "warning:" build.log | sort -u | head -30 || true; tail -3 build.log
+          codesign --force --deep --sign - build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app   # nobody's name; without it the phone doesn't show the opening screen
       - env: {SLOW: '${{ matrix.slow }}', IOS: '${{ matrix.ios }}', KINDS: '${{ matrix.kinds }}'}
         run: bash tools/${{ matrix.what }}-iphone.sh build/ios/Build/Products/Debug-iphonesimulator/Corkboard.app results
       - if: always()
         run: mkdir -p results && cp build.log results/build-log.txt || true
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: 'iphone-${{ matrix.what }}${{ matrix.ios }}', path: results, if-no-files-found: ignore}
+        with: {name: 'iphone-${{ matrix.what }}${{ matrix.ios }}${{ matrix.as }}', path: results, if-no-files-found: ignore}
       - name: Keep them on a branch too, where a plain "git fetch" can get them
         if: always()
         env: {TOKEN: '${{ github.token }}'}
         run: |
           cd results && printf 'Build %s, from %s. Made by .github/workflows on %s.\n' "${{ github.run_number }}" "${{ github.sha }}" "${{ github.ref_name }}" > README.md
-          git init -q -b iphone-${{ matrix.what }}${{ matrix.ios }} && git add -A
+          git init -q -b iphone-${{ matrix.what }}${{ matrix.ios }}${{ matrix.as }} && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Build ${{ github.run_number }}"
-          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}${{ matrix.ios }}
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" iphone-${{ matrix.what }}${{ matrix.ios }}${{ matrix.as }}

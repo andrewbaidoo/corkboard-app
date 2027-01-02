@@ -5,7 +5,14 @@ launch() {
   local note; note="$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"
   xcrun simctl terminate "$PHONE" $ID 2> /dev/null || true; rm -f "$note"
   xcrun simctl launch "$PHONE" $ID "$@" > /dev/null
-  for i in $(seq 1 300); do [ -e "$note" ] && return; sleep 0.5; done; echo "the first page never came"
+  for i in $(seq 1 ${WAIT:-300}); do [ -e "$note" ] && return; sleep 0.5; done; echo "the first page never came"; why
+}
+# What the phone and the Mac have to say about that
+why() {
+  local out="$OUT/why-$(date +%H%M%S).txt"
+  { xcrun simctl spawn "$PHONE" launchctl list | grep "$ID" || echo "the app isn't running"
+    xcrun simctl spawn "$PHONE" log show --last 4m --style compact --predicate "process == 'Corkboard' OR (process == 'SpringBoard' AND eventMessage CONTAINS '$ID')" | tail -3000; } > "$out" 2>&1 || true
+  cp ~/Library/Logs/DiagnosticReports/Corkboard*.ips "$OUT/" 2> /dev/null || true
 }
 # shot <name> <page> [a script for the page, once it's there] [how long to wait]. SLOW=3 for a Mac that needs three times as long
 # PRE="window.DONE = 1;" shot … for something the made-up server should know
