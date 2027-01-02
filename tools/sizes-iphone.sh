@@ -14,7 +14,7 @@ for WANT in "${ALL[@]}"; do
   xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
   xcrun simctl install "$PHONE" "$APP"
   . tools/shot-iphone.sh
-  launch
+  launch; cat "$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"; echo   # what the bars cover there
   shot 6-$n-today ""
   shot 6-$n-hoodwink hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN', 'SLEET')"
   shot 6-$n-puzzles hoodwink-1 "tap('files')" 5

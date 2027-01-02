@@ -24,10 +24,21 @@ struct Key: Codable, Equatable, Identifiable {
     var busy: Bool
 }
 
-/// How much of a page is covered: by the clock, by that and the bar under it, and at the bottom by the tabs or the buttons under a board
+/// How much of a page is covered: by the clock, by that and the bar under it, and at the bottom by the tabs or the buttons under a board. A
+/// phone that folds has the clock, the bar and the tabs at the side
 struct Room: Equatable {
     var clock: CGFloat, top: CGFloat, low: CGFloat
-    var told: [String: Double] { ["clock": clock, "top": top, "low": low] }
+    var left: CGFloat = 0, right: CGFloat = 0
+    var told: [String: Double] { ["clock": clock, "top": top, "low": low, "left": left, "right": right] }
+
+    /// What's covered on a screen
+    init(_ screen: UIEdgeInsets, phone: UIEdgeInsets, low: CGFloat? = nil) {
+        clock = phone.top
+        top = screen.top
+        self.low = low ?? screen.bottom
+        left = screen.left
+        right = screen.right
+    }
 }
 
 struct Trouble: LocalizedError {

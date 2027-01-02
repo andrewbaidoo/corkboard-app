@@ -214,7 +214,7 @@ final class Page: UIViewController {
         if deckScreen != nil, abs(additionalSafeAreaInsets.bottom - (low - phone.bottom)) > 0.5 { additionalSafeAreaInsets.bottom = low - phone.bottom }
         guard web.screen === self else { return }
         if settled {
-            web.room = Room(clock: phone.top, top: view.safeAreaInsets.top, low: view.safeAreaInsets.bottom)
+            web.room = Room(view.safeAreaInsets, phone: phone)
         } else if deckScreen != nil, var room = web.room {
             room.low = low
             web.room = room
@@ -224,7 +224,7 @@ final class Page: UIViewController {
     /// What the bars are going to cover on a screen that isn't there yet
     func room(for to: Place) -> Room? {
         guard let phone = view.window?.safeAreaInsets else { return web.room }
-        return Room(clock: phone.top, top: view.safeAreaInsets.top, low: to.kind == "game" ? Page.gap(phone.bottom) + Page.deckHeight + 8 : to.deep == 2 ? phone.bottom : view.safeAreaInsets.bottom)
+        return Room(view.safeAreaInsets, phone: phone, low: to.kind == "game" ? Page.gap(phone.bottom) + Page.deckHeight + 8 : to.deep == 2 ? phone.bottom : nil)
     }
 
     // The page starts once it's known what the bars cover, so that it's right from the first moment

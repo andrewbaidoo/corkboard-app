@@ -14,7 +14,6 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        if #available(iOS 26.0, *) { view.backgroundColor = .clear } else { view.backgroundColor = .systemBackground }
         inside.view.frame = view.bounds
         inside.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(inside.view)
@@ -37,11 +36,11 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
             view.addSubview(v)
         }
         NSLayoutConstraint.activate([
-            buttons.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 2),
-            buttons.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -2),
+            buttons.view.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 2),
+            buttons.view.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -2),
             buttons.view.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -22),
             close.topAnchor.constraint(equalTo: view.topAnchor, constant: 18),
-            close.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -18),
+            close.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -18),
             close.widthAnchor.constraint(equalToConstant: 44),
             close.heightAnchor.constraint(equalToConstant: 44)
         ])
@@ -52,6 +51,7 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
         self.page = page
         let row = (try? Web.read(["row": x["row"] ?? []], as: Row.self).row) ?? []
         loadViewIfNeeded()
+        view.backgroundColor = ground(x)
         if showing { withAnimation(.smooth(duration: 0.3)) { deck.row = row } } else { deck.row = row }
         foot = row.isEmpty ? 0 : 66
         additionalSafeAreaInsets.bottom = foot
@@ -68,6 +68,16 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
     }
 
     private struct Row: Decodable { let row: [Key] }
+
+    /// In the light a solved group is black, and under clear glass that's a murky grey to read your result from. So that card has milk in it,
+    /// with a drop of the game's colour
+    private func ground(_ x: [String: Any]) -> UIColor {
+        guard #available(iOS 26.0, *) else { return .systemBackground }
+        guard x["kind"] as? String == "result" else { return .clear }
+        let name = x["game"] as? String ?? "", game = Game(rawValue: name == "red-herring" ? "hoodwink" : name)
+        let milk = UIColor((game?.colour ?? .white).mix(with: .white, by: 0.72)).withAlphaComponent(0.62)
+        return UIColor { $0.userInterfaceStyle == .dark ? .clear : milk }
+    }
 
     func grew(to h: CGFloat) {
         guard abs(h - tall) > 1 else { return }

@@ -14,7 +14,7 @@
 :root,:root[data-game]{--bg:transparent;--tile:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.12))}
 html,body{background:none!important;overflow-x:hidden}
 .app body{display:block;min-height:0}
-#card{padding:30px 24px calc(var(--low) + 22px)}
+#card{padding:30px calc(24px + env(safe-area-inset-right,0px)) calc(var(--low) + 22px) calc(24px + env(safe-area-inset-left,0px))}
 #card :is(.rh-sheet,.kn-sheet,.gk-sheet){padding:0}
 #card :is(.rh-dialog,.kn-dialog,.gk-dialog) h2{margin:0 52px 12px 0;font-size:54px;line-height:.92;text-wrap:balance}
 #card :is(.rh-sheet,.kn-sheet,.gk-sheet)>p{margin:0 0 13px;font-size:17px;line-height:1.38}

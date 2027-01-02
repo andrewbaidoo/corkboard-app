@@ -24,20 +24,19 @@ for f in p:
 print(json.dumps({'pages': all, 'app': copy}, indent=1, ensure_ascii=False))
 PY
 }
-picture() { xcrun simctl io "$PHONE" screenshot "$OUT/move-$1.png" 2> /dev/null; }
 away() { xcrun simctl launch "$PHONE" com.apple.Preferences > /dev/null; sleep $((3 * S)); }   # another app in front of it, which is when it keeps its copy
 xcrun simctl install "$PHONE" "$OLD/build/Build/Products/Debug-iphonesimulator/App.app"
 PLAY="const tap = b => b && b.click(), cards = [...document.querySelectorAll('.kn-card')]; cards.slice(0, 4).forEach(tap); setTimeout(() => tap(document.querySelector('[data-act=submit]')), 400); localStorage.setItem('corkboard-theme', 'dark'); localStorage.setItem('corkboard-sound', '0'); localStorage.setItem('sb-jeyvkqwwvushwuhtwcqo-auth-token', JSON.stringify({access_token: 'made.up.x', refresh_token: 'y', expires_at: 4102444800, token_type: 'bearer', user: {id: 'z', email: 'sam@example.com', is_anonymous: false}}));"
-xcrun simctl launch "$PHONE" $ID -page knot-1 -js "$PLAY" > /dev/null; sleep $((16 * S)); picture 1-old; away; stored 1-old
+xcrun simctl launch "$PHONE" $ID -page knot-1 -js "$PLAY" > /dev/null; sleep $((16 * S)); picture "$OUT/move-1-old.png"; away; stored 1-old
 # Who looks after the window, as the phone remembers it (App.swift makes it forget that)
 windows() { (cd "$(xcrun simctl get_app_container "$PHONE" $ID data)/Library"; find . -name "data.data" -path "*KnownSceneSessions*" -print -exec sh -c 'strings -a "$1" | grep -i "delegate"' _ {} \;) || true; }
 echo "after the old app:"; windows
 xcrun simctl install "$PHONE" "$APP"
-launch -page knot-1; sleep $((4 * S)); picture 2-new; away; stored 2-new
+launch -page knot-1; sleep $((4 * S)); picture "$OUT/move-2-new.png"; away; stored 2-new
 echo "after the new one:"; windows
 # The phone was short of space and cleared what the pages had stored
 rm -rf "$(xcrun simctl get_app_container "$PHONE" $ID data)"/Library/WebKit
-launch -page knot-1; sleep $((6 * S)); picture 3-cleared; away; stored 3-cleared
+launch -page knot-1; sleep $((6 * S)); picture "$OUT/move-3-cleared.png"; away; stored 3-cleared
 python3 - "$OUT" <<'PY'
 import json, sys
 read = lambda n: json.load(open(f'{sys.argv[1]}/move-{n}.json')); pages = lambda x: {k: v for d in x['pages'].values() for k, v in d.items()}

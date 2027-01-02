@@ -15,6 +15,11 @@ launch() {
   done
   echo "the first page never came"; why
 }
+# What's on the screen. A phone that folds has two, and this is the one on the outside. INSIDE=1 for the other
+picture() {
+  if [ -n "${INSIDE:-}" ]; then xcrun simctl io "$PHONE" screenshot --display=primary-1 "$1" 2> /dev/null; return; fi
+  xcrun simctl io "$PHONE" screenshot "$1" 2> /dev/null || xcrun simctl io "$PHONE" screenshot --display=primary "$1" 2> /dev/null
+}
 # What the phone and the Mac have to say about that
 why() {
   local out="$OUT/why-$(date +%H%M%S).txt"
@@ -32,5 +37,5 @@ shot() {
 (() => { const want = '$2', wait = ms => new Promise(r => setTimeout(r, ms * $SLOW)), tap = (...w) => w.forEach(x => { const b = [...document.querySelectorAll('button, a')].find(y => (y.dataset.w || y.dataset.act || y.textContent.trim()) === x); if (b) b.click(); else console.log('no', x); });
   const go = async () => { await wait(1000); $then }, up = () => { const k = document.documentElement.dataset.kind; if (k && (!want || !['today', 'list'].includes(k))) go(); else setTimeout(up, 150); }; setTimeout(up, 300); })();"; fi
   launch ${2:+-page "$2"} -early "$js"
-  sleep $(( ${4:-4} * SLOW )); xcrun simctl io "$PHONE" screenshot "$OUT/$1.png" 2> /dev/null; echo "$1 $(date +%T)"
+  sleep $(( ${4:-4} * SLOW )); picture "$OUT/$1.png"; echo "$1 $(date +%T)"
 }

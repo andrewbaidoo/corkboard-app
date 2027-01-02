@@ -95,5 +95,7 @@ with sync_playwright() as pw:
     t = Phone(b, ROOT, 'ipad', draw=False); t.go(); x = t.p.evaluate("() => [...document.querySelectorAll('.block')].map(b => [b, b.querySelector('.b-top'), b.querySelector('.nm')].map(y => { const r = y.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }))")
     check('on an iPad the first card is behind the tabs, with its words under them', x[0][0][:3] == [0, 0, 834] and x[0][1][1] >= 134, x); check('and the others are in a row below it', len({c[0][1] for c in x[1:]}) == 1 and [c[0][0] for c in x[1:]] == [0, 278, 556] and {c[0][3] for c in x[1:]} == {1194}, x)
     check('each name fits on its card', min([n[0] >= c[0] and n[2] <= c[2] and n[1] >= w[3] and n[3] <= 1194 - 20 for c, w, n in x]), x)
-    check('no errors on any page', s.errs + d.errs + q.errs + t.errs == [], s.errs + d.errs + q.errs + t.errs); b.close()
+    f = Phone(b, ROOT, 'duo', draw=False); f.go(); x = f.p.evaluate("() => [...document.querySelectorAll('.block')].map(b => [b.getBoundingClientRect().right, ...[...b.querySelectorAll('.b-say, .b-st, .nm')].map(y => y.getBoundingClientRect().right)].map(Math.round))")
+    check('a phone that folds has its bars at the side: the cards go under them, and their words don’t', len(x) == 4 and min([c[0] == 466 and max(c[1:]) <= 466 - 84 for c in x]), x); f.go('#hoodwink-1'); x = f.p.evaluate("() => Math.max(...[...document.querySelectorAll('.rh-card')].map(c => c.getBoundingClientRect().right))"); check('nor does a board', x <= 466 - 84, x)
+    check('no errors on any page', s.errs + d.errs + q.errs + t.errs + f.errs == [], s.errs + d.errs + q.errs + t.errs + f.errs); b.close()
 print(f'\n{ok} fine, {len(bad)} not: {bad}'); sys.exit(1 if bad else 0)

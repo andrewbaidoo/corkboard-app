@@ -12,6 +12,7 @@ in web views that move from screen to screen. The Leaderboard and the Account ar
 
 | | |
 |---|---|
+| `ios/Corkboard/App.swift` | where it starts, and how it takes over from the app's first version |
 | `ios/Corkboard/Tabs.swift` | the four tabs, and everything the pages have to say to the app |
 | `ios/Corkboard/Page.swift`, `Stack.swift` | a screen with a page on it, and how they lie on top of each other |
 | `ios/Corkboard/Web.swift` | a page, its files, and asking it things |
@@ -54,7 +55,8 @@ the website's own test tools (a pretend Supabase on a local Postgres), which are
 `CORKBOARD_TESTS=<their folder> CORKBOARD_SITE=<the website's folder> python3 test/test_iphone.py <folder for pictures>`.
 `test/phone/Touch.swift` puts fingers on the iPhone app itself.
 
-Every push builds both apps on GitHub, opens them on a pretend phone, tries them and takes pictures (`.github/workflows/`).
+GitHub builds both apps, opens them on pretend phones, tries them and takes pictures (`.github/workflows/`): the iPhone app on every push to
+a branch, before it goes into `main`, and the Android one once it's there.
 
 ## Not in here
 

@@ -12,9 +12,10 @@ const painted = () => new Promise(ok => { const t = setTimeout(ok, 160); request
 page.classList.add('app', 'ios');
 
 // ---------- what the bars cover ----------
-/* clock: the clock and the camera. top: those and the bar under them. low: the tabs, or the buttons under a board. The phone tells a page too
-   (env(safe-area-inset-top)), but not before a screen has come in, and by then the page should look the way it's going to stay. */
-const room = x => { for (const k of ['clock', 'top', 'low']) if (x && x[k] >= 0) page.style.setProperty('--' + k, x[k] + 'px'); };
+/* clock: the clock and the camera. top: those and the bar under them. low: the tabs, or the buttons under a board. left and right: a phone that
+   folds has all of that at the side. The phone tells a page too (env(safe-area-inset-top)), but not before a screen has come in, and by then
+   the page should look the way it's going to stay. */
+const room = x => { for (const k of ['clock', 'top', 'low', 'left', 'right']) if (x && x[k] >= 0) page.style.setProperty('--' + k, x[k] + 'px'); };
 const roomy = tell('room').then(room);
 
 // ---------- light or dark ----------
