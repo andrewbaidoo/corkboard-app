@@ -36,11 +36,11 @@ final class Card: UIViewController, UIAdaptivePresentationControllerDelegate {
             view.addSubview(v)
         }
         NSLayoutConstraint.activate([
-            buttons.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 2),
-            buttons.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -2),
+            buttons.view.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 2),
+            buttons.view.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -2),
             buttons.view.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -22),
             close.topAnchor.constraint(equalTo: view.topAnchor, constant: 18),
-            close.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -18),
+            close.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -18),
             close.widthAnchor.constraint(equalToConstant: 44),
             close.heightAnchor.constraint(equalToConstant: 44)
         ])
