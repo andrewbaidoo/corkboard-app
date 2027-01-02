@@ -23,7 +23,7 @@
   });
   page.classList.add("app", "ios");
   var room = (x) => {
-    for (const k of ["clock", "top", "low"]) if (x && x[k] >= 0) page.style.setProperty("--" + k, x[k] + "px");
+    for (const k of ["clock", "top", "low", "left", "right"]) if (x && x[k] >= 0) page.style.setProperty("--" + k, x[k] + "px");
   };
   var roomy = tell("room").then(room);
   try {

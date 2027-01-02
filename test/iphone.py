@@ -4,13 +4,13 @@ from fake_site import Site
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); WWW = os.path.join(HERE, '..', 'ios', 'Corkboard', 'www'); DB = os.environ.get('CORKBOARD_SITE', '../corkboard')
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
-#         width, height, clock, what the tabs cover, what the buttons cover, dots, and the bar under the clock (on an iPad that's the tabs too)
-PHONES = {'pro': (402, 874, 62, 83, 86, 3, 54), 'max': (440, 956, 62, 83, 86, 3, 54), 'small': (375, 667, 20, 70, 70, 2, 54), 'e': (390, 844, 47, 83, 86, 3, 54), 'ipad': (834, 1194, 32, 20, 90, 2, 102), 'ipad-big': (1032, 1376, 32, 20, 90, 1, 102), 'ipad-side': (1376, 1032, 32, 20, 90, 1, 102)}
+#         width, height, clock, what the tabs cover, what the buttons cover, dots, the bar under the clock (on an iPad that's the tabs too), and what's covered at the right
+PHONES = {'pro': (402, 874, 62, 83, 86, 3, 54), 'max': (440, 956, 62, 83, 86, 3, 54), 'small': (375, 667, 20, 70, 70, 2, 54), 'e': (390, 844, 47, 83, 86, 3, 54), 'ipad': (834, 1194, 32, 20, 90, 2, 102), 'ipad-big': (1032, 1376, 32, 20, 90, 1, 102), 'ipad-side': (1376, 1032, 32, 20, 90, 1, 102), 'duo': (466, 678, 0, 20, 82, 3, 0, 84)}
 class Phone:
     def __init__(s, b, root, name='pro', scheme='light', draw=True, more=''):
-        s.w, s.h, s.clock, tabs, deck, dots, bar = PHONES[name]; s.root = root
+        s.w, s.h, s.clock, tabs, deck, dots, bar, right = (*PHONES[name], 0)[:8]; s.root = root
         s.c = b.new_context(viewport={'width': s.w, 'height': s.h}, is_mobile=True, has_touch=True, device_scale_factor=dots, color_scheme=scheme, user_agent=UA, locale='en-GB', timezone_id='Europe/Amsterdam')
-        s.c.add_init_script(f'window.PRETEND = {{draw: {str(draw).lower()}, phone: {{clock: {s.clock}, tabs: {tabs}, deck: {deck}, bar: {bar}}}}};' + more); s.c.add_init_script(path=os.path.join(HERE, 'pretend.js')); s.p = s.c.new_page(); s.p.set_default_timeout(12000); s.errs = []
+        s.c.add_init_script(f'window.PRETEND = {{draw: {str(draw).lower()}, phone: {{clock: {s.clock}, tabs: {tabs}, deck: {deck}, bar: {bar}, right: {right}}}}};' + more); s.c.add_init_script(path=os.path.join(HERE, 'pretend.js')); s.p = s.c.new_page(); s.p.set_default_timeout(12000); s.errs = []
         s.p.on('pageerror', lambda e: s.errs.append(str(e) + '\n' + (e.stack or '')[:600])); s.p.on('console', lambda m: s.errs.append(m.text) if m.type == 'error' and 'Failed to load' not in m.text else None)
     def go(s, to='', wait=900):
         """A page by its address, as the app opens it"""

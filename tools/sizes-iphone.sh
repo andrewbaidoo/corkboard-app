@@ -14,7 +14,7 @@ for WANT in "${ALL[@]}"; do
   xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
   xcrun simctl install "$PHONE" "$APP"
   . tools/shot-iphone.sh
-  launch
+  launch; cat "$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"; echo
   shot 6-$n-today ""
   shot 6-$n-hoodwink hoodwink-1 "tap('SNOW', 'HAIL', 'RAIN', 'SLEET')"
   shot 6-$n-puzzles hoodwink-1 "tap('files')" 5
@@ -22,5 +22,8 @@ for WANT in "${ALL[@]}"; do
   shot 6-$n-account account
   shot 6-$n-multiplayer multiplayer/
   shot 6-$n-trap multiplayer/trap-solo
+  xcrun simctl io "$PHONE" screenConfig --display=primary-1; xcrun simctl io "$PHONE" screenConfig --display=primary-1 power on; echo "on $?"; xcrun simctl io "$PHONE" screenConfig --display=primary power off; echo "off $?"; sleep 8
+  for k in "" 1; do INSIDE=$k; export INSIDE; picture "$OUT/6-$n-unfolded$k.png"; echo "picture $?"; done; INSIDE=1
+  shot 6-$n-in-today ""; cat "$(xcrun simctl get_app_container "$PHONE" $ID data)/tmp/ready"; echo; shot 6-$n-in-hoodwink hoodwink-1; shot 6-$n-in-multiplayer multiplayer/; INSIDE=
   xcrun simctl shutdown "$PHONE"
 done

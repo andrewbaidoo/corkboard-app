@@ -41,8 +41,7 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
         super.viewDidLayoutSubviews()
         guard let cover else { return }
         if view.subviews.last !== cover { view.bringSubviewToFront(cover) }
-        cover.top = room?.top ?? 0
-        cover.setNeedsLayout()
+        cover.room = room
     }
 
     override var childForStatusBarStyle: UIViewController? { selectedViewController }
@@ -81,7 +80,7 @@ final class Tabs: UITabBarController, UITabBarControllerDelegate {
     /// What's covered on the first screen of a tab
     private var room: Room? {
         guard let screen = (selectedViewController as? Stack)?.viewControllers.first?.viewIfLoaded, let phone = screen.window?.safeAreaInsets ?? view.window?.safeAreaInsets else { return nil }
-        return Room(clock: phone.top, top: screen.safeAreaInsets.top, low: screen.safeAreaInsets.bottom)
+        return Room(screen.safeAreaInsets, phone: phone)
     }
 
     private func privacy() {
@@ -188,7 +187,9 @@ extension Tabs: WebEar {
         cover.isUserInteractionEnabled = false
         UIView.animate(withDuration: 0.16) { cover.alpha = 0 } completion: { _ in cover.removeFromSuperview() }
         #if DEBUG
-        try? Data().write(to: FileManager.default.temporaryDirectory.appendingPathComponent("ready"))   // for the scripts that take pictures
+        // For the scripts that take pictures: the page is there, and this is what the bars cover
+        let told = ((selectedViewController as? Stack)?.topViewController as? Page)?.web.room?.told ?? [:]
+        try? Data(told.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)" }.joined(separator: ", ").utf8).write(to: FileManager.default.temporaryDirectory.appendingPathComponent("ready"))
         #endif
     }
 
