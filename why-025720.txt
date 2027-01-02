@@ -1,0 +1,1228 @@
+4192	0	UIKitApplication:games.corkboard.app[9214][rb-legacy]
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-02 02:56:12.481 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] termination assertion acquired for games.corkboard.app (app not found)
+2027-01-02 02:56:26.906 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] termination assertion released for games.corkboard.app (app not found)
+2027-01-02 02:56:27.530 Df SpringBoard[2377:28fc] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] App placeholder proxies added: (
+    "<SBApplicationPlaceholderProxy: 0x11a411a80; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>"
+), currentlyKnownExistingPlaceholders: {
+}
+2027-01-02 02:56:27.622 Df SpringBoard[2377:28fc] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] Placeholders added: (
+    "<SBApplicationPlaceholder: 0x11a7467f0; bundleIdentifier: games.corkboard.app; displayName: Corkboard>"
+), modified: (
+), removed: (null)
+2027-01-02 02:56:28.676 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] termination assertion acquired for games.corkboard.app (app not found)
+2027-01-02 02:56:30.277 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] termination assertion released for games.corkboard.app (app not found)
+2027-01-02 02:56:30.737 Df SpringBoard[2377:2f55] [com.apple.SpringBoard:Common] games.corkboard.app updated restrictionReason: 0
+2027-01-02 02:56:30.738 Df SpringBoard[2377:2f55] [com.apple.SplashBoard:FileManifest] Applications were added. Updating launch images for: (
+    "games.corkboard.app"
+)
+2027-01-02 02:56:30.738 Df SpringBoard[2377:28fc] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] App placeholder proxies installed: (
+    "<SBApplicationPlaceholderProxy: 0x11a411a80; games.corkboard.app (Corkboard); LSInstallType: StoreDownload>"
+)
+2027-01-02 02:56:30.752 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Installed apps did change.
+Added: {(
+    "games.corkboard.app"
+)}
+Removed: {(
+)}
+Replaced: {(
+)}
+Updated: (null)
+2027-01-02 02:56:30.753 Df SpringBoard[2377:2f55] [com.apple.SplashBoard:FileManifest] games.corkboard.app Manifest is empty; purging everything at /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/49892A3B-3C61-451D-B04E-15D82D2EAB48/Library/SplashBoard/Snapshots
+2027-01-02 02:56:30.760 Df SpringBoard[2377:28fc] [com.apple.frontboard.ApplicationLibrary:sb.placeholder] Placeholders added: (null), modified: (null), removed: (
+    "<SBApplicationPlaceholder: 0x11a7467f0; bundleIdentifier: games.corkboard.app; displayName: Corkboard; progress: 100%; state: Installing; canPromote?: YES>"
+)
+2027-01-02 02:56:30.788 Df SpringBoard[2377:2f55] [com.apple.SplashBoard:Capture] Processing launch request <XBLaunchStateRequest: 0x11b14b9c0> for app: games.corkboard.app.
+2027-01-02 02:56:30.789 Df SpringBoard[2377:2f55] [com.apple.SplashBoard:Capture] Processing launch request <XBLaunchStateRequest: 0x11b14b800> for app: games.corkboard.app.
+2027-01-02 02:56:30.796 Df SpringBoard[2377:435b] [com.apple.SplashBoard:Capture] Asynchronously generating image data for request: <XBLaunchStateRequest: 0x11b14b9c0; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {466, 678}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 02:56:31.815 Df SpringBoard[2377:435f] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x119bdfd00> [games.corkboard.app] We don't have any snapshots, so we're clearing our manifest data.
+2027-01-02 02:56:36.361 Df SpringBoard[2377:435a] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x11b14b9c0; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {466, 678}; orientation: Portrait; userInterfaceStyle: Light>
+2027-01-02 02:56:36.361 Df SpringBoard[2377:435b] [com.apple.SplashBoard:Capture] Asynchronously generating image data for request: <XBLaunchStateRequest: 0x11b14b800; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {466, 678}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 02:56:36.367 Df SpringBoard[2377:31f8] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x119bdfd00> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x114af4000; …4BE45FBB8096> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/49892A3B-3C61-451D-B04E-15D82D2EAB48/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/A31B82FC-B9A7-4213-8EB2-4BE45FBB8096@3x.ktx
+2027-01-02 02:56:36.434 Df SpringBoard[2377:40c9] [com.apple.SplashBoard:Capture] Image generation complete for: <XBLaunchStateRequest: 0x11b14b800; groupID: games.corkboard.app - {DEFAULT GROUP}; statusBar: normal; refSize: {466, 678}; orientation: Portrait; userInterfaceStyle: Dark>
+2027-01-02 02:56:36.434 Df SpringBoard[2377:435a] [com.apple.SplashBoard:FileManifest] <XBApplicationSnapshotManifestImpl: 0x119bdfd00> [games.corkboard.app] Snapshot data for <XBApplicationSnapshot: 0x114af4540; …740F45DEE2BA> [games.corkboard.app] written to file: /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/49892A3B-3C61-451D-B04E-15D82D2EAB48/Library/SplashBoard/Snapshots/games.corkboard.app - {DEFAULT GROUP}/D1436A17-DEF5-46F9-AC45-740F45DEE2BA@3x.ktx
+2027-01-02 02:57:08.535 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Workspace] Received trusted open application request for "games.corkboard.app" from <FBProcess: 0x109a74d80; osservice<com.apple.CoreSimulator.bridge>:2407(v1474)>.
+2027-01-02 02:57:08.787 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Executing request: <SBMainWorkspaceTransitionRequest: 0x114923e80; eventLabel: OpenApplication(sceneID:games.corkboard.app-default)ForRequester(CoreSimulatorBr.2407); display: Main; source: FBSystemService>
+2027-01-02 02:57:08.953 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Transaction] Running <SBAppToAppWorkspaceTransaction: 0x11a06b000> for transition request:
+<SBMainWorkspaceTransitionRequest: 0x114923e80; eventLabel: OpenApplication(sceneID:games.corkboard.app-default)ForRequester(CoreSimulatorBr.2407); display: Main; source: FBSystemService> {
+    applicationContext = <SBWorkspaceApplicationSceneTransitionContext: 0x11a06ad00; background: NO> entities = {
+        SBLayoutRolePrimary = <SBDeviceApplicationSceneEntity: 0x11b352530; ID: sceneID:games.corkboard.app-default; layoutRole: primary>;
+    };
+}
+2027-01-02 02:57:08.961 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: ScreenTime] games.corkboard.app requires preflight: false
+2027-01-02 02:57:08.962 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: AppMigration] games.corkboard.app requires preflight: false
+2027-01-02 02:57:08.963 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: TCCs] games.corkboard.app requires preflight: false
+2027-01-02 02:57:08.964 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Generating initialization context on main thread for: games.corkboard.app
+2027-01-02 02:57:09.269 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didMoveToParentViewController) sceneID:games.corkboard.app-default hasParent:YES contentState:notReady hasRule:NO wantsRule:NO
+2027-01-02 02:57:09.269 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didMoveToParentViewController) outcome:(no change) sceneID:games.corkboard.app-default
+2027-01-02 02:57:09.274 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppRestrictionsOverlay] [sceneID:games.corkboard.app-default] init without scene; waiting for scene creation
+2027-01-02 02:57:09.277 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppRestrictionsOverlay] [sceneID:games.corkboard.app-default] tearing down vc for overlay: 0x0
+2027-01-02 02:57:09.277 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didMoveToParentViewController) sceneID:games.corkboard.app-default hasParent:YES contentState:notReady hasRule:NO wantsRule:NO
+2027-01-02 02:57:09.277 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didMoveToParentViewController) outcome:(no change) sceneID:games.corkboard.app-default
+2027-01-02 02:57:09.278 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] <SBFullScreenSwitcherLiveContentOverlayCoordinator: 0x114760000> Adding SwitcherScene overlay for: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>, animated: NO
+2027-01-02 02:57:09.328 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:SystemApertureViewController] Invalidating promoted elements with coversheet suppression NO liquid detection suppression NO proximity reader suppression NO system chrome suppression NO companion scene suppression NO bundleIDs {(
+    "games.corkboard.app"
+)} sceneIds {(
+    "sceneID:games.corkboard.app-default"
+)}
+2027-01-02 02:57:09.338 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] [DeviceSceneHandle] sceneID:games.corkboard.app-default display=Main bounds={{0, 0}, {466, 678}} sceneFrame={{0, 0}, {466, 678}} capability=.None
+2027-01-02 02:57:09.345 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:TraitsArbiter] [DeviceSceneHandle] Did set interfaceOrientation[1] on scene with identifier[sceneID:games.corkboard.app-default]
+2027-01-02 02:57:09.349 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:ContinuitySession] modifying scene setting userInterfaceStyle to Light displayIdentity: Main forSceneManagers: Main <SBDeviceApplicationSceneHandle: 0x117910c80; sceneID: sceneID:games.corkboard.app-default; scenePointer: 0x0>
+2027-01-02 02:57:09.363 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: ScreenTime] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.363 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: AppMigration] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.364 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Source: TCCs] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.364 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] [SBApplicationSceneUpdateTransaction] games.corkboard.app requiresPreflight: false false (null)
+2027-01-02 02:57:09.367 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] [SBApplicationSceneUpdateTransaction] games.corkboard.app not running preflight as not restricted
+2027-01-02 02:57:09.386 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:DisplayLayout] _updateLayout <FBSDisplayLayout: 0x11fda7780; displayIdentity: Main> {
+    bounds = {{0, 0}, {466, 678}};
+    interfaceOrientation = "portrait (1)";
+    backlightLevel = 100;
+    backlightState = 2;
+    elements = {
+        <SBSDisplayLayoutElement: 0x11b174d20; sceneID:games.corkboard.app-default; bundleID: games.corkboard.app; frame: {{0, 0}, {466, 678}}; level: 1; role: primary>;
+    }
+    timestamp = January 2, 2027 at 2:57:09 AM GMT;
+} reason: SBSceneLayoutWorkspaceTransaction:3EEBF966-5318-45D1-B246-E8C7F46BB5CF, com.apple.SpringBoard.transitionReason.externalrequest
+2027-01-02 02:57:09.390 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:WallpaperHingeProgress] [SB-main] Lock screen is top element: NO (highest element: sceneID:games.corkboard.app-default)
+2027-01-02 02:57:09.411 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: ScreenTime] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.411 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: AppMigration] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.411 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: TCCs] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.413 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppRestrictionsOverlay] [sceneID:games.corkboard.app-default] didCreateScene
+2027-01-02 02:57:09.414 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: ScreenTime] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.414 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: AppMigration] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.414 Df SpringBoard[2377:28fc] [preflight:SceneHostedPreflight] [Preflighter: TCCs] games.corkboard.app requires preflight: false
+2027-01-02 02:57:09.414 Df SpringBoard[2377:28fc] [preflight:PreflightSceneExtension] sceneID:games.corkboard.app-default: returning requiresPreflight FALSE as there's no highestPriorityPreflightSource
+2027-01-02 02:57:09.414 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppRestrictionsOverlay] [sceneID:games.corkboard.app-default] tearing down vc for overlay: 0x0
+2027-01-02 02:57:09.418 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppProtection] Informing <APSystemAppOutlet: 0x10c6a3390> that <APApplication: games.corkboard.app> will become foreground visible
+2027-01-02 02:57:09.429 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] [DeviceSceneHandle] sceneID:games.corkboard.app-default display=Main bounds={{0, 0}, {466, 678}} sceneFrame={{0, 0}, {466, 678}} capability=.None
+2027-01-02 02:57:09.429 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:TraitsArbiter] orientationMode=dynamic for <SBTraitsSceneParticipantDelegate: 0x1198caee0> (
+    "com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default"
+)
+2027-01-02 02:57:09.429 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:TraitsArbiter] [DeviceSceneHandle] Did set interfaceOrientation[1] on scene with identifier[sceneID:games.corkboard.app-default]
+2027-01-02 02:57:09.434 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:ContinuitySession] modifying scene setting userInterfaceStyle to Light displayIdentity: Main forSceneManagers: Main <SBDeviceApplicationSceneHandle: 0x117910c80; sceneID: sceneID:games.corkboard.app-default; scenePointer: 0x11fc37700>
+2027-01-02 02:57:09.435 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] No capture application found for the games.corkboard.app, launchCameraCapture: NO, isCaptureApplication: NO
+2027-01-02 02:57:09.440 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didUpdateContentState) sceneID:games.corkboard.app-default hasParent:YES contentState:preparing hasRule:NO wantsRule:YES
+2027-01-02 02:57:09.440 E  SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] invalid pid for scene sceneID:games.corkboard.app-default, returning nil target
+2027-01-02 02:57:09.441 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didUpdateContentState) outcome:(wanted, but focusTarget is nil) sceneID:games.corkboard.app-default
+2027-01-02 02:57:09.452 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x114bdc700; type: MainTransition; transitionID: 2DF0280A-8FE2-46EE-B588-BAEC1094A58C; phase: WillPrepare; animated: YES; fromAppLayout: 0x0; toAppLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>; fromEnvironmentState: "<SBUnlockedEnvironmentState: 0x117bdcac0; leadingEnvironmentMode: home-screen; trailingEnvironmentMode: home-screen; unlockedEnvironmentModeRepresentation: home-screen>"; toEnvironmentState: "<SBUnlockedEnvironmentState: 0x1147a6180; leadingEnvironmentMode: application; trailingEnvironmentMode: application; unlockedEnvironmentModeRepresentation: application>"; fromSpaceConfiguration: undefined; toSpaceConfiguration: full; fromDisplayItemLayoutAttributesMap: {
+}; toDisplayItemLayoutAttributesMap: {
+    "<SBDisplayItem: 0x11fda9a80; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>" = "<SBDisplayItemLayoutAttributes: 0x11fd2d540; co
+2027-01-02 02:57:09.463 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x1144ab480; type: MainTransition; transitionID: 2DF0280A-8FE2-46EE-B588-BAEC1094A58C; phase: Prepare; animated: YES; fromAppLayout: 0x0; toAppLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>; fromEnvironmentState: "<SBUnlockedEnvironmentState: 0x117bdcac0; leadingEnvironmentMode: home-screen; trailingEnvironmentMode: home-screen; unlockedEnvironmentModeRepresentation: home-screen>"; toEnvironmentState: "<SBUnlockedEnvironmentState: 0x1147a6180; leadingEnvironmentMode: application; trailingEnvironmentMode: application; unlockedEnvironmentModeRepresentation: application>"; fromSpaceConfiguration: undefined; toSpaceConfiguration: full; fromDisplayItemLayoutAttributesMap: {
+}; toDisplayItemLayoutAttributesMap: {
+    "<SBDisplayItem: 0x11fda9a40; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>" = "<SBDisplayItemLayoutAttributes: 0x11fd2d540; conten
+2027-01-02 02:57:09.474 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] handle response:
+<SBSwitcherModifierEventResponse: 0x117d1fb40> {
+    <SBUpdateLayoutSwitcherEventResponse: 0x11fdaa200; updateVisibleItems; layout; style; mode: None>;
+    <SBRequestFolderSnapshotsSwitcherEventResponse: 0x117d1e760; snapshotRequested: YES>;
+    <SBIconOverlayVisibilitySwitcherEventResponse: 0x11fdaa240; visible: YES; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>>;
+    <SBIconViewVisibilitySwitcherEventResponse: 0x11a06d8b0; visible: NO; animationSettings: 0x0; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>>;
+    <SBTimerEventSwitcherEventResponse: 0x117d1cb10; delay: 0.240000; reason: kSBIconZoomDisallowAcceleratedHomeButtonPressReason>;
+    <SBTimerEventSwitcherEventResponse: 0x117d1e490; delay: 0.060000; reason: kSBAppsToHomeCornerRadiusDelayReason>;
+    <SBTimerEventSwitcherEventResponse: 0x117d1d290; delay: 0.240000; reason: kSBAppsToHomeInvalidateAsyncRenderingReason>;
+    <SB
+2027-01-02 02:57:10.087 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x11a74ebc0; type: MainTransition; transitionID: 2DF0280A-8FE2-46EE-B588-BAEC1094A58C; phase: Animate; animated: YES; fromAppLayout: 0x0; toAppLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>; fromEnvironmentState: "<SBUnlockedEnvironmentState: 0x117bdcac0; leadingEnvironmentMode: home-screen; trailingEnvironmentMode: home-screen; unlockedEnvironmentModeRepresentation: home-screen>"; toEnvironmentState: "<SBUnlockedEnvironmentState: 0x1147a6180; leadingEnvironmentMode: application; trailingEnvironmentMode: application; unlockedEnvironmentModeRepresentation: application>"; fromSpaceConfiguration: undefined; toSpaceConfiguration: full; fromDisplayItemLayoutAttributesMap: {
+}; toDisplayItemLayoutAttributesMap: {
+    "<SBDisplayItem: 0x11fdd3f40; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>" = "<SBDisplayItemLayoutAttributes: 0x11fd2d540; conten
+2027-01-02 02:57:10.362 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Application process state changed for games.corkboard.app: <SBApplicationProcessState: 0x117e85600; pid: 4192; taskState: Running; visibility: Foreground>
+2027-01-02 02:57:10.405 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 02:57:10.563 Df Corkboard[4192:0] [com.apple.libsystem.libdispatch:] BUG in libdispatch: 26A434 24B91016 - 653 - 0x4
+2027-01-02 02:57:10.789 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] dispatch event:
+<SBTransitionSwitcherModifierEvent: 0x11a50fd40; type: MainTransition; transitionID: 2DF0280A-8FE2-46EE-B588-BAEC1094A58C; phase: Complete; animated: YES; fromAppLayout: 0x0; toAppLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>; fromEnvironmentState: "<SBUnlockedEnvironmentState: 0x117bdcac0; leadingEnvironmentMode: home-screen; trailingEnvironmentMode: home-screen; unlockedEnvironmentModeRepresentation: home-screen>"; toEnvironmentState: "<SBUnlockedEnvironmentState: 0x1147a6180; leadingEnvironmentMode: application; trailingEnvironmentMode: application; unlockedEnvironmentModeRepresentation: application>"; fromSpaceConfiguration: undefined; toSpaceConfiguration: full; fromDisplayItemLayoutAttributesMap: {
+}; toDisplayItemLayoutAttributesMap: {
+    "<SBDisplayItem: 0x11fe00e80; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>" = "<SBDisplayItemLayoutAttributes: 0x11fd2d540; conte
+2027-01-02 02:57:10.791 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] handle response:
+<SBSwitcherModifierEventResponse: 0x11473f480> {
+    <SBRequestFolderSnapshotsSwitcherEventResponse: 0x11473e5b0; snapshotRequested: NO>;
+    <SBIconOverlayVisibilitySwitcherEventResponse: 0x11fe01940; visible: NO; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>>;
+    <SBIconViewVisibilitySwitcherEventResponse: 0x11494c8c0; visible: YES; animationSettings: 0x0; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>>;
+    <SBMatchMoveToIconViewSwitcherEventResponse: 0x117d85680; active: NO; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main>>;
+}
+2027-01-02 02:57:11.375 Df Corkboard[4192:4941] [com.apple.UIKit.tracing:UITraceManager] <compose failure [shared UUID]>
+2027-01-02 02:57:11.378 Df Corkboard[4192:4941] [com.apple.UIKit.tracing:UITraceManager] <compose failure [shared UUID]>
+2027-01-02 02:57:11.383 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:11.383 Df Corkboard[4192:4964] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.403 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.403 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.411 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.411 A  Corkboard[4192:4966] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:11.412 Df Corkboard[4192:4964] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.412 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.412 Df Corkboard[4192:4964] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:11.413 Df Corkboard[4192:4964] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.418 Df Corkboard[4192:4964] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.419 Df Corkboard[4192:4967] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.420 Df SpringBoard[2377:31f8] [com.apple.SpringBoard:Common] Fetching initialization context for: games.corkboard.app
+2027-01-02 02:57:11.420 Df SpringBoard[2377:31f8] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 02:57:11.420 Df SpringBoard[2377:31f8] [com.apple.SpringBoard:Common] Returning cached initialization context for games.corkboard.app
+2027-01-02 02:57:11.421 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:11.422 A  Corkboard[4192:4965] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:11.422 Df Corkboard[4192:4967] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.422 Df Corkboard[4192:4967] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.422 Df Corkboard[4192:4941] [com.apple.BoardServices:Injection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.423 Df Corkboard[4192:4941] [com.apple.BoardServices:Injection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.427 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.427 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.428 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.433 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.434 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.434 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.434 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.434 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.435 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.436 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.436 Df Corkboard[4192:4941] [com.apple.runningboard:general] <compose failure [shared UUID]>
+2027-01-02 02:57:11.438 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.441 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.442 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.444 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.444 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:HostedScenePolicy] Host window scene changed for sceneID:games.corkboard.app-default: <SBWindowScene: 0x10c7d8000; scene: "<FBSScene: 0x10d76de00; identifier: SB-main>"; persistentIdentifier: SB-main>
+2027-01-02 02:57:11.445 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:ResourceConditions] Considering foreground scene <FBScene: 0x11fc37700; FBSceneManager:sceneID:games.corkboard.app-default> with handle=[app<games.corkboard.app((null))>:4192] (isApp=YES) and parentScene=(null)
+2027-01-02 02:57:11.445 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.445 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:ResourceConditions] Setting resource conditions for scene=<FBScene: 0x11fc37700; FBSceneManager:sceneID:games.corkboard.app-default> to memoryPressure=normal
+2027-01-02 02:57:11.445 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.445 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.445 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.447 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.448 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:SuspendedUnderLock] Started observing hosted policy component for sceneID:games.corkboard.app-default
+2027-01-02 02:57:11.449 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.449 Df Corkboard[4192:4941] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:11.449 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.450 Df Corkboard[4192:4941] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:11.450 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.450 Df Corkboard[4192:4941] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:11.450 Df Corkboard[4192:4941] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:11.450 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.451 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.451 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.451 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.451 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:11.452 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.454 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.455 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.456 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:SceneRegions] Observing device pose for sceneID:games.corkboard.app-default
+2027-01-02 02:57:11.457 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.457 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.458 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:11.458 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.460 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.461 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.461 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.462 Df Corkboard[4192:4941] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:57:11.463 Df Corkboard[4192:4941] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:57:11.466 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.467 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.467 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:11.467 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] [coordinator] didAddExternalForegroundApplicationSceneHandle pid:4192 scene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default now:<recentPIDs: [4192]; recentSceneIdentityTokensByPID: {4192: [com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default]}>
+2027-01-02 02:57:11.468 Df Corkboard[4192:4964] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.468 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:11.470 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:FDIDeviceControl] SBFDIDeviceControlCoordinator: removing FDI device control extension from un-entitled scene sceneID:games.corkboard.app-default
+2027-01-02 02:57:11.471 Df Corkboard[4192:496b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.471 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(clientConnected) sceneID:games.corkboard.app-default hasParent:YES contentState:preparing hasRule:NO wantsRule:YES
+2027-01-02 02:57:11.472 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] deferFromSBWindowScene: adding rule for <token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; pid: 4192>
+2027-01-02 02:57:11.473 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(clientConnected) outcome:(wanted, created) sceneID:games.corkboard.app-default
+2027-01-02 02:57:11.474 Df Corkboard[4192:496b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.474 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:11.486 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Application process state changed for games.corkboard.app: <SBApplicationProcessState: 0x117e85d60; pid: 4192; taskState: Running; visibility: Foreground>
+2027-01-02 02:57:11.488 Df Corkboard[4192:496b] [com.apple.SpringBoard:DisplayTransforming] <compose failure [shared UUID]>
+2027-01-02 02:57:11.489 Df Corkboard[4192:496b] [com.apple.SpringBoard:DisplayTransforming] <compose failure [shared UUID]>
+2027-01-02 02:57:11.494 Df Corkboard[4192:496b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.494 Df Corkboard[4192:496b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.496 Df Corkboard[4192:496b] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.498 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.571 Df Corkboard[4192:496a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.579 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.582 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.586 Df Corkboard[4192:4941] [com.apple.app_launch_measurement:ApplicationLaunch] <compose failure [shared UUID]>
+2027-01-02 02:57:11.588 Df Corkboard[4192:4941] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.588 Df Corkboard[4192:4941] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.589 Df Corkboard[4192:4941] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.589 Df Corkboard[4192:4941] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:11.589 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:11.591 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.595 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.596 Df Corkboard[4192:4941] [com.apple.UIKit:HomeAffordanceObservation] <compose failure [shared UUID]>
+2027-01-02 02:57:11.596 Df Corkboard[4192:4941] [com.apple.BacklightServices:scenes] <compose failure [shared UUID]>
+2027-01-02 02:57:11.597 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.597 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:11.599 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:11.606 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:11.606 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:11.606 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:11.607 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.607 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.607 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.608 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.608 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.608 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.608 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.608 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:11.609 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.609 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.609 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.609 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4966] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardFocusAssistant] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.610 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.611 Df Corkboard[4192:4941] [com.apple.UIKit:DisplayLink] <compose failure [shared UUID]>
+2027-01-02 02:57:11.611 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.611 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.611 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.611 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:11.612 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardScene] <compose failure [shared UUID]>
+2027-01-02 02:57:11.612 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.612 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.612 Df Corkboard[4192:4941] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.621 A  Corkboard[4192:4965] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:11.625 Df Corkboard[4192:496a] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.625 Df Corkboard[4192:496a] [com.apple.FrontBoard:Common] <compose failure [shared UUID]>
+2027-01-02 02:57:11.636 Df Corkboard[4192:496a] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.638 Df Corkboard[4192:496a] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:11.828 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:11.829 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.847 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.851 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:11.851 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.853 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:11.926 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:11.961 Df Corkboard[4192:496a] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:12.044 Df Corkboard[4192:496a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:12.070 Df Corkboard[4192:4941] [com.apple.WebKit:Storage] <compose failure [shared UUID]>
+2027-01-02 02:57:12.085 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.086 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.086 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.093 A  Corkboard[4192:4966] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:12.096 Df Corkboard[4192:4966] [com.apple.containermanager:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:12.096 A  Corkboard[4192:4966] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:12.097 Df Corkboard[4192:4966] [com.apple.containermanager:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:12.103 Df Corkboard[4192:4967] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.104 Df Corkboard[4192:4967] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.104 Df Corkboard[4192:4967] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.114 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.182 A  Corkboard[4192:4966] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:12.182 Df Corkboard[4192:4966] [com.apple.containermanager:unspecified] <compose failure [shared UUID]>
+2027-01-02 02:57:12.182 Df Corkboard[4192:4966] [com.apple.ManagedConfiguration:MC] <compose failure [shared UUID]>
+2027-01-02 02:57:12.188 Df Corkboard[4192:496a] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.224 Df Corkboard[4192:496a] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.229 Df Corkboard[4192:496a] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.229 Df Corkboard[4192:496a] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.229 Df Corkboard[4192:4941] [com.apple.avkit:AVKit] <compose failure [shared UUID]>
+2027-01-02 02:57:12.257 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:12.258 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.258 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:12.269 Df Corkboard[4192:496a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:12.295 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:12.302 Df Corkboard[4192:4941] [com.apple.WebKit:Media] <compose failure [shared UUID]>
+2027-01-02 02:57:12.307 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:12.324 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.327 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:12.328 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.328 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.328 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:12.328 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:12.335 Df Corkboard[4192:4941] [com.apple.WebKit:TextInteraction] <compose failure [shared UUID]>
+2027-01-02 02:57:12.359 Df Corkboard[4192:496c] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:12.375 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.380 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:12.381 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:12.381 Df Corkboard[4192:4941] [com.apple.WebKit:Media] <compose failure [shared UUID]>
+2027-01-02 02:57:12.381 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:12.381 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.381 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:12.384 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:12.389 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.389 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.389 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.389 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.390 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:12.390 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:12.390 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:12.390 Df Corkboard[4192:4941] [com.apple.WebKit:Media] <compose failure [shared UUID]>
+2027-01-02 02:57:12.391 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:12.391 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.391 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:12.418 Df Corkboard[4192:4967] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.440 Df Corkboard[4192:4941] [PrototypeTools:domain] <compose failure [shared UUID]>
+2027-01-02 02:57:12.442 Df Corkboard[4192:496c] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.447 Df Corkboard[4192:4968] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.449 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.449 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.449 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.450 Df Corkboard[4192:4964] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2027-01-02 02:57:12.734 A  Corkboard[4192:4964] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:12.888 Df Corkboard[4192:4941] [com.apple.UIKit:Orientation] <compose failure [shared UUID]>
+2027-01-02 02:57:12.891 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:12.891 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:12.891 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:12.891 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:12.891 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:12.892 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:12.892 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:12.897 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:12.899 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:12.899 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:12.900 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:12.900 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:12.900 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:12.900 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:12.900 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:12.901 Df Corkboard[4192:4941] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:12.902 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:12.903 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:12.943 Df Corkboard[4192:4967] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:12.963 Df Corkboard[4192:4967] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:12.964 Df Corkboard[4192:4967] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.021 Df Corkboard[4192:498c] [com.apple.UIIntelligenceSupport:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:13.022 Df Corkboard[4192:498c] [com.apple.xpc:session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.022 Df Corkboard[4192:498c] [com.apple.xpc:session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.022 Df Corkboard[4192:498c] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.022 Df Corkboard[4192:498c] [com.apple.xpc:session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.024 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.025 Df Corkboard[4192:4941] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.028 Df Corkboard[4192:4988] [com.apple.UIIntelligenceSupport:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:13.029 Df Corkboard[4192:4941] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.043 Df Corkboard[4192:4941] [com.apple.UIKit:ScenePostSettingsUpdateResponse] <compose failure [shared UUID]>
+2027-01-02 02:57:13.045 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.106 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.106 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.106 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.320 Df Corkboard[4192:4941] [com.apple.UIKit:SceneTargetingInteraction] <compose failure [shared UUID]>
+2027-01-02 02:57:13.341 E  Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.342 E  Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.342 E  Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.342 Df Corkboard[4192:4941] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:13.355 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.358 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.358 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.358 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.364 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.365 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.365 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.366 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.366 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.367 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.367 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.367 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.367 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.368 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.373 Df Corkboard[4192:4941] [com.apple.UIKit:HardwareKeyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.374 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.375 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.375 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.375 Df Corkboard[4192:4941] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2027-01-02 02:57:13.375 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.444 Df Corkboard[4192:496c] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.447 Df Corkboard[4192:496c] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:13.447 Df Corkboard[4192:496c] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.506 Df Corkboard[4192:4941] [com.apple.WebKit:ScreenTime] <compose failure [shared UUID]>
+2027-01-02 02:57:13.506 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.508 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.511 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:13.512 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.518 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.518 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.541 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.592 Df Corkboard[4192:4941] [com.apple.runningboard:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.592 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.593 Df Corkboard[4192:4941] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.594 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.607 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:13.607 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:13.610 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.610 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.611 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.611 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.611 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.611 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.612 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.612 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.612 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.612 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.613 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.617 Df Corkboard[4192:4941] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:13.618 Df Corkboard[4192:4941] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2027-01-02 02:57:13.620 Df Corkboard[4192:4941] [com.apple.network:] <compose failure [shared UUID]>
+2027-01-02 02:57:13.620 Df Corkboard[4192:4941] [com.apple.network:] <compose failure [shared UUID]>
+2027-01-02 02:57:13.621 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.622 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.622 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:13.625 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.625 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.628 Df Corkboard[4192:4941] [com.apple.WebKit:Storage] <compose failure [shared UUID]>
+2027-01-02 02:57:13.629 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.630 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.630 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.630 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.633 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.663 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.663 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.663 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.668 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didUpdateContentState) sceneID:games.corkboard.app-default hasParent:YES contentState:ready hasRule:YES wantsRule:YES
+2027-01-02 02:57:13.668 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] _updateDeferringRules(didUpdateContentState) outcome:(no change) sceneID:games.corkboard.app-default
+2027-01-02 02:57:13.677 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.677 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.677 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.680 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.681 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.686 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.687 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.687 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:13.687 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:ResourceConditions] Considering foreground scene <FBScene: 0x11fc37700; FBSceneManager:sceneID:games.corkboard.app-default> with handle=[app<games.corkboard.app((null))>:4192] (isApp=YES) and parentScene=SSK.primary.root(mainDisplay):SB-main
+2027-01-02 02:57:13.688 Df Corkboard[4192:4941] [com.apple.Accessibility:AXCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:13.697 Df Corkboard[4192:4968] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.705 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Cover)] dispatch event:
+<SBSceneReadySwitcherModifierEvent: 0x119a61bf0; type: SceneReady; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main> {
+    environment = main;
+    centerConfiguration = undefined;
+    preferredDisplayOrdinal = 0;
+    continuousExposeIdentifier = games.corkboard.app;
+    layoutItems = {
+        primary = <SBDisplayItem: 0x11fd94480; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>;
+    }
+}>
+2027-01-02 02:57:13.707 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppSwitcher] [Embedded (Inner)] dispatch event:
+<SBSceneReadySwitcherModifierEvent: 0x119a610e0; type: SceneReady; appLayout: <SBAppLayout: 0x11b175e30; primary: games.corkboard.app:default; environment: main> {
+    environment = main;
+    centerConfiguration = undefined;
+    preferredDisplayOrdinal = 0;
+    continuousExposeIdentifier = games.corkboard.app;
+    layoutItems = {
+        primary = <SBDisplayItem: 0x11fd94480; type: App; bundleIdentifier: games.corkboard.app; uniqueIdentifier: sceneID:games.corkboard.app-default>;
+    }
+}>
+2027-01-02 02:57:13.709 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:AppResize] updating _lastInteractedResizableSceneHandle: sceneID:games.corkboard.app-default
+2027-01-02 02:57:13.727 Df Corkboard[4192:4941] [com.apple.gamecontroller:Session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.748 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] [coordinator] userFocusRequestForScene: requesting target <environment: keyboardFocus; target: <token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default; pid: 4192>> for reason:switcherInflexibleWindowingAppForeground
+2027-01-02 02:57:13.749 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.749 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.750 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.750 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.753 E  Corkboard[4192:4941] [com.apple.BoardServices:XPCErrors] <compose failure [shared UUID]>
+2027-01-02 02:57:13.754 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.754 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.754 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.756 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.756 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.756 Df Corkboard[4192:4941] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+2027-01-02 02:57:13.756 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.756 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:13.757 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.758 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.758 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:13.758 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.760 Df Corkboard[4192:4941] [com.apple.UIKit:Application] <compose failure [shared UUID]>
+2027-01-02 02:57:13.778 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.778 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:13.778 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:13.778 Df Corkboard[4192:4941] [com.apple.WebKit:Fullscreen] <compose failure [shared UUID]>
+2027-01-02 02:57:13.778 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.780 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:HostedScenePolicy] Hosting assertion requested for sceneID:games.corkboard.app-default (valid: YES) with policy Default, reason: SBSwitcherController
+2027-01-02 02:57:13.780 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:HostedScenePolicy] Hosting policy changed for sceneID:games.corkboard.app-default: NotApplicable -> Enforce
+2027-01-02 02:57:13.781 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:SuspendedUnderLock] Suspension under lock policy updated for sceneID:games.corkboard.app-default: Enforce
+2027-01-02 02:57:13.783 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.784 Df Corkboard[4192:4941] [com.apple.UIKit:ScenePostSettingsUpdateResponse] <compose failure [shared UUID]>
+2027-01-02 02:57:13.786 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:Common] Front display did change: <SBApplication: 0x11fc36700; games.corkboard.app>
+2027-01-02 02:57:13.825 Df Corkboard[4192:4941] [com.apple.gamecontroller:Session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.827 Df Corkboard[4192:4941] [com.apple.CoreAnalytics:client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.841 Df Corkboard[4192:4941] [com.apple.gamecontroller:Session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.841 Df Corkboard[4192:4941] [com.apple.gamecontroller:Session] <compose failure [shared UUID]>
+2027-01-02 02:57:13.847 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.847 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.848 F  Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.848 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.848 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.848 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.848 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.848 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.853 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.853 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.853 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.854 Df Corkboard[4192:4941] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:57:13.854 Df Corkboard[4192:4941] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2027-01-02 02:57:13.855 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.855 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.856 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.856 Df Corkboard[4192:4941] [com.apple.UIKit:HomeAffordanceObservation] <compose failure [shared UUID]>
+2027-01-02 02:57:13.856 Df Corkboard[4192:4941] [com.apple.BacklightServices:scenes] <compose failure [shared UUID]>
+2027-01-02 02:57:13.856 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.856 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:13.867 Df Corkboard[4192:4968] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:13.869 Df Corkboard[4192:4968] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.877 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.877 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.877 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.879 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.879 Df Corkboard[4192:4941] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:13.880 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.881 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.881 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.881 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.881 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.882 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.882 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.883 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.883 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.887 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.887 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.887 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.887 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.889 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardScene] <compose failure [shared UUID]>
+2027-01-02 02:57:13.889 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.889 Df Corkboard[4192:4941] [com.apple.UIKit:ScenePostSettingsUpdateResponse] <compose failure [shared UUID]>
+2027-01-02 02:57:13.889 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.889 Df Corkboard[4192:4941] [com.apple.UIKit:ScenePostSettingsUpdateResponse] <compose failure [shared UUID]>
+2027-01-02 02:57:13.890 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.892 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.892 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.895 A  Corkboard[4192:498d] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.925 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.930 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardScene] <compose failure [shared UUID]>
+2027-01-02 02:57:13.930 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.930 F  Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.930 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:13.931 Df Corkboard[4192:4941] [com.apple.UIKit:AppLifecycle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:InterfaceStyle] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardScene] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardScene] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.932 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.937 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.937 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.937 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:13.939 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.939 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.939 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.939 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:13.944 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardArbiterClientLog] <compose failure [shared UUID]>
+2027-01-02 02:57:13.988 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.989 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.989 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.989 Df Corkboard[4192:4941] [com.apple.network:activity] <compose failure [shared UUID]>
+2027-01-02 02:57:13.989 Df Corkboard[4192:4941] [com.apple.app_launch_measurement:ApplicationLaunch] <compose failure [shared UUID]>
+2027-01-02 02:57:14.003 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.021 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.041 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:DisplayLayout] _updateLayout <FBSDisplayLayout: 0x11fd70180; displayIdentity: Main> {
+    bounds = {{0, 0}, {466, 678}};
+    interfaceOrientation = "portrait (1)";
+    backlightLevel = 100;
+    backlightState = 2;
+    elements = {
+        <SBSDisplayLayoutElement: 0x1149f1960; sceneID:games.corkboard.app-default; bundleID: games.corkboard.app; frame: {{0, 0}, {466, 678}}; level: 1; hasKeyboardFocus; role: primary>;
+    }
+    timestamp = January 2, 2027 at 2:57:14 AM GMT;
+} reason: SBFullScreenSwitcherSceneLiveContentOverlay
+2027-01-02 02:57:14.041 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:WallpaperHingeProgress] [SB-main] Lock screen is top element: NO (highest element: sceneID:games.corkboard.app-default)
+2027-01-02 02:57:14.041 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] [coordinator] appSceneTokenWithFocus (null) -> com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default
+2027-01-02 02:57:14.041 Df SpringBoard[2377:28fc] [com.apple.SpringBoard:KeyboardFocus] deliveryChainDidUpdate: scene:com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Agames.corkboard.app-default in windowScene:SB-main window:(null) changed:YES was scene:(null) in windowScene:SB-main keyboardPresentedBy:pid:-1
+2027-01-02 02:57:14.043 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:14.044 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.046 Df Corkboard[4192:4967] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.075 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.075 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.083 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.085 Sd Corkboard[4192:0] (DFCCEAC9-4B53-3068-9B85-C706F23F9A23) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2027-01-02 02:57:14.093 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:14.096 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.106 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.131 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.131 F  Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.131 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.133 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.136 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.136 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.137 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.137 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.137 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.141 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.142 Sd Corkboard[4192:0] (DFCCEAC9-4B53-3068-9B85-C706F23F9A23) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2027-01-02 02:57:14.142 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.142 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.143 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:14.158 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.158 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.159 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.159 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.159 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.159 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.165 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.166 A  Corkboard[4192:4964] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.166 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.233 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardFocusAssistant] <compose failure [shared UUID]>
+2027-01-02 02:57:14.234 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:14.234 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardArbiterClientLog] <compose failure [shared UUID]>
+2027-01-02 02:57:14.236 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.245 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.246 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:14.247 Df Corkboard[4192:4941] [com.apple.KeyboardArbiter:Client] <compose failure [shared UUID]>
+2027-01-02 02:57:14.248 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardArbiterClientLog] <compose failure [shared UUID]>
+2027-01-02 02:57:14.256 Df Corkboard[4192:4941] [com.apple.UIKit:KeyboardSceneDelegate] <compose failure [shared UUID]>
+2027-01-02 02:57:14.261 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.261 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:14.261 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:14.262 Df Corkboard[4192:4941] [com.apple.UIKit:EventDeferring] <compose failure [shared UUID]>
+2027-01-02 02:57:14.262 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:14.263 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:14.263 Df Corkboard[4192:4941] [com.apple.UIKit:KeyWindow] <compose failure [shared UUID]>
+2027-01-02 02:57:14.266 Df Corkboard[4192:496a] [com.apple.BackBoard:EventDelivery] <compose failure [shared UUID]>
+2027-01-02 02:57:14.298 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.314 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.324 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.339 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.356 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.357 Df Corkboard[4192:496c] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:14.366 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.369 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.372 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.380 Df Corkboard[4192:4966] [com.apple.WebKit:EnhancedSecurity] <compose failure [shared UUID]>
+2027-01-02 02:57:14.391 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.407 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.415 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.420 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.420 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.420 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.421 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.422 A  Corkboard[4192:4967] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.492 Df Corkboard[4192:4966] [com.apple.WebKit:EnhancedSecurity] <compose failure [shared UUID]>
+2027-01-02 02:57:14.492 Df Corkboard[4192:4966] [com.apple.WebKit:EnhancedSecurity] <compose failure [shared UUID]>
+2027-01-02 02:57:14.605 Df Corkboard[4192:496c] [com.apple.runningboard:process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.613 Df Corkboard[4192:496c] [com.apple.extensionkit:launch] <compose failure [shared UUID]>
+2027-01-02 02:57:14.614 Df Corkboard[4192:496c] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.617 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:14.624 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.625 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.625 F  Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.625 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:14.626 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.626 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.626 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.626 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.626 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.627 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.627 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.628 Df Corkboard[4192:4967] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.629 Df Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) <compose failure [shared UUID]>
+2027-01-02 02:57:14.631 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:14.632 Df Corkboard[4192:4967] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.646 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.646 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.646 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.646 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.647 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.647 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.647 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:14.647 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:14.649 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.161 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.161 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 F  Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:15.266 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 Df Corkboard[4192:4966] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.266 Sd Corkboard[4192:0] (DFCCEAC9-4B53-3068-9B85-C706F23F9A23) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2027-01-02 02:57:15.266 Sd Corkboard[4192:0] (DFCCEAC9-4B53-3068-9B85-C706F23F9A23) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2027-01-02 02:57:15.270 Df Corkboard[4192:4966] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.289 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.334 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.378 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.380 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.383 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.383 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.383 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.383 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.393 Df Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.393 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.393 Df Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.393 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.394 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.395 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.395 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.395 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.395 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.395 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.396 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.397 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.397 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.397 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.397 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.397 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.398 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.398 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.398 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.398 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.398 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:15.441 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.441 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.441 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.441 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.450 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.450 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:15.453 Df Corkboard[4192:4967] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.454 Df Corkboard[4192:4968] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.468 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:15.469 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:15.469 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:15.469 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:15.648 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.648 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.854 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.855 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.867 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.867 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.867 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:15.920 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.939 Df Corkboard[4192:49de] [com.apple.WebKit:RemoteLayerBuffers] <compose failure [shared UUID]>
+2027-01-02 02:57:15.947 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:15.968 F  Corkboard[4192:4968] [com.apple.defaults:User Defaults] <compose failure [shared UUID]>
+2027-01-02 02:57:15.968 A  Corkboard[4192:4968] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:15.968 A  Corkboard[4192:4968] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:15.971 Df Corkboard[4192:4968] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:15.974 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.974 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:15.974 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:15.974 Df Corkboard[4192:4941] [com.apple.WebKit:Sandbox] <compose failure [shared UUID]>
+2027-01-02 02:57:15.975 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:15.975 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.975 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:15.978 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:15.978 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:16.237 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:16.237 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:16.264 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.265 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.266 E  Corkboard[4192:49de] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:16.266 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.266 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.266 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.267 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.267 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:16.268 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:16.268 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:16.268 Df Corkboard[4192:49de] [com.apple.Accessibility:AXCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:16.269 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:16.274 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.274 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:16.275 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:16.275 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:16.855 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:16.858 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:17.048 Df Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:17.108 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:17.108 Df Corkboard[4192:4941] [com.apple.containermanager:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:17.108 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:17.108 Df Corkboard[4192:4941] [com.apple.containermanager:xpc] <compose failure [shared UUID]>
+2027-01-02 02:57:17.110 A  Corkboard[4192:4941] (AD07748C-2278-31F0-8477-83CBF21E3292) 
+2027-01-02 02:57:17.110 Df Corkboard[4192:4941] [com.apple.containermanager:unspecified] <compose failure [shared UUID]>
+2027-01-02 02:57:17.202 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.202 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.202 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.207 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.207 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.207 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.207 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.207 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.211 E  Corkboard[4192:49de] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:17.211 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.212 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.212 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.212 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.212 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.212 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.213 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.214 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.214 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.214 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.441 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.442 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.443 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.444 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.445 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.445 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.446 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.446 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.447 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.448 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.449 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.449 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.450 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.450 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.450 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.450 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.452 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.453 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.454 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.454 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.464 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.465 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.465 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.517 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.517 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.612 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.615 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.615 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.615 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.615 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.615 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.657 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.661 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:17.662 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:17.663 E  Corkboard[4192:4941] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:17.698 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:17.764 Df Corkboard[4192:4941] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:17.775 Df Corkboard[4192:4941] [com.apple.FrontBoard:SceneExtension] <compose failure [shared UUID]>
+2027-01-02 02:57:19.268 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.555 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.555 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.555 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.556 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.556 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.556 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.558 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.558 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.559 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.561 Df Corkboard[4192:4941] [com.apple.UIKit:SceneTargetingInteraction] <compose failure [shared UUID]>
+2027-01-02 02:57:20.562 Df Corkboard[4192:4968] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.568 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.568 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.568 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.568 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:ScreenTime] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:20.569 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.570 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.571 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.571 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.572 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.572 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.572 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.573 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.574 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.575 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.575 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.580 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.587 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.588 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.591 Df Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.591 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 Df Corkboard[4192:4941] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.592 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.593 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.593 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.596 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.596 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.596 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.597 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.597 E  Corkboard[4192:4941] [com.apple.defaults:cfprefsd] <compose failure [shared UUID]>
+2027-01-02 02:57:20.600 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:20.601 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:20.604 Df Corkboard[4192:4941] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:20.619 Df Corkboard[4192:4968] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2027-01-02 02:57:20.664 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.664 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.664 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.676 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.704 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.705 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.706 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.715 Df Corkboard[4192:49de] [com.apple.WebKit:RemoteLayerBuffers] <compose failure [shared UUID]>
+2027-01-02 02:57:20.716 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.716 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.731 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.731 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.734 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSwapping] <compose failure [shared UUID]>
+2027-01-02 02:57:20.734 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.747 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.747 Df Corkboard[4192:4941] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.754 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.755 Df Corkboard[4192:49de] [com.apple.WebKit:Process] <compose failure [shared UUID]>
+2027-01-02 02:57:20.761 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.761 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.762 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.762 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.762 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.762 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.762 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.763 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 E  Corkboard[4192:49de] [com.apple.WebKit:ResourceLoadStatistics] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.764 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.766 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.766 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.768 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:20.769 Df Corkboard[4192:4941] [com.apple.WebKit:RemoteLayerTree] <compose failure [shared UUID]>
+2027-01-02 02:57:20.770 Df Corkboard[4192:4941] [com.apple.WebKit:ViewState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.807 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.807 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.807 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.808 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.809 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.809 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.809 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.810 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.811 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.811 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.811 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.811 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.811 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.812 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.813 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.813 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.813 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.814 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.814 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.814 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.814 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.814 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.815 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.816 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.817 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.818 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.818 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.819 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.821 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.821 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.821 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.832 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.832 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.969 Df Corkboard[4192:49de] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.970 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.970 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.970 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.970 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.970 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:4941] [com.apple.WebKit:ActivityState] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:PerformanceLogging] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.982 Df Corkboard[4192:49de] [com.apple.WebKit:Network] <compose failure [shared UUID]>
+2027-01-02 02:57:20.983 Df Corkboard[4192:49de] [com.apple.WebKit:ResourceLoading] <compose failure [shared UUID]>
+2027-01-02 02:57:21.003 Df Corkboard[4192:49de] [com.apple.WebKit:Layout] <compose failure [shared UUID]>
+2027-01-02 02:57:21.114 Df Corkboard[4192:49de] [com.apple.Accessibility:AXCommon] <compose failure [shared UUID]>
+2027-01-02 02:57:21.134 Df Corkboard[4192:4941] [com.apple.WebKit:Loading] <compose failure [shared UUID]>
+2027-01-02 02:57:21.556 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
+2027-01-02 02:57:21.556 Df Corkboard[4192:4941] [com.apple.WebKit:ProcessSuspension] <compose failure [shared UUID]>
