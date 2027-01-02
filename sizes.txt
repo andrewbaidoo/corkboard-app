@@ -1,0 +1,65 @@
+    iPhone 17 Pro (CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2) (Shutdown) 
+    iPhone 17 Pro Max (8EAD6859-92EA-4677-8095-6F38CFAA90A9) (Shutdown) 
+    iPhone Air (44A4A267-B5D6-4D2D-8767-8D41E8A88A88) (Shutdown) 
+    iPhone 17 (F7222595-927A-4B7C-87BD-49F76A922A16) (Shutdown) 
+    iPhone 16e (89042458-5F7F-4E8F-8134-24571794818B) (Shutdown) 
+    iPad Pro 13-inch (M5) (E3F9CE40-BF5B-4937-B890-012B8DAEBB96) (Shutdown) 
+    iPad Pro 11-inch (M5) (BF9531A2-38C7-4CE1-B52D-5B2AF4F4D9F9) (Shutdown) 
+    iPad mini (A17 Pro) (A218BB61-D4F7-44BB-BDD1-5FF9FDCFB536) (Shutdown) 
+    iPad (A16) (D18F3B3A-73B2-4017-96F1-278222E07346) (Shutdown) 
+    iPad Air 13-inch (M3) (EB69A3EB-04DD-4A16-B613-9C099A599CF0) (Shutdown) 
+    iPad Air 11-inch (M3) (5B159823-9012-4BAE-8451-8918BEE6BC75) (Shutdown) 
+    iPhone 17 Pro (2D8D9F01-6CC7-4742-84BA-1765E18F126D) (Shutdown) 
+    iPhone 17 Pro Max (1DBFB82D-53E0-4A46-86F6-37DB9494E676) (Shutdown) 
+    iPhone 17e (DB08AE1A-D7E2-463C-83A7-78FF7C255904) (Shutdown) 
+    iPhone Air (9E07D847-2DBD-4E39-A521-2354F9E01BDF) (Shutdown) 
+    iPhone 17 (31AC497E-FA22-4C8A-8C13-4374BBB6CBBB) (Shutdown) 
+    iPad Pro 13-inch (M5) (34651B8D-5E37-407C-9086-C12147B3FB6E) (Shutdown) 
+    iPad Pro 11-inch (M5) (F82DE1DA-170A-401F-A82F-524F0AC043CA) (Shutdown) 
+    iPad mini (A17 Pro) (B4A58D73-E7A6-4D23-9CE1-23C1B03ECA13) (Shutdown) 
+    iPad Air 13-inch (M4) (2539D8A8-CBA9-4AAF-81D3-11079FF0B1FC) (Shutdown) 
+    iPad Air 11-inch (M4) (C8968861-314D-44CD-B44E-A9FFFC152301) (Shutdown) 
+    iPad (A16) (9E5A2DE7-1956-4639-BC57-C130B6EEC46B) (Shutdown) 
+    iPhone 17 Pro (CDAFAD62-9CA9-4E8B-ADA6-D281F7D0C3B2) (Shutdown) 
+    iPhone 17 Pro Max (0AA1F280-BBF7-4AF3-B47D-5C7929129639) (Shutdown) 
+    iPhone 17e (FC92AAC6-F6AE-49E3-AB82-1D3B204CA720) (Shutdown) 
+    iPhone Air (EEF9A131-7D11-41A6-85E9-390B2F04E470) (Shutdown) 
+    iPhone 17 (C64CD6DE-06DF-4E9D-9CE0-084F51672E89) (Shutdown) 
+    iPad Pro 13-inch (M5) (12ADF36D-B41E-411A-BDD3-93D78C3A2E08) (Shutdown) 
+    iPad Pro 11-inch (M5) (D9F231A3-299C-4E6F-AF28-A19978723A36) (Shutdown) 
+    iPad mini (A17 Pro) (004EC76F-660A-4276-A3B8-4DC5C456E966) (Shutdown) 
+    iPad Air 13-inch (M4) (44564B49-A6F3-4D83-9134-33025CF2C408) (Shutdown) 
+    iPad Air 11-inch (M4) (C6D2997E-6F07-43FC-B9AC-832B7AC6F06B) (Shutdown) 
+    iPad (A16) (EB260F46-A34B-4CF2-9662-7A950DF02A9D) (Shutdown) 
+    iPhone 17e (FC92AAC6-F6AE-49E3-AB82-1D3B204CA720) (Booted) 
+a slow start: gone after 25 s, started after 71 s, there after 88 s
+clock 47.0, left 0.0, low 83.0, right 0.0, top 101.0
+6-1-today 03:00:15
+6-1-hoodwink 03:00:44
+a slow start: gone after 18 s, started after 19 s, there after 57 s
+6-1-puzzles 03:02:19
+a slow start: gone after 2 s, started after 21 s, there after 82 s
+6-1-leaderboard 03:04:26
+6-1-account 03:04:50
+6-1-multiplayer 03:05:25
+6-1-trap 03:05:48
+    iPhone 17 Pro Max (0AA1F280-BBF7-4AF3-B47D-5C7929129639) (Booted) 
+clock 62.0, left 0.0, low 83.0, right 0.0, top 116.0
+6-2-today 03:14:02
+6-2-hoodwink 03:14:26
+6-2-puzzles 03:14:55
+6-2-leaderboard 03:15:18
+6-2-account 03:15:47
+6-2-multiplayer 03:16:17
+6-2-trap 03:16:38
+no iPhone (Duo|Fold|Ultra).*
+    iPad Pro 13-inch (M5) (12ADF36D-B41E-411A-BDD3-93D78C3A2E08) (Booted) 
+a slow start: gone after 19 s, started after 22 s, there after 31 s
+clock 32.0, left 0.0, low 20.0, right 0.0, top 140.0
+6-4-today 03:22:00
+6-4-hoodwink 03:22:41
+6-4-puzzles 03:23:24
+6-4-leaderboard 03:23:57
+6-4-account 03:24:23
+6-4-multiplayer 03:24:51
+6-4-trap 03:25:20
